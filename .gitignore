@@ -1,0 +1,4 @@
+node_modules/
+dist/
+*.local
+App-Lectura-Biblica-portable.zip
