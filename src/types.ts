@@ -24,6 +24,7 @@ export interface ReadingPlan {
   createdAt: string;
   isBuiltIn?: boolean;
   provider?: AIProviderId;
+  sectionLabels?: Partial<Record<SectionKey, string>>;
   days: ReadingDay[];
 }
 

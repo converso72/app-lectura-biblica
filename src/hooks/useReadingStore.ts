@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import readingPlanData from '../data/readingPlan.json';
+import {
+  BUILT_IN_PLANS,
+  JULIO_PLAN,
+  JULIO_PLAN_ID,
+} from '../data/builtInPlans';
 import {
   AIProposal,
   AppSettings,
@@ -25,16 +29,7 @@ const CUSTOM_PLANS_KEY = 'biblia365_custom_plans_v1';
 const SETTINGS_KEY = 'biblia365_settings_v1';
 const SETTINGS_UPDATED_AT_KEY = 'biblia365_settings_updated_at_v1';
 
-export const JULIO_PLAN_ID = 'julio-martinez';
-
-export const JULIO_PLAN: ReadingPlan = {
-  id: JULIO_PLAN_ID,
-  name: 'Plan de lectura Julio Martínez',
-  description: 'Plan anual completo de 365 días desde Génesis hasta Apocalipsis.',
-  createdAt: '2026-01-01',
-  isBuiltIn: true,
-  days: readingPlanData as ReadingDay[],
-};
+export { JULIO_PLAN_ID, JULIO_PLAN, BUILT_IN_PLANS };
 
 export const SECTION_KEYS: SectionKey[] = ['at', 'nt', 'psalm', 'proverb'];
 
@@ -212,7 +207,7 @@ export function useReadingStore() {
     }
   }, [settingsUpdatedAt]);
 
-  const plans = useMemo(() => [JULIO_PLAN, ...customPlans], [customPlans]);
+  const plans = useMemo(() => [...BUILT_IN_PLANS, ...customPlans], [customPlans]);
 
   const activePlan = useMemo(
     () => plans.find((p) => p.id === settings.activePlanId) || JULIO_PLAN,

@@ -234,6 +234,7 @@ export function App() {
               dayData={currentDayData}
               totalDays={activePlan.days.length}
               activePlanName={activePlan.name}
+              sectionLabels={activePlan.sectionLabels}
               todayPlanDay={todayPlanDay}
               startDate={settings.startDate}
               version={settings.version}
