@@ -1,0 +1,3652 @@
+[
+  {
+    "day": 1,
+    "sheetDate": "01/01",
+    "at": "Génesis 1-3",
+    "atChapters": 3,
+    "nt": "Mateo 1-8",
+    "ntChapters": 8,
+    "psalm": "Salmo 1",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 2,
+    "sheetDate": "02/01",
+    "at": "Génesis 4-5",
+    "atChapters": 2,
+    "nt": "Mateo 9-17",
+    "ntChapters": 9,
+    "psalm": "Salmo 2",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 3,
+    "sheetDate": "03/01",
+    "at": "Génesis 6-8",
+    "atChapters": 3,
+    "nt": "Mateo 18-25",
+    "ntChapters": 8,
+    "psalm": "Salmo 3",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 4,
+    "sheetDate": "04/01",
+    "at": "Génesis 9-10",
+    "atChapters": 2,
+    "nt": "Mateo 26-28; Marcos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 4",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 5,
+    "sheetDate": "05/01",
+    "at": "Génesis 11-13",
+    "atChapters": 3,
+    "nt": "Marcos 7-14",
+    "ntChapters": 8,
+    "psalm": "Salmo 5",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 6,
+    "sheetDate": "06/01",
+    "at": "Génesis 14-15",
+    "atChapters": 2,
+    "nt": "Marcos 15-16; Lucas 1-6",
+    "ntChapters": 8,
+    "psalm": "Salmo 6",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 7,
+    "sheetDate": "07/01",
+    "at": "Génesis 16-18",
+    "atChapters": 3,
+    "nt": "Lucas 7-15",
+    "ntChapters": 9,
+    "psalm": "Salmo 7",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 8,
+    "sheetDate": "08/01",
+    "at": "Génesis 19-20",
+    "atChapters": 2,
+    "nt": "Lucas 16-23",
+    "ntChapters": 8,
+    "psalm": "Salmo 8",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 9,
+    "sheetDate": "09/01",
+    "at": "Génesis 21-23",
+    "atChapters": 3,
+    "nt": "Lucas 24; Juan 1-7",
+    "ntChapters": 8,
+    "psalm": "Salmo 9",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 10,
+    "sheetDate": "10/01",
+    "at": "Génesis 24-25",
+    "atChapters": 2,
+    "nt": "Juan 8-16",
+    "ntChapters": 9,
+    "psalm": "Salmo 10",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 11,
+    "sheetDate": "11/01",
+    "at": "Génesis 26-28",
+    "atChapters": 3,
+    "nt": "Juan 17-21; Hechos 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 11",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 12,
+    "sheetDate": "12/01",
+    "at": "Génesis 29-31",
+    "atChapters": 3,
+    "nt": "Hechos 4-12",
+    "ntChapters": 9,
+    "psalm": "Salmo 12",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 13,
+    "sheetDate": "13/01",
+    "at": "Génesis 32-33",
+    "atChapters": 2,
+    "nt": "Hechos 13-20",
+    "ntChapters": 8,
+    "psalm": "Salmo 13",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 14,
+    "sheetDate": "14/01",
+    "at": "Génesis 34-36",
+    "atChapters": 3,
+    "nt": "Hechos 21-28",
+    "ntChapters": 8,
+    "psalm": "Salmo 14",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 15,
+    "sheetDate": "15/01",
+    "at": "Génesis 37-38",
+    "atChapters": 2,
+    "nt": "Romanos 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 15",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 16,
+    "sheetDate": "16/01",
+    "at": "Génesis 39-41",
+    "atChapters": 3,
+    "nt": "Romanos 10-16; 1 Corintios 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 16",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 17,
+    "sheetDate": "17/01",
+    "at": "Génesis 42-43",
+    "atChapters": 2,
+    "nt": "1 Corintios 2-10",
+    "ntChapters": 9,
+    "psalm": "Salmo 17",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 18,
+    "sheetDate": "18/01",
+    "at": "Génesis 44-46",
+    "atChapters": 3,
+    "nt": "1 Corintios 11-16; 2 Corintios 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 18",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 19,
+    "sheetDate": "19/01",
+    "at": "Génesis 47-48",
+    "atChapters": 2,
+    "nt": "2 Corintios 3-10",
+    "ntChapters": 8,
+    "psalm": "Salmo 19",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 20,
+    "sheetDate": "20/01",
+    "at": "Génesis 49-50; Éxodo 1",
+    "atChapters": 3,
+    "nt": "2 Corintios 11-13; Gálatas 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 20",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 21,
+    "sheetDate": "21/01",
+    "at": "Éxodo 2-3",
+    "atChapters": 2,
+    "nt": "Efesios 1-6; Filipenses 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 21",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 22,
+    "sheetDate": "22/01",
+    "at": "Éxodo 4-6",
+    "atChapters": 3,
+    "nt": "Filipenses 3-4; Colosenses 1-4; 1 Tesalonicenses 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 22",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 23,
+    "sheetDate": "23/01",
+    "at": "Éxodo 7-9",
+    "atChapters": 3,
+    "nt": "1 Tesalonicenses 4-5; 2 Tesalonicenses 1-3; 1 Timoteo 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 23",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 24,
+    "sheetDate": "24/01",
+    "at": "Éxodo 10-11",
+    "atChapters": 2,
+    "nt": "1 Timoteo 4-6; 2 Timoteo 1-4; Tito 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 24",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 25,
+    "sheetDate": "25/01",
+    "at": "Éxodo 12-14",
+    "atChapters": 3,
+    "nt": "Tito 2-3; Filemón 1; Hebreos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 25",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 26,
+    "sheetDate": "26/01",
+    "at": "Éxodo 15-16",
+    "atChapters": 2,
+    "nt": "Hebreos 7-13; Santiago 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 26",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 27,
+    "sheetDate": "27/01",
+    "at": "Éxodo 17-19",
+    "atChapters": 3,
+    "nt": "Santiago 2-5; 1 Pedro 1-4",
+    "ntChapters": 8,
+    "psalm": "Salmo 27",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 28,
+    "sheetDate": "28/01",
+    "at": "Éxodo 20-21",
+    "atChapters": 2,
+    "nt": "1 Pedro 5; 2 Pedro 1-3; 1 Juan 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 28",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 29,
+    "sheetDate": "29/01",
+    "at": "Éxodo 22-24",
+    "atChapters": 3,
+    "nt": "2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-5",
+    "ntChapters": 8,
+    "psalm": "Salmo 29",
+    "proverb": "Proverbios 29"
+  },
+  {
+    "day": 30,
+    "sheetDate": "30/01",
+    "at": "Éxodo 25-26",
+    "atChapters": 2,
+    "nt": "Apocalipsis 6-14",
+    "ntChapters": 9,
+    "psalm": "Salmo 30",
+    "proverb": "Proverbios 30"
+  },
+  {
+    "day": 31,
+    "sheetDate": "31/01",
+    "at": "Éxodo 27-29",
+    "atChapters": 3,
+    "nt": "Apocalipsis 15-22",
+    "ntChapters": 8,
+    "psalm": "Salmo 31",
+    "proverb": "Proverbios 31"
+  },
+  {
+    "day": 32,
+    "sheetDate": "01/02",
+    "at": "Éxodo 30-31",
+    "atChapters": 2,
+    "nt": "Mateo 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 32",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 33,
+    "sheetDate": "02/02",
+    "at": "Éxodo 32-34",
+    "atChapters": 3,
+    "nt": "Mateo 10-19",
+    "ntChapters": 10,
+    "psalm": "Salmo 33",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 34,
+    "sheetDate": "03/02",
+    "at": "Éxodo 35-37",
+    "atChapters": 3,
+    "nt": "Mateo 20-28",
+    "ntChapters": 9,
+    "psalm": "Salmo 34",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 35,
+    "sheetDate": "04/02",
+    "at": "Éxodo 38-39",
+    "atChapters": 2,
+    "nt": "Marcos 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 35",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 36,
+    "sheetDate": "05/02",
+    "at": "Éxodo 40; Levítico 1-2",
+    "atChapters": 3,
+    "nt": "Marcos 10-16; Lucas 1-2",
+    "ntChapters": 9,
+    "psalm": "Salmo 36",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 37,
+    "sheetDate": "06/02",
+    "at": "Levítico 3-4",
+    "atChapters": 2,
+    "nt": "Lucas 3-12",
+    "ntChapters": 10,
+    "psalm": "Salmo 37",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 38,
+    "sheetDate": "07/02",
+    "at": "Levítico 5-7",
+    "atChapters": 3,
+    "nt": "Lucas 13-21",
+    "ntChapters": 9,
+    "psalm": "Salmo 38",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 39,
+    "sheetDate": "08/02",
+    "at": "Levítico 8-9",
+    "atChapters": 2,
+    "nt": "Lucas 22-24; Juan 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 39",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 40,
+    "sheetDate": "09/02",
+    "at": "Levítico 10-12",
+    "atChapters": 3,
+    "nt": "Juan 7-16",
+    "ntChapters": 10,
+    "psalm": "Salmo 40",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 41,
+    "sheetDate": "10/02",
+    "at": "Levítico 13-14",
+    "atChapters": 2,
+    "nt": "Juan 17-21; Hechos 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 41",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 42,
+    "sheetDate": "11/02",
+    "at": "Levítico 15-17",
+    "atChapters": 3,
+    "nt": "Hechos 5-13",
+    "ntChapters": 9,
+    "psalm": "Salmo 42",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 43,
+    "sheetDate": "12/02",
+    "at": "Levítico 18-19",
+    "atChapters": 2,
+    "nt": "Hechos 14-22",
+    "ntChapters": 9,
+    "psalm": "Salmo 43",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 44,
+    "sheetDate": "13/02",
+    "at": "Levítico 20-22",
+    "atChapters": 3,
+    "nt": "Hechos 23-28; Romanos 1-4",
+    "ntChapters": 10,
+    "psalm": "Salmo 44",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 45,
+    "sheetDate": "14/02",
+    "at": "Levítico 23-25",
+    "atChapters": 3,
+    "nt": "Romanos 5-13",
+    "ntChapters": 9,
+    "psalm": "Salmo 45",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 46,
+    "sheetDate": "15/02",
+    "at": "Levítico 26-27",
+    "atChapters": 2,
+    "nt": "Romanos 14-16; 1 Corintios 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 46",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 47,
+    "sheetDate": "16/02",
+    "at": "Números 1-3",
+    "atChapters": 3,
+    "nt": "1 Corintios 7-16",
+    "ntChapters": 10,
+    "psalm": "Salmo 47",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 48,
+    "sheetDate": "17/02",
+    "at": "Números 4-5",
+    "atChapters": 2,
+    "nt": "2 Corintios 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 48",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 49,
+    "sheetDate": "18/02",
+    "at": "Números 6-8",
+    "atChapters": 3,
+    "nt": "2 Corintios 10-13; Gálatas 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 49",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 50,
+    "sheetDate": "19/02",
+    "at": "Números 9-10",
+    "atChapters": 2,
+    "nt": "Gálatas 6; Efesios 1-6; Filipenses 1-2",
+    "ntChapters": 9,
+    "psalm": "Salmo 50",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 51,
+    "sheetDate": "20/02",
+    "at": "Números 11-13",
+    "atChapters": 3,
+    "nt": "Filipenses 3-4; Colosenses 1-4; 1 Tesalonicenses 1-4",
+    "ntChapters": 10,
+    "psalm": "Salmo 51",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 52,
+    "sheetDate": "21/02",
+    "at": "Números 14-15",
+    "atChapters": 2,
+    "nt": "1 Tesalonicenses 5; 2 Tesalonicenses 1-3; 1 Timoteo 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 52",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 53,
+    "sheetDate": "22/02",
+    "at": "Números 16-18",
+    "atChapters": 3,
+    "nt": "1 Timoteo 6; 2 Timoteo 1-4; Tito 1-3; Filemón 1",
+    "ntChapters": 9,
+    "psalm": "Salmo 53",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 54,
+    "sheetDate": "23/02",
+    "at": "Números 19-20",
+    "atChapters": 2,
+    "nt": "Hebreos 1-10",
+    "ntChapters": 10,
+    "psalm": "Salmo 54",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 55,
+    "sheetDate": "24/02",
+    "at": "Números 21-23",
+    "atChapters": 3,
+    "nt": "Hebreos 11-13; Santiago 1-5; 1 Pedro 1",
+    "ntChapters": 9,
+    "psalm": "Salmo 55",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 56,
+    "sheetDate": "25/02",
+    "at": "Números 24-26",
+    "atChapters": 3,
+    "nt": "1 Pedro 2-5; 2 Pedro 1-3; 1 Juan 1-2",
+    "ntChapters": 9,
+    "psalm": "Salmo 56",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 57,
+    "sheetDate": "26/02",
+    "at": "Números 27-28",
+    "atChapters": 2,
+    "nt": "1 Juan 3-5; 2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 57",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 58,
+    "sheetDate": "27/02",
+    "at": "Números 29-31",
+    "atChapters": 3,
+    "nt": "Apocalipsis 4-13",
+    "ntChapters": 10,
+    "psalm": "Salmo 58",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 59,
+    "sheetDate": "28/02",
+    "at": "Números 32-33",
+    "atChapters": 2,
+    "nt": "Apocalipsis 14-22",
+    "ntChapters": 9,
+    "psalm": "Salmo 59",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 60,
+    "sheetDate": "01/03",
+    "at": "Números 34-36",
+    "atChapters": 3,
+    "nt": "Mateo 1-8",
+    "ntChapters": 8,
+    "psalm": "Salmo 60",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 61,
+    "sheetDate": "02/03",
+    "at": "Deuteronomio 1-2",
+    "atChapters": 2,
+    "nt": "Mateo 9-17",
+    "ntChapters": 9,
+    "psalm": "Salmo 61",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 62,
+    "sheetDate": "03/03",
+    "at": "Deuteronomio 3-5",
+    "atChapters": 3,
+    "nt": "Mateo 18-25",
+    "ntChapters": 8,
+    "psalm": "Salmo 62",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 63,
+    "sheetDate": "04/03",
+    "at": "Deuteronomio 6-7",
+    "atChapters": 2,
+    "nt": "Mateo 26-28; Marcos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 63",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 64,
+    "sheetDate": "05/03",
+    "at": "Deuteronomio 8-10",
+    "atChapters": 3,
+    "nt": "Marcos 7-14",
+    "ntChapters": 8,
+    "psalm": "Salmo 64",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 65,
+    "sheetDate": "06/03",
+    "at": "Deuteronomio 11-12",
+    "atChapters": 2,
+    "nt": "Marcos 15-16; Lucas 1-6",
+    "ntChapters": 8,
+    "psalm": "Salmo 65",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 66,
+    "sheetDate": "07/03",
+    "at": "Deuteronomio 13-15",
+    "atChapters": 3,
+    "nt": "Lucas 7-15",
+    "ntChapters": 9,
+    "psalm": "Salmo 66",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 67,
+    "sheetDate": "08/03",
+    "at": "Deuteronomio 16-18",
+    "atChapters": 3,
+    "nt": "Lucas 16-23",
+    "ntChapters": 8,
+    "psalm": "Salmo 67",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 68,
+    "sheetDate": "09/03",
+    "at": "Deuteronomio 19-20",
+    "atChapters": 2,
+    "nt": "Lucas 24; Juan 1-7",
+    "ntChapters": 8,
+    "psalm": "Salmo 68",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 69,
+    "sheetDate": "10/03",
+    "at": "Deuteronomio 21-23",
+    "atChapters": 3,
+    "nt": "Juan 8-16",
+    "ntChapters": 9,
+    "psalm": "Salmo 69",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 70,
+    "sheetDate": "11/03",
+    "at": "Deuteronomio 24-25",
+    "atChapters": 2,
+    "nt": "Juan 17-21; Hechos 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 70",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 71,
+    "sheetDate": "12/03",
+    "at": "Deuteronomio 26-28",
+    "atChapters": 3,
+    "nt": "Hechos 4-12",
+    "ntChapters": 9,
+    "psalm": "Salmo 71",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 72,
+    "sheetDate": "13/03",
+    "at": "Deuteronomio 29-30",
+    "atChapters": 2,
+    "nt": "Hechos 13-20",
+    "ntChapters": 8,
+    "psalm": "Salmo 72",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 73,
+    "sheetDate": "14/03",
+    "at": "Deuteronomio 31-33",
+    "atChapters": 3,
+    "nt": "Hechos 21-28",
+    "ntChapters": 8,
+    "psalm": "Salmo 73",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 74,
+    "sheetDate": "15/03",
+    "at": "Deuteronomio 34; Josué 1",
+    "atChapters": 2,
+    "nt": "Romanos 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 74",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 75,
+    "sheetDate": "16/03",
+    "at": "Josué 2-4",
+    "atChapters": 3,
+    "nt": "Romanos 10-16; 1 Corintios 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 75",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 76,
+    "sheetDate": "17/03",
+    "at": "Josué 5-6",
+    "atChapters": 2,
+    "nt": "1 Corintios 2-10",
+    "ntChapters": 9,
+    "psalm": "Salmo 76",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 77,
+    "sheetDate": "18/03",
+    "at": "Josué 7-9",
+    "atChapters": 3,
+    "nt": "1 Corintios 11-16; 2 Corintios 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 77",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 78,
+    "sheetDate": "19/03",
+    "at": "Josué 10-12",
+    "atChapters": 3,
+    "nt": "2 Corintios 3-10",
+    "ntChapters": 8,
+    "psalm": "Salmo 78",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 79,
+    "sheetDate": "20/03",
+    "at": "Josué 13-14",
+    "atChapters": 2,
+    "nt": "2 Corintios 11-13; Gálatas 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 79",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 80,
+    "sheetDate": "21/03",
+    "at": "Josué 15-17",
+    "atChapters": 3,
+    "nt": "Efesios 1-6; Filipenses 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 80",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 81,
+    "sheetDate": "22/03",
+    "at": "Josué 18-19",
+    "atChapters": 2,
+    "nt": "Filipenses 3-4; Colosenses 1-4; 1 Tesalonicenses 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 81",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 82,
+    "sheetDate": "23/03",
+    "at": "Josué 20-22",
+    "atChapters": 3,
+    "nt": "1 Tesalonicenses 4-5; 2 Tesalonicenses 1-3; 1 Timoteo 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 82",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 83,
+    "sheetDate": "24/03",
+    "at": "Josué 23-24",
+    "atChapters": 2,
+    "nt": "1 Timoteo 4-6; 2 Timoteo 1-4; Tito 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 83",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 84,
+    "sheetDate": "25/03",
+    "at": "Jueces 1-3",
+    "atChapters": 3,
+    "nt": "Tito 2-3; Filemón 1; Hebreos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 84",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 85,
+    "sheetDate": "26/03",
+    "at": "Jueces 4-5",
+    "atChapters": 2,
+    "nt": "Hebreos 7-13; Santiago 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 85",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 86,
+    "sheetDate": "27/03",
+    "at": "Jueces 6-8",
+    "atChapters": 3,
+    "nt": "Santiago 2-5; 1 Pedro 1-4",
+    "ntChapters": 8,
+    "psalm": "Salmo 86",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 87,
+    "sheetDate": "28/03",
+    "at": "Jueces 9-10",
+    "atChapters": 2,
+    "nt": "1 Pedro 5; 2 Pedro 1-3; 1 Juan 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 87",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 88,
+    "sheetDate": "29/03",
+    "at": "Jueces 11-13",
+    "atChapters": 3,
+    "nt": "2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-5",
+    "ntChapters": 8,
+    "psalm": "Salmo 88",
+    "proverb": "Proverbios 29"
+  },
+  {
+    "day": 89,
+    "sheetDate": "30/03",
+    "at": "Jueces 14-16",
+    "atChapters": 3,
+    "nt": "Apocalipsis 6-14",
+    "ntChapters": 9,
+    "psalm": "Salmo 89",
+    "proverb": "Proverbios 30"
+  },
+  {
+    "day": 90,
+    "sheetDate": "31/03",
+    "at": "Jueces 17-18",
+    "atChapters": 2,
+    "nt": "Apocalipsis 15-22",
+    "ntChapters": 8,
+    "psalm": "Salmo 90",
+    "proverb": "Proverbios 31"
+  },
+  {
+    "day": 91,
+    "sheetDate": "01/04",
+    "at": "Jueces 19-21",
+    "atChapters": 3,
+    "nt": "Mateo 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 91",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 92,
+    "sheetDate": "02/04",
+    "at": "Rut 1-2",
+    "atChapters": 2,
+    "nt": "Mateo 10-17",
+    "ntChapters": 8,
+    "psalm": "Salmo 92",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 93,
+    "sheetDate": "03/04",
+    "at": "Rut 3-4; 1 Samuel 1",
+    "atChapters": 3,
+    "nt": "Mateo 18-26",
+    "ntChapters": 9,
+    "psalm": "Salmo 93",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 94,
+    "sheetDate": "04/04",
+    "at": "1 Samuel 2-3",
+    "atChapters": 2,
+    "nt": "Mateo 27-28; Marcos 1-7",
+    "ntChapters": 9,
+    "psalm": "Salmo 94",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 95,
+    "sheetDate": "05/04",
+    "at": "1 Samuel 4-6",
+    "atChapters": 3,
+    "nt": "Marcos 8-15",
+    "ntChapters": 8,
+    "psalm": "Salmo 95",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 96,
+    "sheetDate": "06/04",
+    "at": "1 Samuel 7-8",
+    "atChapters": 2,
+    "nt": "Marcos 16; Lucas 1-8",
+    "ntChapters": 9,
+    "psalm": "Salmo 96",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 97,
+    "sheetDate": "07/04",
+    "at": "1 Samuel 9-11",
+    "atChapters": 3,
+    "nt": "Lucas 9-17",
+    "ntChapters": 9,
+    "psalm": "Salmo 97",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 98,
+    "sheetDate": "08/04",
+    "at": "1 Samuel 12-13",
+    "atChapters": 2,
+    "nt": "Lucas 18-24; Juan 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 98",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 99,
+    "sheetDate": "09/04",
+    "at": "1 Samuel 14-16",
+    "atChapters": 3,
+    "nt": "Juan 2-10",
+    "ntChapters": 9,
+    "psalm": "Salmo 99",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 100,
+    "sheetDate": "10/04",
+    "at": "1 Samuel 17-19",
+    "atChapters": 3,
+    "nt": "Juan 11-19",
+    "ntChapters": 9,
+    "psalm": "Salmo 100",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 101,
+    "sheetDate": "11/04",
+    "at": "1 Samuel 20-21",
+    "atChapters": 2,
+    "nt": "Juan 20-21; Hechos 1-6",
+    "ntChapters": 8,
+    "psalm": "Salmo 101",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 102,
+    "sheetDate": "12/04",
+    "at": "1 Samuel 22-24",
+    "atChapters": 3,
+    "nt": "Hechos 7-15",
+    "ntChapters": 9,
+    "psalm": "Salmo 102",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 103,
+    "sheetDate": "13/04",
+    "at": "1 Samuel 25-26",
+    "atChapters": 2,
+    "nt": "Hechos 16-24",
+    "ntChapters": 9,
+    "psalm": "Salmo 103",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 104,
+    "sheetDate": "14/04",
+    "at": "1 Samuel 27-29",
+    "atChapters": 3,
+    "nt": "Hechos 25-28; Romanos 1-4",
+    "ntChapters": 8,
+    "psalm": "Salmo 104",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 105,
+    "sheetDate": "15/04",
+    "at": "1 Samuel 30-31",
+    "atChapters": 2,
+    "nt": "Romanos 5-13",
+    "ntChapters": 9,
+    "psalm": "Salmo 105",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 106,
+    "sheetDate": "16/04",
+    "at": "2 Samuel 1-3",
+    "atChapters": 3,
+    "nt": "Romanos 14-16; 1 Corintios 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 106",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 107,
+    "sheetDate": "17/04",
+    "at": "2 Samuel 4-5",
+    "atChapters": 2,
+    "nt": "1 Corintios 7-14",
+    "ntChapters": 8,
+    "psalm": "Salmo 107",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 108,
+    "sheetDate": "18/04",
+    "at": "2 Samuel 6-8",
+    "atChapters": 3,
+    "nt": "1 Corintios 15-16; 2 Corintios 1-7",
+    "ntChapters": 9,
+    "psalm": "Salmo 108",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 109,
+    "sheetDate": "19/04",
+    "at": "2 Samuel 9-10",
+    "atChapters": 2,
+    "nt": "2 Corintios 8-13; Gálatas 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 109",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 110,
+    "sheetDate": "20/04",
+    "at": "2 Samuel 11-13",
+    "atChapters": 3,
+    "nt": "Gálatas 4-6; Efesios 1-5",
+    "ntChapters": 8,
+    "psalm": "Salmo 110",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 111,
+    "sheetDate": "21/04",
+    "at": "2 Samuel 14-16",
+    "atChapters": 3,
+    "nt": "Efesios 6; Filipenses 1-4; Colosenses 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 111",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 112,
+    "sheetDate": "22/04",
+    "at": "2 Samuel 17-18",
+    "atChapters": 2,
+    "nt": "1 Tesalonicenses 1-5; 2 Tesalonicenses 1-3; 1 Timoteo 1",
+    "ntChapters": 9,
+    "psalm": "Salmo 112",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 113,
+    "sheetDate": "23/04",
+    "at": "2 Samuel 19-21",
+    "atChapters": 3,
+    "nt": "1 Timoteo 2-6; 2 Timoteo 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 113",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 114,
+    "sheetDate": "24/04",
+    "at": "2 Samuel 22-23",
+    "atChapters": 2,
+    "nt": "2 Timoteo 4; Tito 1-3; Filemón 1; Hebreos 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 114",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 115,
+    "sheetDate": "25/04",
+    "at": "2 Samuel 24; 1 Reyes 1-2",
+    "atChapters": 3,
+    "nt": "Hebreos 5-13",
+    "ntChapters": 9,
+    "psalm": "Salmo 115",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 116,
+    "sheetDate": "26/04",
+    "at": "1 Reyes 3-4",
+    "atChapters": 2,
+    "nt": "Santiago 1-5; 1 Pedro 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 116",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 117,
+    "sheetDate": "27/04",
+    "at": "1 Reyes 5-7",
+    "atChapters": 3,
+    "nt": "1 Pedro 4-5; 2 Pedro 1-3; 1 Juan 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 117",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 118,
+    "sheetDate": "28/04",
+    "at": "1 Reyes 8-9",
+    "atChapters": 2,
+    "nt": "1 Juan 5; 2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 118",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 119,
+    "sheetDate": "29/04",
+    "at": "1 Reyes 10-12",
+    "atChapters": 3,
+    "nt": "Apocalipsis 6-13",
+    "ntChapters": 8,
+    "psalm": "Salmo 119",
+    "proverb": "Proverbios 29"
+  },
+  {
+    "day": 120,
+    "sheetDate": "30/04",
+    "at": "1 Reyes 13-14",
+    "atChapters": 2,
+    "nt": "Apocalipsis 14-22",
+    "ntChapters": 9,
+    "psalm": "Salmo 120",
+    "proverb": "Proverbios 30"
+  },
+  {
+    "day": 121,
+    "sheetDate": "01/05",
+    "at": "1 Reyes 15-17",
+    "atChapters": 3,
+    "nt": "Mateo 1-8",
+    "ntChapters": 8,
+    "psalm": "Salmo 121",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 122,
+    "sheetDate": "02/05",
+    "at": "1 Reyes 18-20",
+    "atChapters": 3,
+    "nt": "Mateo 9-17",
+    "ntChapters": 9,
+    "psalm": "Salmo 122",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 123,
+    "sheetDate": "03/05",
+    "at": "1 Reyes 21-22",
+    "atChapters": 2,
+    "nt": "Mateo 18-25",
+    "ntChapters": 8,
+    "psalm": "Salmo 123",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 124,
+    "sheetDate": "04/05",
+    "at": "2 Reyes 1-3",
+    "atChapters": 3,
+    "nt": "Mateo 26-28; Marcos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 124",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 125,
+    "sheetDate": "05/05",
+    "at": "2 Reyes 4-5",
+    "atChapters": 2,
+    "nt": "Marcos 7-14",
+    "ntChapters": 8,
+    "psalm": "Salmo 125",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 126,
+    "sheetDate": "06/05",
+    "at": "2 Reyes 6-8",
+    "atChapters": 3,
+    "nt": "Marcos 15-16; Lucas 1-6",
+    "ntChapters": 8,
+    "psalm": "Salmo 126",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 127,
+    "sheetDate": "07/05",
+    "at": "2 Reyes 9-10",
+    "atChapters": 2,
+    "nt": "Lucas 7-15",
+    "ntChapters": 9,
+    "psalm": "Salmo 127",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 128,
+    "sheetDate": "08/05",
+    "at": "2 Reyes 11-13",
+    "atChapters": 3,
+    "nt": "Lucas 16-23",
+    "ntChapters": 8,
+    "psalm": "Salmo 128",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 129,
+    "sheetDate": "09/05",
+    "at": "2 Reyes 14-15",
+    "atChapters": 2,
+    "nt": "Lucas 24; Juan 1-7",
+    "ntChapters": 8,
+    "psalm": "Salmo 129",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 130,
+    "sheetDate": "10/05",
+    "at": "2 Reyes 16-18",
+    "atChapters": 3,
+    "nt": "Juan 8-16",
+    "ntChapters": 9,
+    "psalm": "Salmo 130",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 131,
+    "sheetDate": "11/05",
+    "at": "2 Reyes 19-20",
+    "atChapters": 2,
+    "nt": "Juan 17-21; Hechos 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 131",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 132,
+    "sheetDate": "12/05",
+    "at": "2 Reyes 21-23",
+    "atChapters": 3,
+    "nt": "Hechos 4-12",
+    "ntChapters": 9,
+    "psalm": "Salmo 132",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 133,
+    "sheetDate": "13/05",
+    "at": "2 Reyes 24-25; 1 Crónicas 1",
+    "atChapters": 3,
+    "nt": "Hechos 13-20",
+    "ntChapters": 8,
+    "psalm": "Salmo 133",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 134,
+    "sheetDate": "14/05",
+    "at": "1 Crónicas 2-3",
+    "atChapters": 2,
+    "nt": "Hechos 21-28",
+    "ntChapters": 8,
+    "psalm": "Salmo 134",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 135,
+    "sheetDate": "15/05",
+    "at": "1 Crónicas 4-6",
+    "atChapters": 3,
+    "nt": "Romanos 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 135",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 136,
+    "sheetDate": "16/05",
+    "at": "1 Crónicas 7-8",
+    "atChapters": 2,
+    "nt": "Romanos 10-16; 1 Corintios 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 136",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 137,
+    "sheetDate": "17/05",
+    "at": "1 Crónicas 9-11",
+    "atChapters": 3,
+    "nt": "1 Corintios 2-10",
+    "ntChapters": 9,
+    "psalm": "Salmo 137",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 138,
+    "sheetDate": "18/05",
+    "at": "1 Crónicas 12-13",
+    "atChapters": 2,
+    "nt": "1 Corintios 11-16; 2 Corintios 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 138",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 139,
+    "sheetDate": "19/05",
+    "at": "1 Crónicas 14-16",
+    "atChapters": 3,
+    "nt": "2 Corintios 3-10",
+    "ntChapters": 8,
+    "psalm": "Salmo 139",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 140,
+    "sheetDate": "20/05",
+    "at": "1 Crónicas 17-18",
+    "atChapters": 2,
+    "nt": "2 Corintios 11-13; Gálatas 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 140",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 141,
+    "sheetDate": "21/05",
+    "at": "1 Crónicas 19-21",
+    "atChapters": 3,
+    "nt": "Efesios 1-6; Filipenses 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 141",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 142,
+    "sheetDate": "22/05",
+    "at": "1 Crónicas 22-23",
+    "atChapters": 2,
+    "nt": "Filipenses 3-4; Colosenses 1-4; 1 Tesalonicenses 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 142",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 143,
+    "sheetDate": "23/05",
+    "at": "1 Crónicas 24-26",
+    "atChapters": 3,
+    "nt": "1 Tesalonicenses 4-5; 2 Tesalonicenses 1-3; 1 Timoteo 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 143",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 144,
+    "sheetDate": "24/05",
+    "at": "1 Crónicas 27-29",
+    "atChapters": 3,
+    "nt": "1 Timoteo 4-6; 2 Timoteo 1-4; Tito 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 144",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 145,
+    "sheetDate": "25/05",
+    "at": "2 Crónicas 1-2",
+    "atChapters": 2,
+    "nt": "Tito 2-3; Filemón 1; Hebreos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 145",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 146,
+    "sheetDate": "26/05",
+    "at": "2 Crónicas 3-5",
+    "atChapters": 3,
+    "nt": "Hebreos 7-13; Santiago 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 146",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 147,
+    "sheetDate": "27/05",
+    "at": "2 Crónicas 6-7",
+    "atChapters": 2,
+    "nt": "Santiago 2-5; 1 Pedro 1-4",
+    "ntChapters": 8,
+    "psalm": "Salmo 147",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 148,
+    "sheetDate": "28/05",
+    "at": "2 Crónicas 8-10",
+    "atChapters": 3,
+    "nt": "1 Pedro 5; 2 Pedro 1-3; 1 Juan 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 148",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 149,
+    "sheetDate": "29/05",
+    "at": "2 Crónicas 11-12",
+    "atChapters": 2,
+    "nt": "2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-5",
+    "ntChapters": 8,
+    "psalm": "Salmo 149",
+    "proverb": "Proverbios 29"
+  },
+  {
+    "day": 150,
+    "sheetDate": "30/05",
+    "at": "2 Crónicas 13-15",
+    "atChapters": 3,
+    "nt": "Apocalipsis 6-14",
+    "ntChapters": 9,
+    "psalm": "Salmo 150",
+    "proverb": "Proverbios 30"
+  },
+  {
+    "day": 151,
+    "sheetDate": "31/05",
+    "at": "2 Crónicas 16-17",
+    "atChapters": 2,
+    "nt": "Apocalipsis 15-22",
+    "ntChapters": 8,
+    "psalm": "Salmo 1",
+    "proverb": "Proverbios 31"
+  },
+  {
+    "day": 152,
+    "sheetDate": "01/06",
+    "at": "2 Crónicas 18-20",
+    "atChapters": 3,
+    "nt": "Mateo 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 2",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 153,
+    "sheetDate": "02/06",
+    "at": "2 Crónicas 21-22",
+    "atChapters": 2,
+    "nt": "Mateo 10-17",
+    "ntChapters": 8,
+    "psalm": "Salmo 3",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 154,
+    "sheetDate": "03/06",
+    "at": "2 Crónicas 23-25",
+    "atChapters": 3,
+    "nt": "Mateo 18-26",
+    "ntChapters": 9,
+    "psalm": "Salmo 4",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 155,
+    "sheetDate": "04/06",
+    "at": "2 Crónicas 26-28",
+    "atChapters": 3,
+    "nt": "Mateo 27-28; Marcos 1-7",
+    "ntChapters": 9,
+    "psalm": "Salmo 5",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 156,
+    "sheetDate": "05/06",
+    "at": "2 Crónicas 29-30",
+    "atChapters": 2,
+    "nt": "Marcos 8-15",
+    "ntChapters": 8,
+    "psalm": "Salmo 6",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 157,
+    "sheetDate": "06/06",
+    "at": "2 Crónicas 31-33",
+    "atChapters": 3,
+    "nt": "Marcos 16; Lucas 1-8",
+    "ntChapters": 9,
+    "psalm": "Salmo 7",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 158,
+    "sheetDate": "07/06",
+    "at": "2 Crónicas 34-35",
+    "atChapters": 2,
+    "nt": "Lucas 9-17",
+    "ntChapters": 9,
+    "psalm": "Salmo 8",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 159,
+    "sheetDate": "08/06",
+    "at": "2 Crónicas 36; Esdras 1-2",
+    "atChapters": 3,
+    "nt": "Lucas 18-24; Juan 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 9",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 160,
+    "sheetDate": "09/06",
+    "at": "Esdras 3-4",
+    "atChapters": 2,
+    "nt": "Juan 2-10",
+    "ntChapters": 9,
+    "psalm": "Salmo 10",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 161,
+    "sheetDate": "10/06",
+    "at": "Esdras 5-7",
+    "atChapters": 3,
+    "nt": "Juan 11-19",
+    "ntChapters": 9,
+    "psalm": "Salmo 11",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 162,
+    "sheetDate": "11/06",
+    "at": "Esdras 8-9",
+    "atChapters": 2,
+    "nt": "Juan 20-21; Hechos 1-6",
+    "ntChapters": 8,
+    "psalm": "Salmo 12",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 163,
+    "sheetDate": "12/06",
+    "at": "Esdras 10; Nehemías 1-2",
+    "atChapters": 3,
+    "nt": "Hechos 7-15",
+    "ntChapters": 9,
+    "psalm": "Salmo 13",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 164,
+    "sheetDate": "13/06",
+    "at": "Nehemías 3-4",
+    "atChapters": 2,
+    "nt": "Hechos 16-24",
+    "ntChapters": 9,
+    "psalm": "Salmo 14",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 165,
+    "sheetDate": "14/06",
+    "at": "Nehemías 5-7",
+    "atChapters": 3,
+    "nt": "Hechos 25-28; Romanos 1-4",
+    "ntChapters": 8,
+    "psalm": "Salmo 15",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 166,
+    "sheetDate": "15/06",
+    "at": "Nehemías 8-10",
+    "atChapters": 3,
+    "nt": "Romanos 5-13",
+    "ntChapters": 9,
+    "psalm": "Salmo 16",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 167,
+    "sheetDate": "16/06",
+    "at": "Nehemías 11-12",
+    "atChapters": 2,
+    "nt": "Romanos 14-16; 1 Corintios 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 17",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 168,
+    "sheetDate": "17/06",
+    "at": "Nehemías 13; Ester 1-2",
+    "atChapters": 3,
+    "nt": "1 Corintios 7-14",
+    "ntChapters": 8,
+    "psalm": "Salmo 18",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 169,
+    "sheetDate": "18/06",
+    "at": "Ester 3-4",
+    "atChapters": 2,
+    "nt": "1 Corintios 15-16; 2 Corintios 1-7",
+    "ntChapters": 9,
+    "psalm": "Salmo 19",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 170,
+    "sheetDate": "19/06",
+    "at": "Ester 5-7",
+    "atChapters": 3,
+    "nt": "2 Corintios 8-13; Gálatas 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 20",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 171,
+    "sheetDate": "20/06",
+    "at": "Ester 8-9",
+    "atChapters": 2,
+    "nt": "Gálatas 4-6; Efesios 1-5",
+    "ntChapters": 8,
+    "psalm": "Salmo 21",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 172,
+    "sheetDate": "21/06",
+    "at": "Ester 10; Job 1-2",
+    "atChapters": 3,
+    "nt": "Efesios 6; Filipenses 1-4; Colosenses 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 22",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 173,
+    "sheetDate": "22/06",
+    "at": "Job 3-4",
+    "atChapters": 2,
+    "nt": "1 Tesalonicenses 1-5; 2 Tesalonicenses 1-3; 1 Timoteo 1",
+    "ntChapters": 9,
+    "psalm": "Salmo 23",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 174,
+    "sheetDate": "23/06",
+    "at": "Job 5-7",
+    "atChapters": 3,
+    "nt": "1 Timoteo 2-6; 2 Timoteo 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 24",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 175,
+    "sheetDate": "24/06",
+    "at": "Job 8-9",
+    "atChapters": 2,
+    "nt": "2 Timoteo 4; Tito 1-3; Filemón 1; Hebreos 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 25",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 176,
+    "sheetDate": "25/06",
+    "at": "Job 10-12",
+    "atChapters": 3,
+    "nt": "Hebreos 5-13",
+    "ntChapters": 9,
+    "psalm": "Salmo 26",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 177,
+    "sheetDate": "26/06",
+    "at": "Job 13-15",
+    "atChapters": 3,
+    "nt": "Santiago 1-5; 1 Pedro 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 27",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 178,
+    "sheetDate": "27/06",
+    "at": "Job 16-17",
+    "atChapters": 2,
+    "nt": "1 Pedro 4-5; 2 Pedro 1-3; 1 Juan 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 28",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 179,
+    "sheetDate": "28/06",
+    "at": "Job 18-20",
+    "atChapters": 3,
+    "nt": "1 Juan 5; 2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 29",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 180,
+    "sheetDate": "29/06",
+    "at": "Job 21-22",
+    "atChapters": 2,
+    "nt": "Apocalipsis 6-13",
+    "ntChapters": 8,
+    "psalm": "Salmo 30",
+    "proverb": "Proverbios 29"
+  },
+  {
+    "day": 181,
+    "sheetDate": "30/06",
+    "at": "Job 23-25",
+    "atChapters": 3,
+    "nt": "Apocalipsis 14-22",
+    "ntChapters": 9,
+    "psalm": "Salmo 31",
+    "proverb": "Proverbios 30"
+  },
+  {
+    "day": 182,
+    "sheetDate": "01/07",
+    "at": "Job 26-27",
+    "atChapters": 2,
+    "nt": "Mateo 1-8",
+    "ntChapters": 8,
+    "psalm": "Salmo 32",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 183,
+    "sheetDate": "02/07",
+    "at": "Job 28-30",
+    "atChapters": 3,
+    "nt": "Mateo 9-17",
+    "ntChapters": 9,
+    "psalm": "Salmo 33",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 184,
+    "sheetDate": "03/07",
+    "at": "Job 31-32",
+    "atChapters": 2,
+    "nt": "Mateo 18-25",
+    "ntChapters": 8,
+    "psalm": "Salmo 34",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 185,
+    "sheetDate": "04/07",
+    "at": "Job 33-35",
+    "atChapters": 3,
+    "nt": "Mateo 26-28; Marcos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 35",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 186,
+    "sheetDate": "05/07",
+    "at": "Job 36-37",
+    "atChapters": 2,
+    "nt": "Marcos 7-14",
+    "ntChapters": 8,
+    "psalm": "Salmo 36",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 187,
+    "sheetDate": "06/07",
+    "at": "Job 38-40",
+    "atChapters": 3,
+    "nt": "Marcos 15-16; Lucas 1-6",
+    "ntChapters": 8,
+    "psalm": "Salmo 37",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 188,
+    "sheetDate": "07/07",
+    "at": "Job 41-42",
+    "atChapters": 2,
+    "nt": "Lucas 7-15",
+    "ntChapters": 9,
+    "psalm": "Salmo 38",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 189,
+    "sheetDate": "08/07",
+    "at": "Salmos 1-3",
+    "atChapters": 3,
+    "nt": "Lucas 16-23",
+    "ntChapters": 8,
+    "psalm": "Salmo 39",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 190,
+    "sheetDate": "09/07",
+    "at": "Salmos 4-6",
+    "atChapters": 3,
+    "nt": "Lucas 24; Juan 1-7",
+    "ntChapters": 8,
+    "psalm": "Salmo 40",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 191,
+    "sheetDate": "10/07",
+    "at": "Salmos 7-8",
+    "atChapters": 2,
+    "nt": "Juan 8-16",
+    "ntChapters": 9,
+    "psalm": "Salmo 41",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 192,
+    "sheetDate": "11/07",
+    "at": "Salmos 9-11",
+    "atChapters": 3,
+    "nt": "Juan 17-21; Hechos 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 42",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 193,
+    "sheetDate": "12/07",
+    "at": "Salmos 12-13",
+    "atChapters": 2,
+    "nt": "Hechos 4-12",
+    "ntChapters": 9,
+    "psalm": "Salmo 43",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 194,
+    "sheetDate": "13/07",
+    "at": "Salmos 14-16",
+    "atChapters": 3,
+    "nt": "Hechos 13-20",
+    "ntChapters": 8,
+    "psalm": "Salmo 44",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 195,
+    "sheetDate": "14/07",
+    "at": "Salmos 17-18",
+    "atChapters": 2,
+    "nt": "Hechos 21-28",
+    "ntChapters": 8,
+    "psalm": "Salmo 45",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 196,
+    "sheetDate": "15/07",
+    "at": "Salmos 19-21",
+    "atChapters": 3,
+    "nt": "Romanos 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 46",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 197,
+    "sheetDate": "16/07",
+    "at": "Salmos 22-23",
+    "atChapters": 2,
+    "nt": "Romanos 10-16; 1 Corintios 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 47",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 198,
+    "sheetDate": "17/07",
+    "at": "Salmos 24-26",
+    "atChapters": 3,
+    "nt": "1 Corintios 2-10",
+    "ntChapters": 9,
+    "psalm": "Salmo 48",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 199,
+    "sheetDate": "18/07",
+    "at": "Salmos 27-28",
+    "atChapters": 2,
+    "nt": "1 Corintios 11-16; 2 Corintios 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 49",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 200,
+    "sheetDate": "19/07",
+    "at": "Salmos 29-31",
+    "atChapters": 3,
+    "nt": "2 Corintios 3-10",
+    "ntChapters": 8,
+    "psalm": "Salmo 50",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 201,
+    "sheetDate": "20/07",
+    "at": "Salmos 32-34",
+    "atChapters": 3,
+    "nt": "2 Corintios 11-13; Gálatas 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 51",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 202,
+    "sheetDate": "21/07",
+    "at": "Salmos 35-36",
+    "atChapters": 2,
+    "nt": "Efesios 1-6; Filipenses 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 52",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 203,
+    "sheetDate": "22/07",
+    "at": "Salmos 37-39",
+    "atChapters": 3,
+    "nt": "Filipenses 3-4; Colosenses 1-4; 1 Tesalonicenses 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 53",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 204,
+    "sheetDate": "23/07",
+    "at": "Salmos 40-41",
+    "atChapters": 2,
+    "nt": "1 Tesalonicenses 4-5; 2 Tesalonicenses 1-3; 1 Timoteo 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 54",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 205,
+    "sheetDate": "24/07",
+    "at": "Salmos 42-44",
+    "atChapters": 3,
+    "nt": "1 Timoteo 4-6; 2 Timoteo 1-4; Tito 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 55",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 206,
+    "sheetDate": "25/07",
+    "at": "Salmos 45-46",
+    "atChapters": 2,
+    "nt": "Tito 2-3; Filemón 1; Hebreos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 56",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 207,
+    "sheetDate": "26/07",
+    "at": "Salmos 47-49",
+    "atChapters": 3,
+    "nt": "Hebreos 7-13; Santiago 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 57",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 208,
+    "sheetDate": "27/07",
+    "at": "Salmos 50-51",
+    "atChapters": 2,
+    "nt": "Santiago 2-5; 1 Pedro 1-4",
+    "ntChapters": 8,
+    "psalm": "Salmo 58",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 209,
+    "sheetDate": "28/07",
+    "at": "Salmos 52-54",
+    "atChapters": 3,
+    "nt": "1 Pedro 5; 2 Pedro 1-3; 1 Juan 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 59",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 210,
+    "sheetDate": "29/07",
+    "at": "Salmos 55-56",
+    "atChapters": 2,
+    "nt": "2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-5",
+    "ntChapters": 8,
+    "psalm": "Salmo 60",
+    "proverb": "Proverbios 29"
+  },
+  {
+    "day": 211,
+    "sheetDate": "30/07",
+    "at": "Salmos 57-59",
+    "atChapters": 3,
+    "nt": "Apocalipsis 6-14",
+    "ntChapters": 9,
+    "psalm": "Salmo 61",
+    "proverb": "Proverbios 30"
+  },
+  {
+    "day": 212,
+    "sheetDate": "31/07",
+    "at": "Salmos 60-62",
+    "atChapters": 3,
+    "nt": "Apocalipsis 15-22",
+    "ntChapters": 8,
+    "psalm": "Salmo 62",
+    "proverb": "Proverbios 31"
+  },
+  {
+    "day": 213,
+    "sheetDate": "01/08",
+    "at": "Salmos 63-64",
+    "atChapters": 2,
+    "nt": "Mateo 1-8",
+    "ntChapters": 8,
+    "psalm": "Salmo 63",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 214,
+    "sheetDate": "02/08",
+    "at": "Salmos 65-67",
+    "atChapters": 3,
+    "nt": "Mateo 9-17",
+    "ntChapters": 9,
+    "psalm": "Salmo 64",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 215,
+    "sheetDate": "03/08",
+    "at": "Salmos 68-69",
+    "atChapters": 2,
+    "nt": "Mateo 18-25",
+    "ntChapters": 8,
+    "psalm": "Salmo 65",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 216,
+    "sheetDate": "04/08",
+    "at": "Salmos 70-72",
+    "atChapters": 3,
+    "nt": "Mateo 26-28; Marcos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 66",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 217,
+    "sheetDate": "05/08",
+    "at": "Salmos 73-74",
+    "atChapters": 2,
+    "nt": "Marcos 7-14",
+    "ntChapters": 8,
+    "psalm": "Salmo 67",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 218,
+    "sheetDate": "06/08",
+    "at": "Salmos 75-77",
+    "atChapters": 3,
+    "nt": "Marcos 15-16; Lucas 1-6",
+    "ntChapters": 8,
+    "psalm": "Salmo 68",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 219,
+    "sheetDate": "07/08",
+    "at": "Salmos 78-79",
+    "atChapters": 2,
+    "nt": "Lucas 7-15",
+    "ntChapters": 9,
+    "psalm": "Salmo 69",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 220,
+    "sheetDate": "08/08",
+    "at": "Salmos 80-82",
+    "atChapters": 3,
+    "nt": "Lucas 16-23",
+    "ntChapters": 8,
+    "psalm": "Salmo 70",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 221,
+    "sheetDate": "09/08",
+    "at": "Salmos 83-84",
+    "atChapters": 2,
+    "nt": "Lucas 24; Juan 1-7",
+    "ntChapters": 8,
+    "psalm": "Salmo 71",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 222,
+    "sheetDate": "10/08",
+    "at": "Salmos 85-87",
+    "atChapters": 3,
+    "nt": "Juan 8-16",
+    "ntChapters": 9,
+    "psalm": "Salmo 72",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 223,
+    "sheetDate": "11/08",
+    "at": "Salmos 88-90",
+    "atChapters": 3,
+    "nt": "Juan 17-21; Hechos 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 73",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 224,
+    "sheetDate": "12/08",
+    "at": "Salmos 91-92",
+    "atChapters": 2,
+    "nt": "Hechos 4-12",
+    "ntChapters": 9,
+    "psalm": "Salmo 74",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 225,
+    "sheetDate": "13/08",
+    "at": "Salmos 93-95",
+    "atChapters": 3,
+    "nt": "Hechos 13-20",
+    "ntChapters": 8,
+    "psalm": "Salmo 75",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 226,
+    "sheetDate": "14/08",
+    "at": "Salmos 96-97",
+    "atChapters": 2,
+    "nt": "Hechos 21-28",
+    "ntChapters": 8,
+    "psalm": "Salmo 76",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 227,
+    "sheetDate": "15/08",
+    "at": "Salmos 98-100",
+    "atChapters": 3,
+    "nt": "Romanos 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 77",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 228,
+    "sheetDate": "16/08",
+    "at": "Salmos 101-102",
+    "atChapters": 2,
+    "nt": "Romanos 10-16; 1 Corintios 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 78",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 229,
+    "sheetDate": "17/08",
+    "at": "Salmos 103-105",
+    "atChapters": 3,
+    "nt": "1 Corintios 2-10",
+    "ntChapters": 9,
+    "psalm": "Salmo 79",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 230,
+    "sheetDate": "18/08",
+    "at": "Salmos 106-107",
+    "atChapters": 2,
+    "nt": "1 Corintios 11-16; 2 Corintios 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 80",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 231,
+    "sheetDate": "19/08",
+    "at": "Salmos 108-110",
+    "atChapters": 3,
+    "nt": "2 Corintios 3-10",
+    "ntChapters": 8,
+    "psalm": "Salmo 81",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 232,
+    "sheetDate": "20/08",
+    "at": "Salmos 111-112",
+    "atChapters": 2,
+    "nt": "2 Corintios 11-13; Gálatas 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 82",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 233,
+    "sheetDate": "21/08",
+    "at": "Salmos 113-115",
+    "atChapters": 3,
+    "nt": "Efesios 1-6; Filipenses 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 83",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 234,
+    "sheetDate": "22/08",
+    "at": "Salmos 116-118",
+    "atChapters": 3,
+    "nt": "Filipenses 3-4; Colosenses 1-4; 1 Tesalonicenses 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 84",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 235,
+    "sheetDate": "23/08",
+    "at": "Salmos 119-120",
+    "atChapters": 2,
+    "nt": "1 Tesalonicenses 4-5; 2 Tesalonicenses 1-3; 1 Timoteo 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 85",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 236,
+    "sheetDate": "24/08",
+    "at": "Salmos 121-123",
+    "atChapters": 3,
+    "nt": "1 Timoteo 4-6; 2 Timoteo 1-4; Tito 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 86",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 237,
+    "sheetDate": "25/08",
+    "at": "Salmos 124-125",
+    "atChapters": 2,
+    "nt": "Tito 2-3; Filemón 1; Hebreos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 87",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 238,
+    "sheetDate": "26/08",
+    "at": "Salmos 126-128",
+    "atChapters": 3,
+    "nt": "Hebreos 7-13; Santiago 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 88",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 239,
+    "sheetDate": "27/08",
+    "at": "Salmos 129-130",
+    "atChapters": 2,
+    "nt": "Santiago 2-5; 1 Pedro 1-4",
+    "ntChapters": 8,
+    "psalm": "Salmo 89",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 240,
+    "sheetDate": "28/08",
+    "at": "Salmos 131-133",
+    "atChapters": 3,
+    "nt": "1 Pedro 5; 2 Pedro 1-3; 1 Juan 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 90",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 241,
+    "sheetDate": "29/08",
+    "at": "Salmos 134-135",
+    "atChapters": 2,
+    "nt": "2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-5",
+    "ntChapters": 8,
+    "psalm": "Salmo 91",
+    "proverb": "Proverbios 29"
+  },
+  {
+    "day": 242,
+    "sheetDate": "30/08",
+    "at": "Salmos 136-138",
+    "atChapters": 3,
+    "nt": "Apocalipsis 6-14",
+    "ntChapters": 9,
+    "psalm": "Salmo 92",
+    "proverb": "Proverbios 30"
+  },
+  {
+    "day": 243,
+    "sheetDate": "31/08",
+    "at": "Salmos 139-140",
+    "atChapters": 2,
+    "nt": "Apocalipsis 15-22",
+    "ntChapters": 8,
+    "psalm": "Salmo 93",
+    "proverb": "Proverbios 31"
+  },
+  {
+    "day": 244,
+    "sheetDate": "01/09",
+    "at": "Salmos 141-143",
+    "atChapters": 3,
+    "nt": "Mateo 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 94",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 245,
+    "sheetDate": "02/09",
+    "at": "Salmos 144-146",
+    "atChapters": 3,
+    "nt": "Mateo 10-17",
+    "ntChapters": 8,
+    "psalm": "Salmo 95",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 246,
+    "sheetDate": "03/09",
+    "at": "Salmos 147-148",
+    "atChapters": 2,
+    "nt": "Mateo 18-26",
+    "ntChapters": 9,
+    "psalm": "Salmo 96",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 247,
+    "sheetDate": "04/09",
+    "at": "Salmos 149-150; Proverbios 1",
+    "atChapters": 3,
+    "nt": "Mateo 27-28; Marcos 1-7",
+    "ntChapters": 9,
+    "psalm": "Salmo 97",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 248,
+    "sheetDate": "05/09",
+    "at": "Proverbios 2-3",
+    "atChapters": 2,
+    "nt": "Marcos 8-15",
+    "ntChapters": 8,
+    "psalm": "Salmo 98",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 249,
+    "sheetDate": "06/09",
+    "at": "Proverbios 4-6",
+    "atChapters": 3,
+    "nt": "Marcos 16; Lucas 1-8",
+    "ntChapters": 9,
+    "psalm": "Salmo 99",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 250,
+    "sheetDate": "07/09",
+    "at": "Proverbios 7-8",
+    "atChapters": 2,
+    "nt": "Lucas 9-17",
+    "ntChapters": 9,
+    "psalm": "Salmo 100",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 251,
+    "sheetDate": "08/09",
+    "at": "Proverbios 9-11",
+    "atChapters": 3,
+    "nt": "Lucas 18-24; Juan 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 101",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 252,
+    "sheetDate": "09/09",
+    "at": "Proverbios 12-13",
+    "atChapters": 2,
+    "nt": "Juan 2-10",
+    "ntChapters": 9,
+    "psalm": "Salmo 102",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 253,
+    "sheetDate": "10/09",
+    "at": "Proverbios 14-16",
+    "atChapters": 3,
+    "nt": "Juan 11-19",
+    "ntChapters": 9,
+    "psalm": "Salmo 103",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 254,
+    "sheetDate": "11/09",
+    "at": "Proverbios 17-18",
+    "atChapters": 2,
+    "nt": "Juan 20-21; Hechos 1-6",
+    "ntChapters": 8,
+    "psalm": "Salmo 104",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 255,
+    "sheetDate": "12/09",
+    "at": "Proverbios 19-21",
+    "atChapters": 3,
+    "nt": "Hechos 7-15",
+    "ntChapters": 9,
+    "psalm": "Salmo 105",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 256,
+    "sheetDate": "13/09",
+    "at": "Proverbios 22-24",
+    "atChapters": 3,
+    "nt": "Hechos 16-24",
+    "ntChapters": 9,
+    "psalm": "Salmo 106",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 257,
+    "sheetDate": "14/09",
+    "at": "Proverbios 25-26",
+    "atChapters": 2,
+    "nt": "Hechos 25-28; Romanos 1-4",
+    "ntChapters": 8,
+    "psalm": "Salmo 107",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 258,
+    "sheetDate": "15/09",
+    "at": "Proverbios 27-29",
+    "atChapters": 3,
+    "nt": "Romanos 5-13",
+    "ntChapters": 9,
+    "psalm": "Salmo 108",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 259,
+    "sheetDate": "16/09",
+    "at": "Proverbios 30-31",
+    "atChapters": 2,
+    "nt": "Romanos 14-16; 1 Corintios 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 109",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 260,
+    "sheetDate": "17/09",
+    "at": "Eclesiastés 1-3",
+    "atChapters": 3,
+    "nt": "1 Corintios 7-14",
+    "ntChapters": 8,
+    "psalm": "Salmo 110",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 261,
+    "sheetDate": "18/09",
+    "at": "Eclesiastés 4-5",
+    "atChapters": 2,
+    "nt": "1 Corintios 15-16; 2 Corintios 1-7",
+    "ntChapters": 9,
+    "psalm": "Salmo 111",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 262,
+    "sheetDate": "19/09",
+    "at": "Eclesiastés 6-8",
+    "atChapters": 3,
+    "nt": "2 Corintios 8-13; Gálatas 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 112",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 263,
+    "sheetDate": "20/09",
+    "at": "Eclesiastés 9-10",
+    "atChapters": 2,
+    "nt": "Gálatas 4-6; Efesios 1-5",
+    "ntChapters": 8,
+    "psalm": "Salmo 113",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 264,
+    "sheetDate": "21/09",
+    "at": "Eclesiastés 11-12; Cantares 1",
+    "atChapters": 3,
+    "nt": "Efesios 6; Filipenses 1-4; Colosenses 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 114",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 265,
+    "sheetDate": "22/09",
+    "at": "Cantares 2-3",
+    "atChapters": 2,
+    "nt": "1 Tesalonicenses 1-5; 2 Tesalonicenses 1-3; 1 Timoteo 1",
+    "ntChapters": 9,
+    "psalm": "Salmo 115",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 266,
+    "sheetDate": "23/09",
+    "at": "Cantares 4-6",
+    "atChapters": 3,
+    "nt": "1 Timoteo 2-6; 2 Timoteo 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 116",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 267,
+    "sheetDate": "24/09",
+    "at": "Cantares 7-8; Isaías 1",
+    "atChapters": 3,
+    "nt": "2 Timoteo 4; Tito 1-3; Filemón 1; Hebreos 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 117",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 268,
+    "sheetDate": "25/09",
+    "at": "Isaías 2-3",
+    "atChapters": 2,
+    "nt": "Hebreos 5-13",
+    "ntChapters": 9,
+    "psalm": "Salmo 118",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 269,
+    "sheetDate": "26/09",
+    "at": "Isaías 4-6",
+    "atChapters": 3,
+    "nt": "Santiago 1-5; 1 Pedro 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 119",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 270,
+    "sheetDate": "27/09",
+    "at": "Isaías 7-8",
+    "atChapters": 2,
+    "nt": "1 Pedro 4-5; 2 Pedro 1-3; 1 Juan 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 120",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 271,
+    "sheetDate": "28/09",
+    "at": "Isaías 9-11",
+    "atChapters": 3,
+    "nt": "1 Juan 5; 2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 121",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 272,
+    "sheetDate": "29/09",
+    "at": "Isaías 12-13",
+    "atChapters": 2,
+    "nt": "Apocalipsis 6-13",
+    "ntChapters": 8,
+    "psalm": "Salmo 122",
+    "proverb": "Proverbios 29"
+  },
+  {
+    "day": 273,
+    "sheetDate": "30/09",
+    "at": "Isaías 14-16",
+    "atChapters": 3,
+    "nt": "Apocalipsis 14-22",
+    "ntChapters": 9,
+    "psalm": "Salmo 123",
+    "proverb": "Proverbios 30"
+  },
+  {
+    "day": 274,
+    "sheetDate": "01/10",
+    "at": "Isaías 17-18",
+    "atChapters": 2,
+    "nt": "Mateo 1-8",
+    "ntChapters": 8,
+    "psalm": "Salmo 124",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 275,
+    "sheetDate": "02/10",
+    "at": "Isaías 19-21",
+    "atChapters": 3,
+    "nt": "Mateo 9-17",
+    "ntChapters": 9,
+    "psalm": "Salmo 125",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 276,
+    "sheetDate": "03/10",
+    "at": "Isaías 22-23",
+    "atChapters": 2,
+    "nt": "Mateo 18-25",
+    "ntChapters": 8,
+    "psalm": "Salmo 126",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 277,
+    "sheetDate": "04/10",
+    "at": "Isaías 24-26",
+    "atChapters": 3,
+    "nt": "Mateo 26-28; Marcos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 127",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 278,
+    "sheetDate": "05/10",
+    "at": "Isaías 27-29",
+    "atChapters": 3,
+    "nt": "Marcos 7-14",
+    "ntChapters": 8,
+    "psalm": "Salmo 128",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 279,
+    "sheetDate": "06/10",
+    "at": "Isaías 30-31",
+    "atChapters": 2,
+    "nt": "Marcos 15-16; Lucas 1-6",
+    "ntChapters": 8,
+    "psalm": "Salmo 129",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 280,
+    "sheetDate": "07/10",
+    "at": "Isaías 32-34",
+    "atChapters": 3,
+    "nt": "Lucas 7-15",
+    "ntChapters": 9,
+    "psalm": "Salmo 130",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 281,
+    "sheetDate": "08/10",
+    "at": "Isaías 35-36",
+    "atChapters": 2,
+    "nt": "Lucas 16-23",
+    "ntChapters": 8,
+    "psalm": "Salmo 131",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 282,
+    "sheetDate": "09/10",
+    "at": "Isaías 37-39",
+    "atChapters": 3,
+    "nt": "Lucas 24; Juan 1-7",
+    "ntChapters": 8,
+    "psalm": "Salmo 132",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 283,
+    "sheetDate": "10/10",
+    "at": "Isaías 40-41",
+    "atChapters": 2,
+    "nt": "Juan 8-16",
+    "ntChapters": 9,
+    "psalm": "Salmo 133",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 284,
+    "sheetDate": "11/10",
+    "at": "Isaías 42-44",
+    "atChapters": 3,
+    "nt": "Juan 17-21; Hechos 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 134",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 285,
+    "sheetDate": "12/10",
+    "at": "Isaías 45-46",
+    "atChapters": 2,
+    "nt": "Hechos 4-12",
+    "ntChapters": 9,
+    "psalm": "Salmo 135",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 286,
+    "sheetDate": "13/10",
+    "at": "Isaías 47-49",
+    "atChapters": 3,
+    "nt": "Hechos 13-20",
+    "ntChapters": 8,
+    "psalm": "Salmo 136",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 287,
+    "sheetDate": "14/10",
+    "at": "Isaías 50-51",
+    "atChapters": 2,
+    "nt": "Hechos 21-28",
+    "ntChapters": 8,
+    "psalm": "Salmo 137",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 288,
+    "sheetDate": "15/10",
+    "at": "Isaías 52-54",
+    "atChapters": 3,
+    "nt": "Romanos 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 138",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 289,
+    "sheetDate": "16/10",
+    "at": "Isaías 55-57",
+    "atChapters": 3,
+    "nt": "Romanos 10-16; 1 Corintios 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 139",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 290,
+    "sheetDate": "17/10",
+    "at": "Isaías 58-59",
+    "atChapters": 2,
+    "nt": "1 Corintios 2-10",
+    "ntChapters": 9,
+    "psalm": "Salmo 140",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 291,
+    "sheetDate": "18/10",
+    "at": "Isaías 60-62",
+    "atChapters": 3,
+    "nt": "1 Corintios 11-16; 2 Corintios 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 141",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 292,
+    "sheetDate": "19/10",
+    "at": "Isaías 63-64",
+    "atChapters": 2,
+    "nt": "2 Corintios 3-10",
+    "ntChapters": 8,
+    "psalm": "Salmo 142",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 293,
+    "sheetDate": "20/10",
+    "at": "Isaías 65-66; Jeremías 1",
+    "atChapters": 3,
+    "nt": "2 Corintios 11-13; Gálatas 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 143",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 294,
+    "sheetDate": "21/10",
+    "at": "Jeremías 2-3",
+    "atChapters": 2,
+    "nt": "Efesios 1-6; Filipenses 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 144",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 295,
+    "sheetDate": "22/10",
+    "at": "Jeremías 4-6",
+    "atChapters": 3,
+    "nt": "Filipenses 3-4; Colosenses 1-4; 1 Tesalonicenses 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 145",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 296,
+    "sheetDate": "23/10",
+    "at": "Jeremías 7-8",
+    "atChapters": 2,
+    "nt": "1 Tesalonicenses 4-5; 2 Tesalonicenses 1-3; 1 Timoteo 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 146",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 297,
+    "sheetDate": "24/10",
+    "at": "Jeremías 9-11",
+    "atChapters": 3,
+    "nt": "1 Timoteo 4-6; 2 Timoteo 1-4; Tito 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 147",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 298,
+    "sheetDate": "25/10",
+    "at": "Jeremías 12-13",
+    "atChapters": 2,
+    "nt": "Tito 2-3; Filemón 1; Hebreos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 148",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 299,
+    "sheetDate": "26/10",
+    "at": "Jeremías 14-16",
+    "atChapters": 3,
+    "nt": "Hebreos 7-13; Santiago 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 149",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 300,
+    "sheetDate": "27/10",
+    "at": "Jeremías 17-19",
+    "atChapters": 3,
+    "nt": "Santiago 2-5; 1 Pedro 1-4",
+    "ntChapters": 8,
+    "psalm": "Salmo 150",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 301,
+    "sheetDate": "28/10",
+    "at": "Jeremías 20-21",
+    "atChapters": 2,
+    "nt": "1 Pedro 5; 2 Pedro 1-3; 1 Juan 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 1",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 302,
+    "sheetDate": "29/10",
+    "at": "Jeremías 22-24",
+    "atChapters": 3,
+    "nt": "2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-5",
+    "ntChapters": 8,
+    "psalm": "Salmo 2",
+    "proverb": "Proverbios 29"
+  },
+  {
+    "day": 303,
+    "sheetDate": "30/10",
+    "at": "Jeremías 25-26",
+    "atChapters": 2,
+    "nt": "Apocalipsis 6-14",
+    "ntChapters": 9,
+    "psalm": "Salmo 3",
+    "proverb": "Proverbios 30"
+  },
+  {
+    "day": 304,
+    "sheetDate": "31/10",
+    "at": "Jeremías 27-29",
+    "atChapters": 3,
+    "nt": "Apocalipsis 15-22",
+    "ntChapters": 8,
+    "psalm": "Salmo 4",
+    "proverb": "Proverbios 31"
+  },
+  {
+    "day": 305,
+    "sheetDate": "01/11",
+    "at": "Jeremías 30-31",
+    "atChapters": 2,
+    "nt": "Mateo 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 5",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 306,
+    "sheetDate": "02/11",
+    "at": "Jeremías 32-34",
+    "atChapters": 3,
+    "nt": "Mateo 10-17",
+    "ntChapters": 8,
+    "psalm": "Salmo 6",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 307,
+    "sheetDate": "03/11",
+    "at": "Jeremías 35-36",
+    "atChapters": 2,
+    "nt": "Mateo 18-26",
+    "ntChapters": 9,
+    "psalm": "Salmo 7",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 308,
+    "sheetDate": "04/11",
+    "at": "Jeremías 37-39",
+    "atChapters": 3,
+    "nt": "Mateo 27-28; Marcos 1-7",
+    "ntChapters": 9,
+    "psalm": "Salmo 8",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 309,
+    "sheetDate": "05/11",
+    "at": "Jeremías 40-41",
+    "atChapters": 2,
+    "nt": "Marcos 8-15",
+    "ntChapters": 8,
+    "psalm": "Salmo 9",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 310,
+    "sheetDate": "06/11",
+    "at": "Jeremías 42-44",
+    "atChapters": 3,
+    "nt": "Marcos 16; Lucas 1-8",
+    "ntChapters": 9,
+    "psalm": "Salmo 10",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 311,
+    "sheetDate": "07/11",
+    "at": "Jeremías 45-47",
+    "atChapters": 3,
+    "nt": "Lucas 9-17",
+    "ntChapters": 9,
+    "psalm": "Salmo 11",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 312,
+    "sheetDate": "08/11",
+    "at": "Jeremías 48-49",
+    "atChapters": 2,
+    "nt": "Lucas 18-24; Juan 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 12",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 313,
+    "sheetDate": "09/11",
+    "at": "Jeremías 50-52",
+    "atChapters": 3,
+    "nt": "Juan 2-10",
+    "ntChapters": 9,
+    "psalm": "Salmo 13",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 314,
+    "sheetDate": "10/11",
+    "at": "Lamentaciones 1-2",
+    "atChapters": 2,
+    "nt": "Juan 11-19",
+    "ntChapters": 9,
+    "psalm": "Salmo 14",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 315,
+    "sheetDate": "11/11",
+    "at": "Lamentaciones 3-5",
+    "atChapters": 3,
+    "nt": "Juan 20-21; Hechos 1-6",
+    "ntChapters": 8,
+    "psalm": "Salmo 15",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 316,
+    "sheetDate": "12/11",
+    "at": "Ezequiel 1-2",
+    "atChapters": 2,
+    "nt": "Hechos 7-15",
+    "ntChapters": 9,
+    "psalm": "Salmo 16",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 317,
+    "sheetDate": "13/11",
+    "at": "Ezequiel 3-5",
+    "atChapters": 3,
+    "nt": "Hechos 16-24",
+    "ntChapters": 9,
+    "psalm": "Salmo 17",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 318,
+    "sheetDate": "14/11",
+    "at": "Ezequiel 6-7",
+    "atChapters": 2,
+    "nt": "Hechos 25-28; Romanos 1-4",
+    "ntChapters": 8,
+    "psalm": "Salmo 18",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 319,
+    "sheetDate": "15/11",
+    "at": "Ezequiel 8-10",
+    "atChapters": 3,
+    "nt": "Romanos 5-13",
+    "ntChapters": 9,
+    "psalm": "Salmo 19",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 320,
+    "sheetDate": "16/11",
+    "at": "Ezequiel 11-12",
+    "atChapters": 2,
+    "nt": "Romanos 14-16; 1 Corintios 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 20",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 321,
+    "sheetDate": "17/11",
+    "at": "Ezequiel 13-15",
+    "atChapters": 3,
+    "nt": "1 Corintios 7-14",
+    "ntChapters": 8,
+    "psalm": "Salmo 21",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 322,
+    "sheetDate": "18/11",
+    "at": "Ezequiel 16-18",
+    "atChapters": 3,
+    "nt": "1 Corintios 15-16; 2 Corintios 1-7",
+    "ntChapters": 9,
+    "psalm": "Salmo 22",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 323,
+    "sheetDate": "19/11",
+    "at": "Ezequiel 19-20",
+    "atChapters": 2,
+    "nt": "2 Corintios 8-13; Gálatas 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 23",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 324,
+    "sheetDate": "20/11",
+    "at": "Ezequiel 21-23",
+    "atChapters": 3,
+    "nt": "Gálatas 4-6; Efesios 1-5",
+    "ntChapters": 8,
+    "psalm": "Salmo 24",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 325,
+    "sheetDate": "21/11",
+    "at": "Ezequiel 24-25",
+    "atChapters": 2,
+    "nt": "Efesios 6; Filipenses 1-4; Colosenses 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 25",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 326,
+    "sheetDate": "22/11",
+    "at": "Ezequiel 26-28",
+    "atChapters": 3,
+    "nt": "1 Tesalonicenses 1-5; 2 Tesalonicenses 1-3; 1 Timoteo 1",
+    "ntChapters": 9,
+    "psalm": "Salmo 26",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 327,
+    "sheetDate": "23/11",
+    "at": "Ezequiel 29-30",
+    "atChapters": 2,
+    "nt": "1 Timoteo 2-6; 2 Timoteo 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 27",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 328,
+    "sheetDate": "24/11",
+    "at": "Ezequiel 31-33",
+    "atChapters": 3,
+    "nt": "2 Timoteo 4; Tito 1-3; Filemón 1; Hebreos 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 28",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 329,
+    "sheetDate": "25/11",
+    "at": "Ezequiel 34-35",
+    "atChapters": 2,
+    "nt": "Hebreos 5-13",
+    "ntChapters": 9,
+    "psalm": "Salmo 29",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 330,
+    "sheetDate": "26/11",
+    "at": "Ezequiel 36-38",
+    "atChapters": 3,
+    "nt": "Santiago 1-5; 1 Pedro 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 30",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 331,
+    "sheetDate": "27/11",
+    "at": "Ezequiel 39-40",
+    "atChapters": 2,
+    "nt": "1 Pedro 4-5; 2 Pedro 1-3; 1 Juan 1-4",
+    "ntChapters": 9,
+    "psalm": "Salmo 31",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 332,
+    "sheetDate": "28/11",
+    "at": "Ezequiel 41-43",
+    "atChapters": 3,
+    "nt": "1 Juan 5; 2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 32",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 333,
+    "sheetDate": "29/11",
+    "at": "Ezequiel 44-46",
+    "atChapters": 3,
+    "nt": "Apocalipsis 6-13",
+    "ntChapters": 8,
+    "psalm": "Salmo 33",
+    "proverb": "Proverbios 29"
+  },
+  {
+    "day": 334,
+    "sheetDate": "30/11",
+    "at": "Ezequiel 47-48",
+    "atChapters": 2,
+    "nt": "Apocalipsis 14-22",
+    "ntChapters": 9,
+    "psalm": "Salmo 34",
+    "proverb": "Proverbios 30"
+  },
+  {
+    "day": 335,
+    "sheetDate": "01/12",
+    "at": "Daniel 1-3",
+    "atChapters": 3,
+    "nt": "Mateo 1-8",
+    "ntChapters": 8,
+    "psalm": "Salmo 35",
+    "proverb": "Proverbios 1"
+  },
+  {
+    "day": 336,
+    "sheetDate": "02/12",
+    "at": "Daniel 4-5",
+    "atChapters": 2,
+    "nt": "Mateo 9-17",
+    "ntChapters": 9,
+    "psalm": "Salmo 36",
+    "proverb": "Proverbios 2"
+  },
+  {
+    "day": 337,
+    "sheetDate": "03/12",
+    "at": "Daniel 6-8",
+    "atChapters": 3,
+    "nt": "Mateo 18-25",
+    "ntChapters": 8,
+    "psalm": "Salmo 37",
+    "proverb": "Proverbios 3"
+  },
+  {
+    "day": 338,
+    "sheetDate": "04/12",
+    "at": "Daniel 9-10",
+    "atChapters": 2,
+    "nt": "Mateo 26-28; Marcos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 38",
+    "proverb": "Proverbios 4"
+  },
+  {
+    "day": 339,
+    "sheetDate": "05/12",
+    "at": "Daniel 11-12; Oseas 1",
+    "atChapters": 3,
+    "nt": "Marcos 7-14",
+    "ntChapters": 8,
+    "psalm": "Salmo 39",
+    "proverb": "Proverbios 5"
+  },
+  {
+    "day": 340,
+    "sheetDate": "06/12",
+    "at": "Oseas 2-3",
+    "atChapters": 2,
+    "nt": "Marcos 15-16; Lucas 1-6",
+    "ntChapters": 8,
+    "psalm": "Salmo 40",
+    "proverb": "Proverbios 6"
+  },
+  {
+    "day": 341,
+    "sheetDate": "07/12",
+    "at": "Oseas 4-6",
+    "atChapters": 3,
+    "nt": "Lucas 7-15",
+    "ntChapters": 9,
+    "psalm": "Salmo 41",
+    "proverb": "Proverbios 7"
+  },
+  {
+    "day": 342,
+    "sheetDate": "08/12",
+    "at": "Oseas 7-8",
+    "atChapters": 2,
+    "nt": "Lucas 16-23",
+    "ntChapters": 8,
+    "psalm": "Salmo 42",
+    "proverb": "Proverbios 8"
+  },
+  {
+    "day": 343,
+    "sheetDate": "09/12",
+    "at": "Oseas 9-11",
+    "atChapters": 3,
+    "nt": "Lucas 24; Juan 1-7",
+    "ntChapters": 8,
+    "psalm": "Salmo 43",
+    "proverb": "Proverbios 9"
+  },
+  {
+    "day": 344,
+    "sheetDate": "10/12",
+    "at": "Oseas 12-14",
+    "atChapters": 3,
+    "nt": "Juan 8-16",
+    "ntChapters": 9,
+    "psalm": "Salmo 44",
+    "proverb": "Proverbios 10"
+  },
+  {
+    "day": 345,
+    "sheetDate": "11/12",
+    "at": "Joel 1-2",
+    "atChapters": 2,
+    "nt": "Juan 17-21; Hechos 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 45",
+    "proverb": "Proverbios 11"
+  },
+  {
+    "day": 346,
+    "sheetDate": "12/12",
+    "at": "Joel 3; Amós 1-2",
+    "atChapters": 3,
+    "nt": "Hechos 4-12",
+    "ntChapters": 9,
+    "psalm": "Salmo 46",
+    "proverb": "Proverbios 12"
+  },
+  {
+    "day": 347,
+    "sheetDate": "13/12",
+    "at": "Amós 3-4",
+    "atChapters": 2,
+    "nt": "Hechos 13-20",
+    "ntChapters": 8,
+    "psalm": "Salmo 47",
+    "proverb": "Proverbios 13"
+  },
+  {
+    "day": 348,
+    "sheetDate": "14/12",
+    "at": "Amós 5-7",
+    "atChapters": 3,
+    "nt": "Hechos 21-28",
+    "ntChapters": 8,
+    "psalm": "Salmo 48",
+    "proverb": "Proverbios 14"
+  },
+  {
+    "day": 349,
+    "sheetDate": "15/12",
+    "at": "Amós 8-9",
+    "atChapters": 2,
+    "nt": "Romanos 1-9",
+    "ntChapters": 9,
+    "psalm": "Salmo 49",
+    "proverb": "Proverbios 15"
+  },
+  {
+    "day": 350,
+    "sheetDate": "16/12",
+    "at": "Abdías 1; Jonás 1-2",
+    "atChapters": 3,
+    "nt": "Romanos 10-16; 1 Corintios 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 50",
+    "proverb": "Proverbios 16"
+  },
+  {
+    "day": 351,
+    "sheetDate": "17/12",
+    "at": "Jonás 3-4",
+    "atChapters": 2,
+    "nt": "1 Corintios 2-10",
+    "ntChapters": 9,
+    "psalm": "Salmo 51",
+    "proverb": "Proverbios 17"
+  },
+  {
+    "day": 352,
+    "sheetDate": "18/12",
+    "at": "Miqueas 1-3",
+    "atChapters": 3,
+    "nt": "1 Corintios 11-16; 2 Corintios 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 52",
+    "proverb": "Proverbios 18"
+  },
+  {
+    "day": 353,
+    "sheetDate": "19/12",
+    "at": "Miqueas 4-5",
+    "atChapters": 2,
+    "nt": "2 Corintios 3-10",
+    "ntChapters": 8,
+    "psalm": "Salmo 53",
+    "proverb": "Proverbios 19"
+  },
+  {
+    "day": 354,
+    "sheetDate": "20/12",
+    "at": "Miqueas 6-7; Nahúm 1",
+    "atChapters": 3,
+    "nt": "2 Corintios 11-13; Gálatas 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 54",
+    "proverb": "Proverbios 20"
+  },
+  {
+    "day": 355,
+    "sheetDate": "21/12",
+    "at": "Nahúm 2-3; Habacuc 1",
+    "atChapters": 3,
+    "nt": "Efesios 1-6; Filipenses 1-2",
+    "ntChapters": 8,
+    "psalm": "Salmo 55",
+    "proverb": "Proverbios 21"
+  },
+  {
+    "day": 356,
+    "sheetDate": "22/12",
+    "at": "Habacuc 2-3",
+    "atChapters": 2,
+    "nt": "Filipenses 3-4; Colosenses 1-4; 1 Tesalonicenses 1-3",
+    "ntChapters": 9,
+    "psalm": "Salmo 56",
+    "proverb": "Proverbios 22"
+  },
+  {
+    "day": 357,
+    "sheetDate": "23/12",
+    "at": "Sofonías 1-3",
+    "atChapters": 3,
+    "nt": "1 Tesalonicenses 4-5; 2 Tesalonicenses 1-3; 1 Timoteo 1-3",
+    "ntChapters": 8,
+    "psalm": "Salmo 57",
+    "proverb": "Proverbios 23"
+  },
+  {
+    "day": 358,
+    "sheetDate": "24/12",
+    "at": "Hageo 1-2",
+    "atChapters": 2,
+    "nt": "1 Timoteo 4-6; 2 Timoteo 1-4; Tito 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 58",
+    "proverb": "Proverbios 24"
+  },
+  {
+    "day": 359,
+    "sheetDate": "25/12",
+    "at": "Zacarías 1-3",
+    "atChapters": 3,
+    "nt": "Tito 2-3; Filemón 1; Hebreos 1-6",
+    "ntChapters": 9,
+    "psalm": "Salmo 59",
+    "proverb": "Proverbios 25"
+  },
+  {
+    "day": 360,
+    "sheetDate": "26/12",
+    "at": "Zacarías 4-5",
+    "atChapters": 2,
+    "nt": "Hebreos 7-13; Santiago 1",
+    "ntChapters": 8,
+    "psalm": "Salmo 60",
+    "proverb": "Proverbios 26"
+  },
+  {
+    "day": 361,
+    "sheetDate": "27/12",
+    "at": "Zacarías 6-8",
+    "atChapters": 3,
+    "nt": "Santiago 2-5; 1 Pedro 1-4",
+    "ntChapters": 8,
+    "psalm": "Salmo 61",
+    "proverb": "Proverbios 27"
+  },
+  {
+    "day": 362,
+    "sheetDate": "28/12",
+    "at": "Zacarías 9-10",
+    "atChapters": 2,
+    "nt": "1 Pedro 5; 2 Pedro 1-3; 1 Juan 1-5",
+    "ntChapters": 9,
+    "psalm": "Salmo 62",
+    "proverb": "Proverbios 28"
+  },
+  {
+    "day": 363,
+    "sheetDate": "29/12",
+    "at": "Zacarías 11-13",
+    "atChapters": 3,
+    "nt": "2 Juan 1; 3 Juan 1; Judas 1; Apocalipsis 1-5",
+    "ntChapters": 8,
+    "psalm": "Salmo 63",
+    "proverb": "Proverbios 29"
+  },
+  {
+    "day": 364,
+    "sheetDate": "30/12",
+    "at": "Zacarías 14; Malaquías 1",
+    "atChapters": 2,
+    "nt": "Apocalipsis 6-14",
+    "ntChapters": 9,
+    "psalm": "Salmo 64",
+    "proverb": "Proverbios 30"
+  },
+  {
+    "day": 365,
+    "sheetDate": "31/12",
+    "at": "Malaquías 2-4",
+    "atChapters": 3,
+    "nt": "Apocalipsis 15-22",
+    "ntChapters": 8,
+    "psalm": "Salmo 65",
+    "proverb": "Proverbios 31"
+  }
+]
