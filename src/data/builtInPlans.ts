@@ -7,6 +7,7 @@ import {
 } from '../utils/bibleCatalog';
 
 export const JULIO_PLAN_ID = 'julio-martinez';
+export const CLASSIC_YEAR_PLAN_ID = 'biblia-en-un-ano';
 export const ROBERT_ROBERTS_PLAN_ID = 'robert-roberts';
 export const MCCHEYNE_PLAN_ID = 'robert-murray-mccheyne';
 export const CHRONOLOGICAL_PLAN_ID = 'cronologico-365';
@@ -270,8 +271,32 @@ export const CHRONOLOGICAL_PLAN: ReadingPlan = {
   }),
 };
 
+/**
+ * La Biblia en un año (estándar / canónico) — 365 días.
+ * Recorrido continuo de Génesis 1 a Apocalipsis 22 en orden tradicional (3–4 cap./día).
+ * Total exacto: 1.189 capítulos (929 AT + 260 NT).
+ */
+export const CLASSIC_YEAR_PLAN: ReadingPlan = {
+  id: CLASSIC_YEAR_PLAN_ID,
+  name: 'La Biblia en un año (Clásico)',
+  description:
+    'Lectura tradicional de principio a fin: desde Génesis 1 hasta Apocalipsis 22 en 365 días (3–4 capítulos al día).',
+  createdAt: '2026-01-01',
+  isBuiltIn: true,
+  sectionLabels: {
+    at: 'Lectura del día (Génesis–Apocalipsis)',
+  },
+  days: buildPlanDays(365, {
+    at: {
+      items: ['ALL_BIBLE'],
+      times: 1,
+    },
+  }),
+};
+
 export const BUILT_IN_PLANS: ReadingPlan[] = [
   JULIO_PLAN,
+  CLASSIC_YEAR_PLAN,
   ROBERT_ROBERTS_PLAN,
   MCCHEYNE_PLAN,
   CHRONOLOGICAL_PLAN,

@@ -198,7 +198,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div>
             <h2 className="setting-title">Plan de lectura activo</h2>
             <p className="setting-desc">
-              Elige entre el plan de Julio Martínez, Robert Roberts, Robert Murray M’Cheyne, el Plan Cronológico o cualquier plan alternativo creado con IA. Cada plan conserva su propio progreso.
+              Elige entre Julio Martínez, La Biblia en un año (Clásico), Robert Roberts, Robert Murray M’Cheyne, el Plan Cronológico o cualquier plan creado con IA. Cada plan conserva su propio progreso.
             </p>
           </div>
         </div>
