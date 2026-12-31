@@ -13,6 +13,7 @@ import { SettingsView } from './components/SettingsView';
 import { BibleReader } from './components/BibleReader';
 import { useReadingStore } from './hooks/useReadingStore';
 import { useGoogleDriveSync } from './hooks/useGoogleDriveSync';
+import { useDriveFileSync } from './hooks/useDriveFileSync';
 import { ReaderTarget } from './types';
 import {
   hideNativeSplash,
@@ -63,6 +64,12 @@ export function App() {
   } = useReadingStore();
 
   const driveSync = useGoogleDriveSync({
+    localChangeTick,
+    getSyncPayload,
+    applySyncPayload,
+  });
+
+  const fileSync = useDriveFileSync({
     localChangeTick,
     getSyncPayload,
     applySyncPayload,
@@ -280,6 +287,7 @@ export function App() {
               onResetProgress={resetProgress}
               onImportProgress={importProgress}
               driveSync={driveSync}
+              fileSync={fileSync}
             />
           )}
         </main>
