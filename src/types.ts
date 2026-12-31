@@ -78,3 +78,48 @@ export interface ReaderTarget {
   passageRef: string;
   initialChapterIndex?: number;
 }
+
+export type GoogleDriveSyncStatus =
+  | 'disconnected'
+  | 'idle'
+  | 'syncing'
+  | 'synced'
+  | 'error';
+
+export interface GoogleDriveSyncState {
+  connected: boolean;
+  email?: string;
+  displayName?: string;
+  clientId: string;
+  autoSync: boolean;
+  lastSyncedAt?: string;
+  status: GoogleDriveSyncStatus;
+  error?: string | null;
+}
+
+/** Maps planId -> day -> chapterKey -> epoch ms when chapter was last toggled */
+export type SyncChapterTimestamps = Record<
+  string,
+  Record<number, Record<string, number>>
+>;
+
+export interface SyncableSettings {
+  startDate: string;
+  version: BibleVersion;
+  readerTheme: ReaderTheme;
+  fontSize: number;
+  activePlanId: string;
+  aiProvider: AIProviderId;
+  updatedAt?: string;
+}
+
+export interface CloudSyncPayload {
+  schemaVersion: 1;
+  updatedAt: string;
+  deviceId: string;
+  progressByPlan: ProgressByPlan;
+  chapterUpdatedAt: SyncChapterTimestamps;
+  customPlans: ReadingPlan[];
+  settings: SyncableSettings;
+}
+

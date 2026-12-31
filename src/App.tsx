@@ -12,6 +12,7 @@ import { EvolutionView } from './components/EvolutionView';
 import { SettingsView } from './components/SettingsView';
 import { BibleReader } from './components/BibleReader';
 import { useReadingStore } from './hooks/useReadingStore';
+import { useGoogleDriveSync } from './hooks/useGoogleDriveSync';
 import { ReaderTarget } from './types';
 import {
   hideNativeSplash,
@@ -47,6 +48,7 @@ export function App() {
     todayPlanDay,
     pendingDays,
     stats,
+    localChangeTick,
     toggleChapter,
     markSection,
     markWholeDay,
@@ -56,7 +58,15 @@ export function App() {
     deleteCustomPlan,
     resetProgress,
     importProgress,
+    getSyncPayload,
+    applySyncPayload,
   } = useReadingStore();
+
+  const driveSync = useGoogleDriveSync({
+    localChangeTick,
+    getSyncPayload,
+    applySyncPayload,
+  });
 
   const [activeTab, setActiveTab] = useState<Tab>('today');
   const [selectedDay, setSelectedDay] = useState<number>(todayPlanDay);
@@ -269,6 +279,7 @@ export function App() {
               onDeleteCustomPlan={deleteCustomPlan}
               onResetProgress={resetProgress}
               onImportProgress={importProgress}
+              driveSync={driveSync}
             />
           )}
         </main>

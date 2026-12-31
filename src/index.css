@@ -2260,3 +2260,104 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Google Drive Multi-Device Sync Card
+   ========================================================================== */
+
+.gdrive-sync-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gdrive-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gdrive-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.gdrive-status-badge.is-connected {
+  background: var(--accent-green-soft);
+  color: #1b4332;
+}
+
+.gdrive-status-badge.is-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.gdrive-last-sync {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.gdrive-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.gdrive-toggle-row input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent-green);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gdrive-help-toggle {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-gold);
+  padding: 2px 0;
+}
+
+.gdrive-help-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.gdrive-help-box ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.gdrive-help-box ul {
+  margin: 4px 0;
+  padding-left: 16px;
+}
+
+.gdrive-help-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: var(--ink-primary);
+  word-break: break-all;
+}

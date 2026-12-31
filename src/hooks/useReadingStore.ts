@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import readingPlanData from '../data/readingPlan.json';
 import {
   AIProposal,
   AppSettings,
+  CloudSyncPayload,
   DayChapterItem,
   DayChapterMap,
   ProgressByPlan,
@@ -10,15 +11,19 @@ import {
   ReadingDay,
   ReadingPlan,
   SectionKey,
+  SyncChapterTimestamps,
 } from '../types';
 import { getAllDayChapters, getSectionChapters } from '../utils/bibleParser';
 import { getPlanDayForDate, getTodayIso } from '../utils/datePlan';
+import { getOrCreateDeviceId } from '../utils/googleDriveSync';
 
 const PROGRESS_BY_PLAN_KEY = 'biblia365_progress_by_plan_v1';
+const CHAPTER_TIMESTAMPS_KEY = 'biblia365_chapter_ts_v1';
 const LEGACY_PROGRESS_V2_KEY = 'biblia365_progress_v2';
 const LEGACY_PROGRESS_V1_KEY = 'biblia365_progress_v1';
 const CUSTOM_PLANS_KEY = 'biblia365_custom_plans_v1';
 const SETTINGS_KEY = 'biblia365_settings_v1';
+const SETTINGS_UPDATED_AT_KEY = 'biblia365_settings_updated_at_v1';
 
 export const JULIO_PLAN_ID = 'julio-martinez';
 
@@ -89,6 +94,15 @@ function loadInitialProgressByPlan(): ProgressByPlan {
   return {};
 }
 
+function loadInitialChapterTimestamps(): SyncChapterTimestamps {
+  try {
+    const raw = localStorage.getItem(CHAPTER_TIMESTAMPS_KEY);
+    return raw ? (JSON.parse(raw) as SyncChapterTimestamps) : {};
+  } catch {
+    return {};
+  }
+}
+
 export function getDayCompletionStats(dayData: ReadingDay, dayMap?: DayChapterMap) {
   const all = getAllDayChapters(dayData);
   const total = all.length;
@@ -114,6 +128,10 @@ export function useReadingStore() {
 
   const [progressByPlan, setProgressByPlan] = useState<ProgressByPlan>(loadInitialProgressByPlan);
 
+  const [chapterUpdatedAt, setChapterUpdatedAt] = useState<SyncChapterTimestamps>(
+    loadInitialChapterTimestamps
+  );
+
   const [settings, setSettings] = useState<AppSettings>(() => {
     try {
       const raw = localStorage.getItem(SETTINGS_KEY);
@@ -122,6 +140,37 @@ export function useReadingStore() {
       return DEFAULT_SETTINGS;
     }
   });
+
+  const [settingsUpdatedAt, setSettingsUpdatedAt] = useState<string>(() => {
+    try {
+      return localStorage.getItem(SETTINGS_UPDATED_AT_KEY) || new Date(0).toISOString();
+    } catch {
+      return new Date(0).toISOString();
+    }
+  });
+
+  // Incremented only on local mutations (not when applying remote sync payloads)
+  const [localChangeTick, setLocalChangeTick] = useState(0);
+
+  const bumpLocalChange = useCallback(() => {
+    setLocalChangeTick((t) => t + 1);
+  }, []);
+
+  // Keep refs for buildSyncPayload to always read the latest state
+  const stateRef = useRef({
+    progressByPlan,
+    chapterUpdatedAt,
+    customPlans,
+    settings,
+    settingsUpdatedAt,
+  });
+  stateRef.current = {
+    progressByPlan,
+    chapterUpdatedAt,
+    customPlans,
+    settings,
+    settingsUpdatedAt,
+  };
 
   useEffect(() => {
     try {
@@ -141,11 +190,27 @@ export function useReadingStore() {
 
   useEffect(() => {
     try {
+      localStorage.setItem(CHAPTER_TIMESTAMPS_KEY, JSON.stringify(chapterUpdatedAt));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [chapterUpdatedAt]);
+
+  useEffect(() => {
+    try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     } catch {
       // Ignore storage errors
     }
   }, [settings]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SETTINGS_UPDATED_AT_KEY, settingsUpdatedAt);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [settingsUpdatedAt]);
 
   const plans = useMemo(() => [JULIO_PLAN, ...customPlans], [customPlans]);
 
@@ -159,8 +224,30 @@ export function useReadingStore() {
     [progressByPlan, activePlan.id]
   );
 
+  const stampChapters = useCallback(
+    (planId: string, day: number, chapterKeys: string[], ts: number) => {
+      if (chapterKeys.length === 0) return;
+      setChapterUpdatedAt((prev) => {
+        const planTs = prev[planId] || {};
+        const dayTs = { ...(planTs[day] || {}) };
+        for (const k of chapterKeys) {
+          dayTs[k] = ts;
+        }
+        return {
+          ...prev,
+          [planId]: {
+            ...planTs,
+            [day]: dayTs,
+          },
+        };
+      });
+    },
+    []
+  );
+
   const toggleChapter = useCallback(
     (day: number, chapterKey: string, forceValue?: boolean) => {
+      const now = Date.now();
       setProgressByPlan((prev) => {
         const planProg = prev[activePlan.id] || {};
         const dayMap = planProg[day] || {};
@@ -179,13 +266,16 @@ export function useReadingStore() {
           },
         };
       });
+      stampChapters(activePlan.id, day, [chapterKey], now);
+      bumpLocalChange();
     },
-    [activePlan.id]
+    [activePlan.id, stampChapters, bumpLocalChange]
   );
 
   const markSection = useCallback(
     (day: number, section: SectionKey, ref: string, complete: boolean) => {
       const chapters = getSectionChapters(section, ref);
+      const now = Date.now();
       setProgressByPlan((prev) => {
         const planProg = prev[activePlan.id] || {};
         const updatedDay = { ...(planProg[day] || {}) };
@@ -204,8 +294,15 @@ export function useReadingStore() {
           },
         };
       });
+      stampChapters(
+        activePlan.id,
+        day,
+        chapters.map((c) => c.key),
+        now
+      );
+      bumpLocalChange();
     },
-    [activePlan.id]
+    [activePlan.id, stampChapters, bumpLocalChange]
   );
 
   const markWholeDay = useCallback(
@@ -213,6 +310,7 @@ export function useReadingStore() {
       const dayData = activePlan.days.find((d) => d.day === day);
       if (!dayData) return;
       const all = getAllDayChapters(dayData);
+      const now = Date.now();
       setProgressByPlan((prev) => {
         const planProg = prev[activePlan.id] || {};
         if (!complete) {
@@ -230,54 +328,171 @@ export function useReadingStore() {
           [activePlan.id]: { ...planProg, [day]: nextMap },
         };
       });
+      stampChapters(
+        activePlan.id,
+        day,
+        all.map((c) => c.key),
+        now
+      );
+      bumpLocalChange();
     },
-    [activePlan]
+    [activePlan, stampChapters, bumpLocalChange]
   );
 
-  const updateSettings = useCallback((patch: Partial<AppSettings>) => {
-    setSettings((prev) => ({ ...prev, ...patch }));
-  }, []);
+  const updateSettings = useCallback(
+    (patch: Partial<AppSettings>) => {
+      setSettings((prev) => ({ ...prev, ...patch }));
+      const syncRelevant =
+        'startDate' in patch ||
+        'version' in patch ||
+        'readerTheme' in patch ||
+        'fontSize' in patch ||
+        'activePlanId' in patch ||
+        'aiProvider' in patch;
+      if (syncRelevant) {
+        setSettingsUpdatedAt(new Date().toISOString());
+        bumpLocalChange();
+      }
+    },
+    [bumpLocalChange]
+  );
 
-  const selectPlan = useCallback((planId: string) => {
-    setSettings((prev) => ({ ...prev, activePlanId: planId }));
-  }, []);
+  const selectPlan = useCallback(
+    (planId: string) => {
+      setSettings((prev) => ({ ...prev, activePlanId: planId }));
+      setSettingsUpdatedAt(new Date().toISOString());
+      bumpLocalChange();
+    },
+    [bumpLocalChange]
+  );
 
-  const addCustomPlan = useCallback((proposal: AIProposal, activate: boolean) => {
-    const newPlan: ReadingPlan = {
-      id: `ai-${Date.now()}`,
-      name: proposal.planName,
-      description: proposal.description,
-      createdAt: getTodayIso(),
-      provider: proposal.provider,
-      days: proposal.days,
-    };
-    setCustomPlans((prev) => [newPlan, ...prev]);
-    if (activate) {
-      setSettings((prev) => ({ ...prev, activePlanId: newPlan.id }));
-    }
-    return newPlan;
-  }, []);
+  const addCustomPlan = useCallback(
+    (proposal: AIProposal, activate: boolean) => {
+      const newPlan: ReadingPlan = {
+        id: `ai-${Date.now()}`,
+        name: proposal.planName,
+        description: proposal.description,
+        createdAt: getTodayIso(),
+        provider: proposal.provider,
+        days: proposal.days,
+      };
+      setCustomPlans((prev) => [newPlan, ...prev]);
+      if (activate) {
+        setSettings((prev) => ({ ...prev, activePlanId: newPlan.id }));
+        setSettingsUpdatedAt(new Date().toISOString());
+      }
+      bumpLocalChange();
+      return newPlan;
+    },
+    [bumpLocalChange]
+  );
 
-  const deleteCustomPlan = useCallback((planId: string) => {
-    setCustomPlans((prev) => prev.filter((p) => p.id !== planId));
-    setSettings((prev) =>
-      prev.activePlanId === planId ? { ...prev, activePlanId: JULIO_PLAN_ID } : prev
-    );
-  }, []);
+  const deleteCustomPlan = useCallback(
+    (planId: string) => {
+      setCustomPlans((prev) => prev.filter((p) => p.id !== planId));
+      setSettings((prev) =>
+        prev.activePlanId === planId ? { ...prev, activePlanId: JULIO_PLAN_ID } : prev
+      );
+      setSettingsUpdatedAt(new Date().toISOString());
+      bumpLocalChange();
+    },
+    [bumpLocalChange]
+  );
 
   const resetProgress = useCallback(() => {
+    const now = Date.now();
+    const currentPlanProg = stateRef.current.progressByPlan[activePlan.id] || {};
+    setChapterUpdatedAt((prev) => {
+      const nextPlanTs: Record<number, Record<string, number>> = {
+        ...(prev[activePlan.id] || {}),
+      };
+      for (const dayStr of Object.keys(currentPlanProg)) {
+        const day = Number(dayStr);
+        const dayMap = currentPlanProg[day];
+        if (!dayMap) continue;
+        const dayTs = { ...(nextPlanTs[day] || {}) };
+        for (const k of Object.keys(dayMap)) {
+          dayTs[k] = now;
+        }
+        nextPlanTs[day] = dayTs;
+      }
+      return { ...prev, [activePlan.id]: nextPlanTs };
+    });
     setProgressByPlan((prev) => ({ ...prev, [activePlan.id]: {} }));
-  }, [activePlan.id]);
+    bumpLocalChange();
+  }, [activePlan.id, bumpLocalChange]);
 
   const importProgress = useCallback(
     (newProgress: ProgressMap, newSettings?: Partial<AppSettings>) => {
+      const now = Date.now();
       setProgressByPlan((prev) => ({ ...prev, [activePlan.id]: newProgress }));
+      setChapterUpdatedAt((prev) => {
+        const nextPlanTs: Record<number, Record<string, number>> = {
+          ...(prev[activePlan.id] || {}),
+        };
+        for (const dayStr of Object.keys(newProgress)) {
+          const day = Number(dayStr);
+          const dayMap = newProgress[day];
+          if (!dayMap) continue;
+          const dayTs = { ...(nextPlanTs[day] || {}) };
+          for (const k of Object.keys(dayMap)) {
+            if (dayMap[k]) dayTs[k] = now;
+          }
+          nextPlanTs[day] = dayTs;
+        }
+        return { ...prev, [activePlan.id]: nextPlanTs };
+      });
       if (newSettings) {
         setSettings((prev) => ({ ...prev, ...newSettings }));
+        setSettingsUpdatedAt(new Date().toISOString());
       }
+      bumpLocalChange();
     },
-    [activePlan.id]
+    [activePlan.id, bumpLocalChange]
   );
+
+  const getSyncPayload = useCallback((): CloudSyncPayload => {
+    const s = stateRef.current;
+    return {
+      schemaVersion: 1,
+      updatedAt: new Date().toISOString(),
+      deviceId: getOrCreateDeviceId(),
+      progressByPlan: s.progressByPlan,
+      chapterUpdatedAt: s.chapterUpdatedAt,
+      customPlans: s.customPlans,
+      settings: {
+        startDate: s.settings.startDate,
+        version: s.settings.version,
+        readerTheme: s.settings.readerTheme,
+        fontSize: s.settings.fontSize,
+        activePlanId: s.settings.activePlanId,
+        aiProvider: s.settings.aiProvider,
+        updatedAt: s.settingsUpdatedAt,
+      },
+    };
+  }, []);
+
+  const applySyncPayload = useCallback((payload: CloudSyncPayload) => {
+    setProgressByPlan(payload.progressByPlan || {});
+    setChapterUpdatedAt(payload.chapterUpdatedAt || {});
+    if (Array.isArray(payload.customPlans)) {
+      setCustomPlans(payload.customPlans);
+    }
+    if (payload.settings) {
+      setSettings((prev) => ({
+        ...prev,
+        startDate: payload.settings.startDate || prev.startDate,
+        version: payload.settings.version || prev.version,
+        readerTheme: payload.settings.readerTheme || prev.readerTheme,
+        fontSize: payload.settings.fontSize || prev.fontSize,
+        activePlanId: payload.settings.activePlanId || prev.activePlanId,
+        aiProvider: payload.settings.aiProvider || prev.aiProvider,
+      }));
+      if (payload.settings.updatedAt) {
+        setSettingsUpdatedAt(payload.settings.updatedAt);
+      }
+    }
+  }, []);
 
   const todayPlanDay = useMemo(
     () => getPlanDayForDate(settings.startDate, new Date(), activePlan.days.length),
@@ -394,6 +609,7 @@ export function useReadingStore() {
     todayPlanDay,
     pendingDays,
     stats,
+    localChangeTick,
     toggleChapter,
     markSection,
     markWholeDay,
@@ -403,5 +619,7 @@ export function useReadingStore() {
     deleteCustomPlan,
     resetProgress,
     importProgress,
+    getSyncPayload,
+    applySyncPayload,
   };
 }

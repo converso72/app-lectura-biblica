@@ -2,12 +2,15 @@ import React, { useRef, useState } from 'react';
 import {
   Calendar,
   Check,
+  Cloud,
+  CloudOff,
   Download,
   Eye,
   EyeOff,
   KeyRound,
   Layers,
   Loader2,
+  RefreshCw,
   RotateCcw,
   Smartphone,
   Sparkles,
@@ -20,12 +23,22 @@ import {
   AIProviderId,
   AppSettings,
   BibleVersion,
+  GoogleDriveSyncState,
   ProgressMap,
   ReadingPlan,
 } from '../types';
 import { AI_PROVIDERS, generateBiblePlanWithAI } from '../utils/aiPlanner';
 import { formatSpanishDate, parseIsoLocal } from '../utils/datePlan';
 import { isNativeAndroid } from '../utils/nativeAndroid';
+import { ANDROID_OAUTH_REDIRECT_URI } from '../utils/googleDriveSync';
+
+interface DriveSyncController {
+  syncState: GoogleDriveSyncState;
+  connect: () => Promise<void>;
+  syncNow: () => Promise<void>;
+  disconnect: () => void;
+  updateConfig: (patch: { clientId?: string; autoSync?: boolean }) => void;
+}
 
 interface SettingsViewProps {
   plans: ReadingPlan[];
@@ -38,6 +51,7 @@ interface SettingsViewProps {
   onDeleteCustomPlan: (planId: string) => void;
   onResetProgress: () => void;
   onImportProgress: (progress: ProgressMap, settings?: Partial<AppSettings>) => void;
+  driveSync: DriveSyncController;
 }
 
 const QUICK_PROMPTS = [
@@ -57,10 +71,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onDeleteCustomPlan,
   onResetProgress,
   onImportProgress,
+  driveSync,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [showDriveSetup, setShowDriveSetup] = useState(false);
 
   // AI Builder state
   const [showKey, setShowKey] = useState(false);
@@ -495,6 +511,159 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             )}
           </div>
         </div>
+      </section>
+
+      {/* Google Drive Multi-Device Sync */}
+      <section className="evo-card gdrive-sync-card">
+        <div className="setting-row-header">
+          {driveSync.syncState.connected ? (
+            <Cloud size={18} className="setting-icon" />
+          ) : (
+            <CloudOff size={18} className="setting-icon" />
+          )}
+          <div>
+            <h2 className="setting-title">Sincronización con Google Drive</h2>
+            <p className="setting-desc">
+              Sincroniza tus lecturas y planes personalizados entre tu smartphone, tablet y navegador usando una carpeta privada en tu Google Drive (sin servidores externos).
+            </p>
+          </div>
+        </div>
+
+        <div className="gdrive-status-row">
+          <span
+            className={`gdrive-status-badge ${
+              driveSync.syncState.status === 'error'
+                ? 'is-error'
+                : driveSync.syncState.connected
+                ? 'is-connected'
+                : ''
+            }`}
+          >
+            {driveSync.syncState.status === 'syncing'
+              ? 'Sincronizando…'
+              : driveSync.syncState.connected
+              ? `Conectado${driveSync.syncState.email ? ` · ${driveSync.syncState.email}` : ''}`
+              : 'Sin conectar'}
+          </span>
+          {driveSync.syncState.lastSyncedAt && (
+            <span className="gdrive-last-sync">
+              Última:{' '}
+              {new Date(driveSync.syncState.lastSyncedAt).toLocaleString('es-ES', {
+                day: '2-digit',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+              })}
+            </span>
+          )}
+        </div>
+
+        <label className="field-label" htmlFor="gdrive-client-id">
+          Google OAuth Client ID
+        </label>
+        <input
+          id="gdrive-client-id"
+          type="text"
+          className="date-input"
+          placeholder="1234567890-xxxx.apps.googleusercontent.com"
+          value={driveSync.syncState.clientId}
+          onChange={(e) => driveSync.updateConfig({ clientId: e.target.value })}
+        />
+
+        <label className="gdrive-toggle-row">
+          <input
+            type="checkbox"
+            checked={driveSync.syncState.autoSync}
+            onChange={(e) => driveSync.updateConfig({ autoSync: e.target.checked })}
+          />
+          <span>Sincronizar automáticamente al marcar capítulos o abrir la app</span>
+        </label>
+
+        {driveSync.syncState.error && (
+          <p className="ai-error-box">{driveSync.syncState.error}</p>
+        )}
+
+        <div className="backup-actions">
+          {!driveSync.syncState.connected ? (
+            <button
+              type="button"
+              className="proposal-approve-btn"
+              disabled={driveSync.syncState.status === 'syncing'}
+              onClick={() => void driveSync.connect()}
+            >
+              {driveSync.syncState.status === 'syncing' ? (
+                <Loader2 size={16} className="spin" />
+              ) : (
+                <Cloud size={16} />
+              )}
+              <span>Conectar con Google Drive</span>
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="secondary-btn"
+                disabled={driveSync.syncState.status === 'syncing'}
+                onClick={() => void driveSync.syncNow()}
+              >
+                <RefreshCw
+                  size={15}
+                  className={driveSync.syncState.status === 'syncing' ? 'spin' : ''}
+                />
+                <span>Sincronizar ahora</span>
+              </button>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => driveSync.disconnect()}
+              >
+                <CloudOff size={15} />
+                <span>Desconectar</span>
+              </button>
+            </>
+          )}
+        </div>
+
+        <button
+          type="button"
+          className="gdrive-help-toggle"
+          onClick={() => setShowDriveSetup((v) => !v)}
+        >
+          {showDriveSetup ? 'Ocultar guía de configuración' : '¿Cómo obtener el Client ID gratis?'}
+        </button>
+
+        {showDriveSetup && (
+          <div className="gdrive-help-box">
+            <ol>
+              <li>
+                En <strong>Google Cloud Console</strong> crea un proyecto y activa{' '}
+                <strong>Google Drive API</strong>.
+              </li>
+              <li>
+                En <strong>Pantalla de consentimiento OAuth</strong> añade tu correo
+                como usuario de prueba y el permiso{' '}
+                <code>drive.appdata</code>.
+              </li>
+              <li>
+                En <strong>Credenciales → Crear ID de cliente OAuth</strong>:
+                <ul>
+                  <li>
+                    Para <strong>Web/PWA</strong>: tipo <em>Aplicación web</em>{' '}
+                    (añade la URL de tu app en orígenes autorizados).
+                  </li>
+                  <li>
+                    Para <strong>Android</strong>: URI de redirección{' '}
+                    <code>{ANDROID_OAUTH_REDIRECT_URI}</code>.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                Pega el mismo <strong>Client ID</strong> arriba en todos tus
+                dispositivos para sincronizar entre ellos.
+              </li>
+            </ol>
+          </div>
+        )}
       </section>
 
       {/* Backup & Reset */}
