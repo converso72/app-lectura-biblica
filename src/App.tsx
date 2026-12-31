@@ -43,9 +43,12 @@ function useMinWidth(px: number): boolean {
 export function App() {
   const {
     plans,
+    customPlans,
     activePlan,
     progress,
     settings,
+    highlights,
+    notes,
     todayPlanDay,
     pendingDays,
     stats,
@@ -59,6 +62,9 @@ export function App() {
     deleteCustomPlan,
     resetProgress,
     importProgress,
+    setVerseHighlight,
+    setVerseNote,
+    deleteVerseNote,
     getSyncPayload,
     applySyncPayload,
   } = useReadingStore();
@@ -281,6 +287,9 @@ export function App() {
               activePlan={activePlan}
               settings={settings}
               progress={progress}
+              highlights={highlights}
+              notes={notes}
+              customPlans={customPlans}
               onUpdateSettings={updateSettings}
               onSelectPlan={selectPlan}
               onAddCustomPlan={addCustomPlan}
@@ -302,6 +311,8 @@ export function App() {
               theme={settings.readerTheme}
               fontSize={settings.fontSize}
               dayProgress={progress[readerTarget.day] || {}}
+              highlights={highlights}
+              notes={notes}
               isSplitMode={true}
               isExpanded={false}
               onToggleExpand={() => setReaderExpanded(true)}
@@ -310,6 +321,9 @@ export function App() {
               onChangeTheme={(readerTheme) => updateSettings({ readerTheme })}
               onChangeFontSize={(fontSize) => updateSettings({ fontSize })}
               onToggleChapter={toggleChapter}
+              onSetHighlight={setVerseHighlight}
+              onSetNote={setVerseNote}
+              onDeleteNote={deleteVerseNote}
             />
           </section>
         )}
@@ -345,6 +359,8 @@ export function App() {
           theme={settings.readerTheme}
           fontSize={settings.fontSize}
           dayProgress={progress[readerTarget.day] || {}}
+          highlights={highlights}
+          notes={notes}
           isSplitMode={false}
           isExpanded={canSplitReader && readerExpanded}
           onToggleExpand={
@@ -355,6 +371,9 @@ export function App() {
           onChangeTheme={(readerTheme) => updateSettings({ readerTheme })}
           onChangeFontSize={(fontSize) => updateSettings({ fontSize })}
           onToggleChapter={toggleChapter}
+          onSetHighlight={setVerseHighlight}
+          onSetNote={setVerseNote}
+          onDeleteNote={deleteVerseNote}
         />
       )}
     </div>

@@ -10,6 +10,9 @@ import {
   CloudSyncPayload,
   DayChapterItem,
   DayChapterMap,
+  HighlightColor,
+  HighlightsMap,
+  NotesMap,
   ProgressByPlan,
   ProgressMap,
   ReadingDay,
@@ -28,6 +31,8 @@ const LEGACY_PROGRESS_V1_KEY = 'biblia365_progress_v1';
 const CUSTOM_PLANS_KEY = 'biblia365_custom_plans_v1';
 const SETTINGS_KEY = 'biblia365_settings_v1';
 const SETTINGS_UPDATED_AT_KEY = 'biblia365_settings_updated_at_v1';
+const HIGHLIGHTS_KEY = 'biblia365_highlights_v1';
+const NOTES_KEY = 'biblia365_notes_v1';
 
 export { JULIO_PLAN_ID, JULIO_PLAN, BUILT_IN_PLANS };
 
@@ -144,6 +149,24 @@ export function useReadingStore() {
     }
   });
 
+  const [highlights, setHighlights] = useState<HighlightsMap>(() => {
+    try {
+      const raw = localStorage.getItem(HIGHLIGHTS_KEY);
+      return raw ? (JSON.parse(raw) as HighlightsMap) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const [notes, setNotes] = useState<NotesMap>(() => {
+    try {
+      const raw = localStorage.getItem(NOTES_KEY);
+      return raw ? (JSON.parse(raw) as NotesMap) : {};
+    } catch {
+      return {};
+    }
+  });
+
   // Incremented only on local mutations (not when applying remote sync payloads)
   const [localChangeTick, setLocalChangeTick] = useState(0);
 
@@ -158,6 +181,8 @@ export function useReadingStore() {
     customPlans,
     settings,
     settingsUpdatedAt,
+    highlights,
+    notes,
   });
   stateRef.current = {
     progressByPlan,
@@ -165,6 +190,8 @@ export function useReadingStore() {
     customPlans,
     settings,
     settingsUpdatedAt,
+    highlights,
+    notes,
   };
 
   useEffect(() => {
@@ -206,6 +233,22 @@ export function useReadingStore() {
       // Ignore storage errors
     }
   }, [settingsUpdatedAt]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(HIGHLIGHTS_KEY, JSON.stringify(highlights));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [highlights]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [notes]);
 
   const plans = useMemo(() => [...BUILT_IN_PLANS, ...customPlans], [customPlans]);
 
@@ -417,8 +460,78 @@ export function useReadingStore() {
     bumpLocalChange();
   }, [activePlan.id, bumpLocalChange]);
 
+  const setVerseHighlight = useCallback(
+    (verseKey: string, color: HighlightColor | null, reference?: string) => {
+      const now = Date.now();
+      setHighlights((prev) => ({
+        ...prev,
+        [verseKey]: {
+          color,
+          updatedAt: now,
+          reference: reference || prev[verseKey]?.reference,
+        },
+      }));
+      bumpLocalChange();
+    },
+    [bumpLocalChange]
+  );
+
+  const setVerseNote = useCallback(
+    (verseKey: string, text: string, reference?: string, verseText?: string) => {
+      const trimmed = text.trim();
+      const now = Date.now();
+      if (!trimmed) {
+        setNotes((prev) => ({
+          ...prev,
+          [verseKey]: {
+            text: '',
+            deleted: true,
+            updatedAt: now,
+            reference: reference || prev[verseKey]?.reference,
+            verseText: verseText || prev[verseKey]?.verseText,
+          },
+        }));
+      } else {
+        setNotes((prev) => ({
+          ...prev,
+          [verseKey]: {
+            text: trimmed,
+            deleted: false,
+            updatedAt: now,
+            reference: reference || prev[verseKey]?.reference,
+            verseText: verseText || prev[verseKey]?.verseText,
+          },
+        }));
+      }
+      bumpLocalChange();
+    },
+    [bumpLocalChange]
+  );
+
+  const deleteVerseNote = useCallback(
+    (verseKey: string) => {
+      const now = Date.now();
+      setNotes((prev) => ({
+        ...prev,
+        [verseKey]: {
+          text: '',
+          deleted: true,
+          updatedAt: now,
+          reference: prev[verseKey]?.reference,
+          verseText: prev[verseKey]?.verseText,
+        },
+      }));
+      bumpLocalChange();
+    },
+    [bumpLocalChange]
+  );
+
   const importProgress = useCallback(
-    (newProgress: ProgressMap, newSettings?: Partial<AppSettings>) => {
+    (
+      newProgress: ProgressMap,
+      newSettings?: Partial<AppSettings>,
+      extra?: { highlights?: HighlightsMap; notes?: NotesMap; customPlans?: ReadingPlan[] }
+    ) => {
       const now = Date.now();
       setProgressByPlan((prev) => ({ ...prev, [activePlan.id]: newProgress }));
       setChapterUpdatedAt((prev) => {
@@ -440,6 +553,38 @@ export function useReadingStore() {
       if (newSettings) {
         setSettings((prev) => ({ ...prev, ...newSettings }));
         setSettingsUpdatedAt(new Date().toISOString());
+      }
+      if (extra?.highlights && typeof extra.highlights === 'object') {
+        setHighlights((prev) => {
+          const next = { ...prev };
+          for (const [k, v] of Object.entries(extra.highlights || {})) {
+            if (!next[k] || (v.updatedAt || 0) >= (next[k].updatedAt || 0)) {
+              next[k] = v;
+            }
+          }
+          return next;
+        });
+      }
+      if (extra?.notes && typeof extra.notes === 'object') {
+        setNotes((prev) => {
+          const next = { ...prev };
+          for (const [k, v] of Object.entries(extra.notes || {})) {
+            if (!next[k] || (v.updatedAt || 0) >= (next[k].updatedAt || 0)) {
+              next[k] = v;
+            }
+          }
+          return next;
+        });
+      }
+      if (Array.isArray(extra?.customPlans) && extra.customPlans.length > 0) {
+        setCustomPlans((prev) => {
+          const map = new Map<string, ReadingPlan>();
+          for (const p of prev) map.set(p.id, p);
+          for (const p of extra.customPlans || []) {
+            if (p?.id) map.set(p.id, p);
+          }
+          return Array.from(map.values());
+        });
       }
       bumpLocalChange();
     },
@@ -464,6 +609,8 @@ export function useReadingStore() {
         aiProvider: s.settings.aiProvider,
         updatedAt: s.settingsUpdatedAt,
       },
+      highlights: s.highlights,
+      notes: s.notes,
     };
   }, []);
 
@@ -472,6 +619,12 @@ export function useReadingStore() {
     setChapterUpdatedAt(payload.chapterUpdatedAt || {});
     if (Array.isArray(payload.customPlans)) {
       setCustomPlans(payload.customPlans);
+    }
+    if (payload.highlights && typeof payload.highlights === 'object') {
+      setHighlights(payload.highlights);
+    }
+    if (payload.notes && typeof payload.notes === 'object') {
+      setNotes(payload.notes);
     }
     if (payload.settings) {
       setSettings((prev) => ({
@@ -598,9 +751,12 @@ export function useReadingStore() {
 
   return {
     plans,
+    customPlans,
     activePlan,
     progress,
     settings,
+    highlights,
+    notes,
     todayPlanDay,
     pendingDays,
     stats,
@@ -614,6 +770,9 @@ export function useReadingStore() {
     deleteCustomPlan,
     resetProgress,
     importProgress,
+    setVerseHighlight,
+    setVerseNote,
+    deleteVerseNote,
     getSyncPayload,
     applySyncPayload,
   };

@@ -26,6 +26,8 @@ import {
   AppSettings,
   BibleVersion,
   GoogleDriveSyncState,
+  HighlightsMap,
+  NotesMap,
   ProgressMap,
   ReadingPlan,
 } from '../types';
@@ -45,15 +47,22 @@ interface DriveSyncController {
 
 interface SettingsViewProps {
   plans: ReadingPlan[];
+  customPlans: ReadingPlan[];
   activePlan: ReadingPlan;
   settings: AppSettings;
   progress: ProgressMap;
+  highlights: HighlightsMap;
+  notes: NotesMap;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
   onSelectPlan: (planId: string) => void;
   onAddCustomPlan: (proposal: AIProposal, activate: boolean) => void;
   onDeleteCustomPlan: (planId: string) => void;
   onResetProgress: () => void;
-  onImportProgress: (progress: ProgressMap, settings?: Partial<AppSettings>) => void;
+  onImportProgress: (
+    progress: ProgressMap,
+    settings?: Partial<AppSettings>,
+    extra?: { highlights?: HighlightsMap; notes?: NotesMap; customPlans?: ReadingPlan[] }
+  ) => void;
   driveSync: DriveSyncController;
   fileSync: DriveFileSyncController;
 }
@@ -66,9 +75,12 @@ const QUICK_PROMPTS = [
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
   plans,
+  customPlans,
   activePlan,
   settings,
   progress,
+  highlights,
+  notes,
   onUpdateSettings,
   onSelectPlan,
   onAddCustomPlan,
@@ -141,13 +153,23 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     );
   };
 
+  const activeHighlightsCount = Object.values(highlights).filter(
+    (h) => h && h.color !== null
+  ).length;
+  const activeNotesCount = Object.values(notes).filter(
+    (n) => n && !n.deleted && n.text.trim().length > 0
+  ).length;
+
   const handleExport = () => {
     const payload = {
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
       activePlanId: activePlan.id,
       settings,
       progress,
+      highlights,
+      notes,
+      customPlans,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -158,7 +180,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     a.download = `lectura-biblica-respaldo-${settings.startDate}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setStatusMsg('Respaldo descargado correctamente.');
+    setStatusMsg('Respaldo descargado (incluye progreso, subrayados y notas).');
   };
 
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -169,8 +191,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       try {
         const parsed = JSON.parse(String(reader.result));
         if (parsed && typeof parsed.progress === 'object') {
-          onImportProgress(parsed.progress, parsed.settings);
-          setStatusMsg('Progreso restaurado con éxito.');
+          onImportProgress(parsed.progress, parsed.settings, {
+            highlights: parsed.highlights,
+            notes: parsed.notes,
+            customPlans: parsed.customPlans,
+          });
+          setStatusMsg('Respaldo restaurado (progreso, subrayados y notas).');
         } else {
           setStatusMsg('El archivo no tiene el formato válido.');
         }
@@ -769,7 +795,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <section className="evo-card">
         <h2 className="setting-title">Copia de seguridad</h2>
         <p className="setting-desc">
-          Tu progreso se guarda automáticamente en este dispositivo.
+          Tu progreso, <strong>{activeHighlightsCount}</strong> versículos subrayados, <strong>{activeNotesCount}</strong> anotaciones y tus planes se guardan automáticamente en este dispositivo y se incluyen al exportar o sincronizar con Google Drive.
         </p>
         <div className="backup-actions">
           <button type="button" className="secondary-btn" onClick={handleExport}>

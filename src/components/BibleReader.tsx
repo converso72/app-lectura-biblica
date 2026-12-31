@@ -4,18 +4,25 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Eraser,
   ExternalLink,
+  Highlighter,
   Loader2,
   Maximize2,
   Minimize2,
   Minus,
   Plus,
   RefreshCw,
+  StickyNote,
+  Trash2,
   X,
 } from 'lucide-react';
 import {
   BibleVersion,
   DayChapterMap,
+  HighlightColor,
+  HighlightsMap,
+  NotesMap,
   ReaderTarget,
   ReaderTheme,
   Verse,
@@ -26,12 +33,30 @@ import {
 } from '../utils/bibleParser';
 import { fetchChapter } from '../utils/bibleApi';
 
+export const HIGHLIGHT_COLORS: {
+  id: HighlightColor;
+  label: string;
+  swatch: string;
+}[] = [
+  { id: 'yellow', label: 'Amarillo fluorescente', swatch: '#fff04b' },
+  { id: 'green', label: 'Verde fluorescente', swatch: '#7dff6b' },
+  { id: 'blue', label: 'Azul fluorescente', swatch: '#5ce1ff' },
+  { id: 'pink', label: 'Rosa fluorescente', swatch: '#ff7ed4' },
+  { id: 'orange', label: 'Naranja fluorescente', swatch: '#ffb347' },
+];
+
+export function makeVerseKey(bookId: number, chapter: number, verse: number): string {
+  return `${bookId}-${chapter}:${verse}`;
+}
+
 interface BibleReaderProps {
   target: ReaderTarget;
   version: BibleVersion;
   theme: ReaderTheme;
   fontSize: number;
   dayProgress: DayChapterMap;
+  highlights: HighlightsMap;
+  notes: NotesMap;
   isSplitMode?: boolean;
   isExpanded?: boolean;
   onToggleExpand?: () => void;
@@ -40,6 +65,9 @@ interface BibleReaderProps {
   onChangeTheme: (t: ReaderTheme) => void;
   onChangeFontSize: (size: number) => void;
   onToggleChapter: (day: number, chapterKey: string, forceValue?: boolean) => void;
+  onSetHighlight: (verseKey: string, color: HighlightColor | null, reference?: string) => void;
+  onSetNote: (verseKey: string, text: string, reference?: string, verseText?: string) => void;
+  onDeleteNote: (verseKey: string) => void;
 }
 
 export const BibleReader: React.FC<BibleReaderProps> = ({
@@ -48,6 +76,8 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
   theme,
   fontSize,
   dayProgress,
+  highlights,
+  notes,
   isSplitMode = false,
   isExpanded = false,
   onToggleExpand,
@@ -56,6 +86,9 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
   onChangeTheme,
   onChangeFontSize,
   onToggleChapter,
+  onSetHighlight,
+  onSetNote,
+  onDeleteNote,
 }) => {
   const chapters = useMemo(
     () => getSectionChapters(target.section, target.passageRef),
@@ -69,12 +102,26 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
   const [reloadTick, setReloadTick] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  // Selected verse for highlighter toolbar
+  const [selectedVerse, setSelectedVerse] = useState<Verse | null>(null);
+  // Active note editor verse
+  const [noteModalVerse, setNoteModalVerse] = useState<Verse | null>(null);
+  const [noteDraft, setNoteDraft] = useState('');
+  // Chapter annotations summary drawer
+  const [showChapterAnnotations, setShowChapterAnnotations] = useState(false);
+
   const currentChapter = chapters[activeIndex] || chapters[0];
   const isCurrentDone = currentChapter ? Boolean(dayProgress[currentChapter.key]) : false;
 
   useEffect(() => {
     setActiveIndex(target.initialChapterIndex ?? 0);
   }, [target.passageRef, target.initialChapterIndex]);
+
+  useEffect(() => {
+    setSelectedVerse(null);
+    setNoteModalVerse(null);
+    setShowChapterAnnotations(false);
+  }, [currentChapter?.key]);
 
   useEffect(() => {
     if (!currentChapter) return;
@@ -107,11 +154,88 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
     };
   }, [version, currentChapter, reloadTick]);
 
+  const chapterAnnotations = useMemo(() => {
+    if (!currentChapter) return [];
+    const prefix = `${currentChapter.bookId}-${currentChapter.chapter}:`;
+    const items: {
+      verseNum: number;
+      verseKey: string;
+      highlight: HighlightColor | null;
+      noteText: string | null;
+      verseText: string;
+    }[] = [];
+
+    const keys = new Set<string>([
+      ...Object.keys(highlights).filter((k) => k.startsWith(prefix)),
+      ...Object.keys(notes).filter((k) => k.startsWith(prefix)),
+    ]);
+
+    for (const k of keys) {
+      const hl = highlights[k]?.color || null;
+      const n = notes[k];
+      const noteText = n && !n.deleted && n.text.trim() ? n.text : null;
+      if (!hl && !noteText) continue;
+      const verseNum = Number(k.slice(prefix.length));
+      const matchedVerse = verses.find((v) => v.verse === verseNum);
+      items.push({
+        verseNum,
+        verseKey: k,
+        highlight: hl,
+        noteText,
+        verseText: matchedVerse?.text || n?.verseText || '',
+      });
+    }
+
+    return items.sort((a, b) => a.verseNum - b.verseNum);
+  }, [currentChapter, highlights, notes, verses]);
+
+  const selectedVerseKey =
+    currentChapter && selectedVerse
+      ? makeVerseKey(currentChapter.bookId, currentChapter.chapter, selectedVerse.verse)
+      : null;
+  const selectedHighlight = selectedVerseKey
+    ? highlights[selectedVerseKey]?.color || null
+    : null;
+  const selectedNote = selectedVerseKey ? notes[selectedVerseKey] : undefined;
+  const hasSelectedNote = Boolean(
+    selectedNote && !selectedNote.deleted && selectedNote.text.trim()
+  );
+
+  const openNoteEditor = (v: Verse) => {
+    if (!currentChapter) return;
+    const vKey = makeVerseKey(currentChapter.bookId, currentChapter.chapter, v.verse);
+    const existing = notes[vKey];
+    setNoteDraft(existing && !existing.deleted ? existing.text : '');
+    setNoteModalVerse(v);
+  };
+
+  const handleSaveNote = () => {
+    if (!currentChapter || !noteModalVerse) return;
+    const vKey = makeVerseKey(
+      currentChapter.bookId,
+      currentChapter.chapter,
+      noteModalVerse.verse
+    );
+    const ref = `${currentChapter.label}:${noteModalVerse.verse}`;
+    onSetNote(vKey, noteDraft, ref, noteModalVerse.text.slice(0, 180));
+    setNoteModalVerse(null);
+  };
+
+  const handleDeleteNote = () => {
+    if (!currentChapter || !noteModalVerse) return;
+    const vKey = makeVerseKey(
+      currentChapter.bookId,
+      currentChapter.chapter,
+      noteModalVerse.verse
+    );
+    onDeleteNote(vKey);
+    setNoteModalVerse(null);
+  };
+
   const handleMarkChapterAndAdvance = () => {
     if (!currentChapter) return;
     onToggleChapter(target.day, currentChapter.key, true);
 
-    // Find next unread chapter in this section, or close if all done
     const nextUnreadIdx = chapters.findIndex(
       (ch, idx) => idx > activeIndex && !dayProgress[ch.key]
     );
@@ -185,7 +309,7 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
           </div>
         </div>
 
-        {/* Typography & Theme Controls */}
+        {/* Typography, Annotations & Theme Controls */}
         <div className="reader-controls-bar">
           <div className="font-controls">
             <button
@@ -208,6 +332,19 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
               <span>A</span>
             </button>
           </div>
+
+          <button
+            type="button"
+            className={`reader-annotations-btn ${
+              chapterAnnotations.length > 0 ? 'has-items' : ''
+            }`}
+            onClick={() => setShowChapterAnnotations((v) => !v)}
+          >
+            <Highlighter size={14} />
+            <span>
+              Notas{chapterAnnotations.length > 0 ? ` (${chapterAnnotations.length})` : ''}
+            </span>
+          </button>
 
           <div className="theme-dots" role="group" aria-label="Tema de lectura">
             <button
@@ -255,10 +392,20 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
       </header>
 
       {/* Scripture Body */}
-      <div className="reader-scroll-area" ref={scrollRef}>
+      <div
+        className={`reader-scroll-area ${selectedVerse ? 'has-toolbar' : ''}`}
+        ref={scrollRef}
+      >
         <div className="scripture-container" style={{ fontSize: `${fontSize}px` }}>
           {currentChapter && (
-            <h1 className="scripture-chapter-heading">{currentChapter.label}</h1>
+            <>
+              <h1 className="scripture-chapter-heading">{currentChapter.label}</h1>
+              {!loading && !error && (
+                <p className="reader-hl-hint">
+                  Toca cualquier versículo para subrayarlo o añadir una nota.
+                </p>
+              )}
+            </>
           )}
 
           {loading ? (
@@ -296,12 +443,50 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
             </div>
           ) : (
             <div className="verses-flow">
-              {verses.map((v) => (
-                <p key={v.pk} className="verse-paragraph">
-                  <sup className="verse-num">{v.verse}</sup>
-                  <span>{v.text}</span>
-                </p>
-              ))}
+              {verses.map((v) => {
+                const vKey = currentChapter
+                  ? makeVerseKey(currentChapter.bookId, currentChapter.chapter, v.verse)
+                  : `${v.verse}`;
+                const hlColor = highlights[vKey]?.color || null;
+                const vNote = notes[vKey];
+                const hasNote = Boolean(vNote && !vNote.deleted && vNote.text.trim());
+                const isSelected = selectedVerse?.verse === v.verse;
+
+                return (
+                  <p
+                    key={v.pk}
+                    className={`verse-paragraph verse-interactive ${
+                      isSelected ? 'is-selected' : ''
+                    }`}
+                    onClick={() =>
+                      setSelectedVerse((prev) =>
+                        prev?.verse === v.verse ? null : v
+                      )
+                    }
+                  >
+                    <span
+                      className={`verse-mark ${hlColor ? `hl-${hlColor}` : ''}`}
+                    >
+                      <sup className="verse-num">{v.verse}</sup>
+                      <span>{v.text}</span>
+                    </span>
+                    {hasNote && (
+                      <button
+                        type="button"
+                        className="verse-note-badge"
+                        title={vNote.text}
+                        aria-label={`Ver nota del versículo ${v.verse}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openNoteEditor(v);
+                        }}
+                      >
+                        <StickyNote size={12} />
+                      </button>
+                    )}
+                  </p>
+                );
+              })}
             </div>
           )}
 
@@ -335,6 +520,270 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
           )}
         </div>
       </div>
+
+      {/* Floating Fluorescent Highlighter & Annotation Toolbar */}
+      {selectedVerse && currentChapter && selectedVerseKey && (
+        <div className="hl-toolbar" role="toolbar" aria-label="Subrayador y anotaciones">
+          <div className="hl-toolbar-top">
+            <span className="hl-toolbar-ref">
+              {currentChapter.label}:{selectedVerse.verse}
+            </span>
+            <button
+              type="button"
+              className="hl-close-btn"
+              aria-label="Cerrar barra de subrayado"
+              onClick={() => setSelectedVerse(null)}
+            >
+              <X size={16} />
+            </button>
+          </div>
+
+          <div className="hl-toolbar-actions">
+            <div className="hl-swatches-row">
+              {HIGHLIGHT_COLORS.map((c) => {
+                const isActive = selectedHighlight === c.id;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={`hl-swatch ${isActive ? 'active' : ''}`}
+                    style={{ backgroundColor: c.swatch }}
+                    aria-label={c.label}
+                    title={c.label}
+                    onClick={() =>
+                      onSetHighlight(
+                        selectedVerseKey,
+                        isActive ? null : c.id,
+                        `${currentChapter.label}:${selectedVerse.verse}`
+                      )
+                    }
+                  >
+                    {isActive && <Check size={14} strokeWidth={3} color="#1c1917" />}
+                  </button>
+                );
+              })}
+
+              {selectedHighlight && (
+                <button
+                  type="button"
+                  className="hl-erase-btn"
+                  aria-label="Quitar subrayado"
+                  title="Quitar subrayado"
+                  onClick={() =>
+                    onSetHighlight(
+                      selectedVerseKey,
+                      null,
+                      `${currentChapter.label}:${selectedVerse.verse}`
+                    )
+                  }
+                >
+                  <Eraser size={15} />
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              className={`hl-note-btn ${hasSelectedNote ? 'has-note' : ''}`}
+              onClick={() => openNoteEditor(selectedVerse)}
+            >
+              <StickyNote size={15} />
+              <span>{hasSelectedNote ? 'Editar nota' : 'Añadir nota'}</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Chapter Highlights & Notes Drawer */}
+      {showChapterAnnotations && currentChapter && (
+        <div
+          className="reader-modal-backdrop"
+          onClick={() => setShowChapterAnnotations(false)}
+        >
+          <div
+            className="reader-modal-sheet"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="reader-modal-header">
+              <div>
+                <span className="reader-section-label">SUBRAYADOS Y NOTAS</span>
+                <h3 className="reader-modal-title">{currentChapter.label}</h3>
+              </div>
+              <button
+                type="button"
+                className="reader-icon-btn"
+                aria-label="Cerrar"
+                onClick={() => setShowChapterAnnotations(false)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {chapterAnnotations.length === 0 ? (
+              <p className="annotations-empty">
+                Aún no tienes subrayados ni notas en este capítulo. Toca cualquier versículo para añadirlos.
+              </p>
+            ) : (
+              <div className="annotations-list">
+                {chapterAnnotations.map((item) => {
+                  const matchedVerse = verses.find((v) => v.verse === item.verseNum);
+                  return (
+                    <div key={item.verseKey} className="annotation-item">
+                      <div className="annotation-item-top">
+                        <span className="annotation-ref">
+                          {currentChapter.label}:{item.verseNum}
+                        </span>
+                        <div className="annotation-item-actions">
+                          {item.highlight && (
+                            <span
+                              className="annotation-color-dot"
+                              style={{
+                                backgroundColor:
+                                  HIGHLIGHT_COLORS.find((c) => c.id === item.highlight)
+                                    ?.swatch || '#fff04b',
+                              }}
+                              title="Versículo subrayado"
+                            />
+                          )}
+                          {matchedVerse && (
+                            <button
+                              type="button"
+                              className="annotation-edit-btn"
+                              onClick={() => {
+                                setShowChapterAnnotations(false);
+                                openNoteEditor(matchedVerse);
+                              }}
+                            >
+                              {item.noteText ? 'Editar nota' : '+ Nota'}
+                            </button>
+                          )}
+                          {item.highlight && (
+                            <button
+                              type="button"
+                              className="annotation-del-btn"
+                              aria-label="Quitar subrayado"
+                              onClick={() =>
+                                onSetHighlight(
+                                  item.verseKey,
+                                  null,
+                                  `${currentChapter.label}:${item.verseNum}`
+                                )
+                              }
+                            >
+                              <Eraser size={14} />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {item.verseText && (
+                        <p className="annotation-verse-preview">
+                          <span
+                            className={`verse-mark ${
+                              item.highlight ? `hl-${item.highlight}` : ''
+                            }`}
+                          >
+                            {item.verseText}
+                          </span>
+                        </p>
+                      )}
+
+                      {item.noteText && (
+                        <div className="annotation-note-body">
+                          <StickyNote size={13} />
+                          <span>{item.noteText}</span>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Verse Note Editor Modal */}
+      {noteModalVerse && currentChapter && (
+        <div
+          className="reader-modal-backdrop"
+          onClick={() => setNoteModalVerse(null)}
+        >
+          <div
+            className="reader-modal-sheet"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="reader-modal-header">
+              <div>
+                <span className="reader-section-label">ANOTACIÓN</span>
+                <h3 className="reader-modal-title">
+                  {currentChapter.label}:{noteModalVerse.verse}
+                </h3>
+              </div>
+              <button
+                type="button"
+                className="reader-icon-btn"
+                aria-label="Cerrar"
+                onClick={() => setNoteModalVerse(null)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <p className="note-verse-quote">“{noteModalVerse.text}”</p>
+
+            <textarea
+              className="note-textarea"
+              rows={5}
+              autoFocus
+              placeholder="Escribe tu reflexión, estudio o anotación sobre este versículo..."
+              value={noteDraft}
+              onChange={(e) => setNoteDraft(e.target.value)}
+            />
+
+            <div className="note-modal-actions">
+              {(() => {
+                const vKey = makeVerseKey(
+                  currentChapter.bookId,
+                  currentChapter.chapter,
+                  noteModalVerse.verse
+                );
+                const exists = Boolean(
+                  notes[vKey] && !notes[vKey].deleted && notes[vKey].text.trim()
+                );
+                return exists ? (
+                  <button
+                    type="button"
+                    className="note-delete-btn"
+                    onClick={handleDeleteNote}
+                  >
+                    <Trash2 size={15} />
+                    <span>Eliminar</span>
+                  </button>
+                ) : null;
+              })()}
+
+              <div className="note-modal-right">
+                <button
+                  type="button"
+                  className="note-cancel-btn"
+                  onClick={() => setNoteModalVerse(null)}
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  className="note-save-btn"
+                  onClick={handleSaveNote}
+                >
+                  <Check size={15} />
+                  <span>Guardar nota</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Bottom Action Bar */}
       <footer className="reader-footer">

@@ -114,6 +114,27 @@ export interface SyncableSettings {
   updatedAt?: string;
 }
 
+export type HighlightColor = 'yellow' | 'green' | 'blue' | 'pink' | 'orange';
+
+export interface VerseHighlight {
+  /** null acts as a tombstone so deletions sync across devices */
+  color: HighlightColor | null;
+  updatedAt: number; // epoch ms
+  reference?: string; // e.g. "Juan 3:16"
+}
+
+export interface VerseNote {
+  text: string;
+  updatedAt: number; // epoch ms
+  deleted?: boolean; // tombstone for multi-device sync
+  reference?: string; // e.g. "Juan 3:16"
+  verseText?: string; // snippet preview for lists/backups
+}
+
+/** Key format: `${bookId}-${chapter}:${verse}` */
+export type HighlightsMap = Record<string, VerseHighlight>;
+export type NotesMap = Record<string, VerseNote>;
+
 export interface CloudSyncPayload {
   schemaVersion: 1;
   updatedAt: string;
@@ -122,5 +143,6 @@ export interface CloudSyncPayload {
   chapterUpdatedAt: SyncChapterTimestamps;
   customPlans: ReadingPlan[];
   settings: SyncableSettings;
+  highlights?: HighlightsMap;
+  notes?: NotesMap;
 }
-

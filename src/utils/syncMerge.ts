@@ -1,6 +1,8 @@
 import {
   CloudSyncPayload,
   DayChapterMap,
+  HighlightsMap,
+  NotesMap,
   ProgressByPlan,
   ProgressMap,
   ReadingPlan,
@@ -133,6 +135,40 @@ export function mergeSyncPayloads(
   const mergedSettings: SyncableSettings =
     rSetTime > lSetTime ? { ...remote.settings } : { ...local.settings };
 
+  // Merge highlights by verseKey using Last-Write-Wins (supports tombstones)
+  const mergedHighlights: HighlightsMap = {};
+  const hlKeys = new Set<string>([
+    ...Object.keys(local.highlights || {}),
+    ...Object.keys(remote.highlights || {}),
+  ]);
+  for (const key of hlKeys) {
+    const lItem = local.highlights?.[key];
+    const rItem = remote.highlights?.[key];
+    if (lItem && !rItem) mergedHighlights[key] = lItem;
+    else if (!lItem && rItem) mergedHighlights[key] = rItem;
+    else if (lItem && rItem) {
+      mergedHighlights[key] =
+        (lItem.updatedAt || 0) >= (rItem.updatedAt || 0) ? lItem : rItem;
+    }
+  }
+
+  // Merge notes by verseKey using Last-Write-Wins (supports tombstones)
+  const mergedNotes: NotesMap = {};
+  const noteKeys = new Set<string>([
+    ...Object.keys(local.notes || {}),
+    ...Object.keys(remote.notes || {}),
+  ]);
+  for (const key of noteKeys) {
+    const lItem = local.notes?.[key];
+    const rItem = remote.notes?.[key];
+    if (lItem && !rItem) mergedNotes[key] = lItem;
+    else if (!lItem && rItem) mergedNotes[key] = rItem;
+    else if (lItem && rItem) {
+      mergedNotes[key] =
+        (lItem.updatedAt || 0) >= (rItem.updatedAt || 0) ? lItem : rItem;
+    }
+  }
+
   return {
     schemaVersion: 1,
     updatedAt: new Date().toISOString(),
@@ -141,5 +177,7 @@ export function mergeSyncPayloads(
     chapterUpdatedAt: mergedTimestamps,
     customPlans: Array.from(planMap.values()),
     settings: mergedSettings,
+    highlights: mergedHighlights,
+    notes: mergedNotes,
   };
 }
