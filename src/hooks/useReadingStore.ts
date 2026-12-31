@@ -23,6 +23,10 @@ import {
 import { getAllDayChapters, getSectionChapters } from '../utils/bibleParser';
 import { getPlanDayForDate, getTodayIso } from '../utils/datePlan';
 import { getOrCreateDeviceId } from '../utils/googleDriveSync';
+import {
+  mergeImportedNotes,
+  ParsedImportedNote,
+} from '../utils/notesImporter';
 
 const PROGRESS_BY_PLAN_KEY = 'biblia365_progress_by_plan_v1';
 const CHAPTER_TIMESTAMPS_KEY = 'biblia365_chapter_ts_v1';
@@ -526,6 +530,15 @@ export function useReadingStore() {
     [bumpLocalChange]
   );
 
+  const importNotesBatch = useCallback(
+    (imported: ParsedImportedNote[], mode: 'merge' | 'replace') => {
+      if (imported.length === 0) return;
+      setNotes((prev) => mergeImportedNotes(prev, imported, mode));
+      bumpLocalChange();
+    },
+    [bumpLocalChange]
+  );
+
   const importProgress = useCallback(
     (
       newProgress: ProgressMap,
@@ -773,6 +786,7 @@ export function useReadingStore() {
     setVerseHighlight,
     setVerseNote,
     deleteVerseNote,
+    importNotesBatch,
     getSyncPayload,
     applySyncPayload,
   };

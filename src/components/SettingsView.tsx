@@ -8,14 +8,17 @@ import {
   Eye,
   EyeOff,
   FilePlus2,
+  FileText,
   FolderOpen,
   KeyRound,
   Layers,
   Loader2,
   RefreshCw,
   RotateCcw,
+  Share2,
   Smartphone,
   Sparkles,
+  StickyNote,
   Tablet,
   Trash2,
   Upload,
@@ -36,6 +39,12 @@ import { formatSpanishDate, parseIsoLocal } from '../utils/datePlan';
 import { isNativeAndroid } from '../utils/nativeAndroid';
 import { ANDROID_OAUTH_REDIRECT_URI } from '../utils/googleDriveSync';
 import { DriveFileSyncController } from '../hooks/useDriveFileSync';
+import {
+  NotesImportResult,
+  ParsedImportedNote,
+  parseNotesFileContent,
+} from '../utils/notesImporter';
+import { shareText } from '../utils/shareUtils';
 
 interface DriveSyncController {
   syncState: GoogleDriveSyncState;
@@ -63,6 +72,7 @@ interface SettingsViewProps {
     settings?: Partial<AppSettings>,
     extra?: { highlights?: HighlightsMap; notes?: NotesMap; customPlans?: ReadingPlan[] }
   ) => void;
+  onImportNotes: (notes: ParsedImportedNote[], mode: 'merge' | 'replace') => void;
   driveSync: DriveSyncController;
   fileSync: DriveFileSyncController;
 }
@@ -87,14 +97,21 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onDeleteCustomPlan,
   onResetProgress,
   onImportProgress,
+  onImportNotes,
   driveSync,
   fileSync,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const notesFileInputRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [showDriveSetup, setShowDriveSetup] = useState(false);
   const [showAdvancedOAuth, setShowAdvancedOAuth] = useState(false);
+  const [notesImportPreview, setNotesImportPreview] =
+    useState<NotesImportResult | null>(null);
+  const [notesImportMode, setNotesImportMode] = useState<'merge' | 'replace'>('merge');
+  const [notesPasteText, setNotesPasteText] = useState('');
+  const [notesStatusMsg, setNotesStatusMsg] = useState<string | null>(null);
 
   // AI Builder state
   const [showKey, setShowKey] = useState(false);
@@ -789,6 +806,175 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             )}
           </div>
         )}
+      </section>
+
+      {/* Bulk Notes Import & Export/Share */}
+      <section className="evo-card gdrive-sync-card">
+        <div className="setting-row-header">
+          <StickyNote size={18} className="setting-icon" />
+          <div>
+            <h2 className="setting-title">Notas bíblicas (importar y compartir)</h2>
+            <p className="setting-desc">
+              Importa masivamente notas desde archivos <strong>.txt</strong>, <strong>.md</strong>, <strong>.csv</strong> o <strong>.json</strong> que contengan referencias bíblicas (ej. <code>Juan 3:16 - Tu nota</code> o <code>## Salmos 23:1</code>) o pega el texto aquí. Todas las notas se sincronizan con Google Drive y se incluyen en la copia de seguridad.
+            </p>
+          </div>
+        </div>
+
+        <div className="backup-actions">
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={() => notesFileInputRef.current?.click()}
+          >
+            <FileText size={16} />
+            <span>Importar archivo</span>
+          </button>
+          <input
+            ref={notesFileInputRef}
+            type="file"
+            accept=".txt,.md,.csv,.tsv,.json,text/plain,text/csv,application/json"
+            style={{ display: 'none' }}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = () => {
+                const parsed = parseNotesFileContent(String(reader.result || ''), file.name);
+                setNotesImportPreview(parsed);
+                setNotesStatusMsg(
+                  parsed.notes.length > 0
+                    ? `Se detectaron ${parsed.notes.length} notas en ${file.name} (formato ${parsed.format.toUpperCase()}).`
+                    : 'No se encontraron referencias bíblicas válidas en ese archivo.'
+                );
+              };
+              reader.readAsText(file, 'utf-8');
+              e.target.value = '';
+            }}
+          />
+
+          <button
+            type="button"
+            className="secondary-btn"
+            disabled={activeNotesCount === 0}
+            onClick={async () => {
+              const lines = Object.entries(notes)
+                .filter(([, n]) => n && !n.deleted && n.text.trim())
+                .sort(([a], [b]) => a.localeCompare(b))
+                .map(([k, n]) => `• ${n.reference || k}\n${n.text.trim()}`);
+              if (lines.length === 0) return;
+              const res = await shareText(
+                'Mis notas bíblicas · Biblia 365',
+                `Mis notas bíblicas (${lines.length})\n\n${lines.join('\n\n')}`
+              );
+              setNotesStatusMsg(
+                res === 'copied'
+                  ? 'Todas tus notas fueron copiadas al portapapeles.'
+                  : 'Listas para compartir.'
+              );
+            }}
+          >
+            <Share2 size={16} />
+            <span>Compartir todas ({activeNotesCount})</span>
+          </button>
+        </div>
+
+        <textarea
+          className="note-textarea import-paste-area"
+          rows={3}
+          placeholder={`Ejemplo:\nJuan 3:16 - Dios mostró su amor enviando a su Hijo.\nRomanos 8:28 - Todas las cosas obran para bien.`}
+          value={notesPasteText}
+          onChange={(e) => setNotesPasteText(e.target.value)}
+        />
+
+        {notesPasteText.trim() && (
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={() => {
+              const parsed = parseNotesFileContent(notesPasteText, 'notas.txt');
+              setNotesImportPreview(parsed);
+              setNotesStatusMsg(
+                parsed.notes.length > 0
+                  ? `Se detectaron ${parsed.notes.length} notas listas para importar.`
+                  : 'No se detectaron referencias válidas en el texto pegado.'
+              );
+            }}
+          >
+            <Check size={15} />
+            <span>Analizar texto pegado</span>
+          </button>
+        )}
+
+        {notesImportPreview && notesImportPreview.notes.length > 0 && (
+          <div className="gdrive-advanced-box">
+            <div className="gdrive-status-row">
+              <strong>
+                Vista previa: {notesImportPreview.notes.length} notas
+                {notesImportPreview.skipped > 0
+                  ? ` (${notesImportPreview.skipped} líneas omitidas)`
+                  : ''}
+              </strong>
+            </div>
+
+            <div className="notes-preview-list">
+              {notesImportPreview.notes.slice(0, 5).map((n, i) => (
+                <div key={`${n.verseKey}-${i}`} className="notes-preview-item">
+                  <strong>{n.reference}</strong>: {n.text.slice(0, 90)}
+                  {n.text.length > 90 ? '…' : ''}
+                </div>
+              ))}
+              {notesImportPreview.notes.length > 5 && (
+                <div className="proposal-more">
+                  … y {notesImportPreview.notes.length - 5} notas más.
+                </div>
+              )}
+            </div>
+
+            <div className="version-segmented compact">
+              <button
+                type="button"
+                className={`seg-btn ${notesImportMode === 'merge' ? 'active' : ''}`}
+                onClick={() => setNotesImportMode('merge')}
+              >
+                Combinar (no borra)
+              </button>
+              <button
+                type="button"
+                className={`seg-btn ${notesImportMode === 'replace' ? 'active' : ''}`}
+                onClick={() => setNotesImportMode('replace')}
+              >
+                Reemplazar iguales
+              </button>
+            </div>
+
+            <div className="backup-actions">
+              <button
+                type="button"
+                className="proposal-approve-btn"
+                onClick={() => {
+                  onImportNotes(notesImportPreview.notes, notesImportMode);
+                  setNotesStatusMsg(
+                    `¡Importadas ${notesImportPreview.notes.length} notas correctamente!`
+                  );
+                  setNotesImportPreview(null);
+                  setNotesPasteText('');
+                }}
+              >
+                <Check size={16} />
+                <span>Confirmar importación</span>
+              </button>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setNotesImportPreview(null)}
+              >
+                Cancelar
+              </button>
+            </div>
+          </div>
+        )}
+
+        {notesStatusMsg && <p className="status-feedback">{notesStatusMsg}</p>}
       </section>
 
       {/* Backup & Reset */}

@@ -65,6 +65,7 @@ export function App() {
     setVerseHighlight,
     setVerseNote,
     deleteVerseNote,
+    importNotesBatch,
     getSyncPayload,
     applySyncPayload,
   } = useReadingStore();
@@ -296,6 +297,7 @@ export function App() {
               onDeleteCustomPlan={deleteCustomPlan}
               onResetProgress={resetProgress}
               onImportProgress={importProgress}
+              onImportNotes={importNotesBatch}
               driveSync={driveSync}
               fileSync={fileSync}
             />

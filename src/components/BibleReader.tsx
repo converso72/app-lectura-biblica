@@ -7,12 +7,14 @@ import {
   Eraser,
   ExternalLink,
   Highlighter,
+  Image,
   Loader2,
   Maximize2,
   Minimize2,
   Minus,
   Plus,
   RefreshCw,
+  Share2,
   StickyNote,
   Trash2,
   X,
@@ -32,6 +34,8 @@ import {
   getSectionChapters,
 } from '../utils/bibleParser';
 import { fetchChapter } from '../utils/bibleApi';
+import { shareText } from '../utils/shareUtils';
+import { VerseShareModal } from './VerseShareModal';
 
 export const HIGHLIGHT_COLORS: {
   id: HighlightColor;
@@ -109,6 +113,9 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
   const [noteDraft, setNoteDraft] = useState('');
   // Chapter annotations summary drawer
   const [showChapterAnnotations, setShowChapterAnnotations] = useState(false);
+  // Verse image card share modal
+  const [shareImageVerse, setShareImageVerse] = useState<Verse | null>(null);
+  const [shareFeedback, setShareFeedback] = useState<string | null>(null);
 
   const currentChapter = chapters[activeIndex] || chapters[0];
   const isCurrentDone = currentChapter ? Boolean(dayProgress[currentChapter.key]) : false;
@@ -121,6 +128,8 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
     setSelectedVerse(null);
     setNoteModalVerse(null);
     setShowChapterAnnotations(false);
+    setShareImageVerse(null);
+    setShareFeedback(null);
   }, [currentChapter?.key]);
 
   useEffect(() => {
@@ -230,6 +239,21 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
     );
     onDeleteNote(vKey);
     setNoteModalVerse(null);
+  };
+
+  const handleShareNote = async (ref: string, text: string, verseQuote?: string) => {
+    const body = [
+      verseQuote ? `“${verseQuote.trim()}”\n— ${ref} (${version === 'RV1960' ? 'RVR1960' : 'NTV'})` : ref,
+      '',
+      `Nota: ${text.trim()}`,
+    ].join('\n');
+    try {
+      const res = await shareText(ref, body);
+      setShareFeedback(res === 'copied' ? 'Nota copiada al portapapeles.' : 'Nota lista para compartir.');
+      setTimeout(() => setShareFeedback(null), 2600);
+    } catch {
+      setShareFeedback('No se pudo compartir la nota.');
+    }
   };
 
   const handleMarkChapterAndAdvance = () => {
@@ -582,14 +606,26 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
               )}
             </div>
 
-            <button
-              type="button"
-              className={`hl-note-btn ${hasSelectedNote ? 'has-note' : ''}`}
-              onClick={() => openNoteEditor(selectedVerse)}
-            >
-              <StickyNote size={15} />
-              <span>{hasSelectedNote ? 'Editar nota' : 'Añadir nota'}</span>
-            </button>
+            <div className="hl-right-btns">
+              <button
+                type="button"
+                className="hl-share-img-btn"
+                title="Compartir versículo con imagen celestial"
+                onClick={() => setShareImageVerse(selectedVerse)}
+              >
+                <Image size={15} />
+                <span>Imagen</span>
+              </button>
+
+              <button
+                type="button"
+                className={`hl-note-btn ${hasSelectedNote ? 'has-note' : ''}`}
+                onClick={() => openNoteEditor(selectedVerse)}
+              >
+                <StickyNote size={15} />
+                <span>{hasSelectedNote ? 'Editar nota' : 'Añadir nota'}</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -644,6 +680,23 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
                               }}
                               title="Versículo subrayado"
                             />
+                          )}
+                          {item.noteText && (
+                            <button
+                              type="button"
+                              className="annotation-del-btn"
+                              aria-label="Compartir nota"
+                              title="Compartir nota"
+                              onClick={() =>
+                                void handleShareNote(
+                                  `${currentChapter.label}:${item.verseNum}`,
+                                  item.noteText || '',
+                                  item.verseText
+                                )
+                              }
+                            >
+                              <Share2 size={14} />
+                            </button>
                           )}
                           {matchedVerse && (
                             <button
@@ -741,27 +794,46 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
               onChange={(e) => setNoteDraft(e.target.value)}
             />
 
+            {shareFeedback && <p className="status-feedback">{shareFeedback}</p>}
+
             <div className="note-modal-actions">
-              {(() => {
-                const vKey = makeVerseKey(
-                  currentChapter.bookId,
-                  currentChapter.chapter,
-                  noteModalVerse.verse
-                );
-                const exists = Boolean(
-                  notes[vKey] && !notes[vKey].deleted && notes[vKey].text.trim()
-                );
-                return exists ? (
-                  <button
-                    type="button"
-                    className="note-delete-btn"
-                    onClick={handleDeleteNote}
-                  >
-                    <Trash2 size={15} />
-                    <span>Eliminar</span>
-                  </button>
-                ) : null;
-              })()}
+              <div className="note-modal-left">
+                {(() => {
+                  const vKey = makeVerseKey(
+                    currentChapter.bookId,
+                    currentChapter.chapter,
+                    noteModalVerse.verse
+                  );
+                  const exists = Boolean(
+                    notes[vKey] && !notes[vKey].deleted && notes[vKey].text.trim()
+                  );
+                  return exists ? (
+                    <>
+                      <button
+                        type="button"
+                        className="note-delete-btn"
+                        onClick={handleDeleteNote}
+                      >
+                        <Trash2 size={15} />
+                        <span>Eliminar</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="note-cancel-btn"
+                        onClick={() =>
+                          void handleShareNote(
+                            `${currentChapter.label}:${noteModalVerse.verse}`,
+                            noteDraft || notes[vKey].text,
+                            noteModalVerse.text
+                          )
+                        }
+                      >
+                        <Share2 size={14} />
+                      </button>
+                    </>
+                  ) : null;
+                })()}
+              </div>
 
               <div className="note-modal-right">
                 <button
@@ -783,6 +855,25 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {/* Celestial Verse Image Share Modal */}
+      {shareImageVerse && currentChapter && (
+        <VerseShareModal
+          reference={`${currentChapter.label}:${shareImageVerse.verse}`}
+          verseText={shareImageVerse.text}
+          version={version}
+          noteText={(() => {
+            const vKey = makeVerseKey(
+              currentChapter.bookId,
+              currentChapter.chapter,
+              shareImageVerse.verse
+            );
+            const n = notes[vKey];
+            return n && !n.deleted && n.text.trim() ? n.text : undefined;
+          })()}
+          onClose={() => setShareImageVerse(null)}
+        />
       )}
 
       {/* Bottom Action Bar */}
