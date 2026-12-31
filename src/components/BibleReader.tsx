@@ -6,9 +6,12 @@ import {
   ChevronRight,
   ExternalLink,
   Loader2,
+  Maximize2,
+  Minimize2,
   Minus,
   Plus,
   RefreshCw,
+  X,
 } from 'lucide-react';
 import {
   BibleVersion,
@@ -29,6 +32,9 @@ interface BibleReaderProps {
   theme: ReaderTheme;
   fontSize: number;
   dayProgress: DayChapterMap;
+  isSplitMode?: boolean;
+  isExpanded?: boolean;
+  onToggleExpand?: () => void;
   onClose: () => void;
   onChangeVersion: (v: BibleVersion) => void;
   onChangeTheme: (t: ReaderTheme) => void;
@@ -42,6 +48,9 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
   theme,
   fontSize,
   dayProgress,
+  isSplitMode = false,
+  isExpanded = false,
+  onToggleExpand,
   onClose,
   onChangeVersion,
   onChangeTheme,
@@ -116,7 +125,11 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
   };
 
   return (
-    <div className={`reader-overlay theme-${theme}`}>
+    <div
+      className={`reader-overlay theme-${theme} ${
+        isSplitMode ? 'split-pane' : ''
+      }`}
+    >
       {/* Reader Header */}
       <header className="reader-header">
         <div className="reader-header-top">
@@ -124,9 +137,9 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
             type="button"
             className="reader-icon-btn"
             onClick={onClose}
-            aria-label="Volver"
+            aria-label={isSplitMode ? 'Cerrar lector' : 'Volver'}
           >
-            <ArrowLeft size={20} />
+            {isSplitMode ? <X size={19} /> : <ArrowLeft size={20} />}
           </button>
 
           <div className="reader-title-block">
@@ -136,21 +149,39 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
             <h2 className="reader-passage-name">{target.passageRef}</h2>
           </div>
 
-          <div className="version-segmented compact">
-            <button
-              type="button"
-              className={`seg-btn ${version === 'RV1960' ? 'active' : ''}`}
-              onClick={() => onChangeVersion('RV1960')}
-            >
-              RVR60
-            </button>
-            <button
-              type="button"
-              className={`seg-btn ${version === 'NTV' ? 'active' : ''}`}
-              onClick={() => onChangeVersion('NTV')}
-            >
-              NTV
-            </button>
+          <div className="reader-header-actions">
+            {onToggleExpand && (
+              <button
+                type="button"
+                className="reader-icon-btn tablet-expand-btn"
+                onClick={onToggleExpand}
+                aria-label={
+                  isExpanded
+                    ? 'Volver a vista dividida'
+                    : 'Expandir lector a pantalla completa'
+                }
+                title={isExpanded ? 'Vista dividida' : 'Pantalla completa'}
+              >
+                {isExpanded ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+              </button>
+            )}
+
+            <div className="version-segmented compact">
+              <button
+                type="button"
+                className={`seg-btn ${version === 'RV1960' ? 'active' : ''}`}
+                onClick={() => onChangeVersion('RV1960')}
+              >
+                RVR60
+              </button>
+              <button
+                type="button"
+                className={`seg-btn ${version === 'NTV' ? 'active' : ''}`}
+                onClick={() => onChangeVersion('NTV')}
+              >
+                NTV
+              </button>
+            </div>
           </div>
         </div>
 

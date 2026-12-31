@@ -11,6 +11,7 @@ import {
   RotateCcw,
   Smartphone,
   Sparkles,
+  Tablet,
   Trash2,
   Upload,
 } from 'lucide-react';
@@ -24,6 +25,7 @@ import {
 } from '../types';
 import { AI_PROVIDERS, generateBiblePlanWithAI } from '../utils/aiPlanner';
 import { formatSpanishDate, parseIsoLocal } from '../utils/datePlan';
+import { isNativeAndroid } from '../utils/nativeAndroid';
 
 interface SettingsViewProps {
   plans: ReadingPlan[];
@@ -468,14 +470,29 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {/* Install on Android Tip */}
       <section className="evo-card">
         <div className="setting-row-header">
-          <Smartphone size={18} className="setting-icon" />
+          {isNativeAndroid() ? (
+            <Tablet size={18} className="setting-icon" />
+          ) : (
+            <Smartphone size={18} className="setting-icon" />
+          )}
           <div>
-            <h2 className="setting-title">Instalar en tu smartphone Android</h2>
-            <p className="setting-desc">
-              Abre esta app en <strong>Chrome</strong> en tu teléfono, toca el menú{' '}
-              <strong>⋮</strong> y selecciona <strong>“Instalar aplicación”</strong> o{' '}
-              <strong>“Añadir a pantalla de inicio”</strong>.
-            </p>
+            {isNativeAndroid() ? (
+              <>
+                <h2 className="setting-title">App Android (Smartphone y Tablet)</h2>
+                <p className="setting-desc">
+                  Diseño adaptativo activo: barra inferior en smartphone, y panel lateral con lector en pantalla dividida y rotación libre en tablet Android.
+                </p>
+              </>
+            ) : (
+              <>
+                <h2 className="setting-title">Instalar en tu smartphone o tablet Android</h2>
+                <p className="setting-desc">
+                  Instala el APK nativo de Android o abre esta app en <strong>Chrome</strong>, toca el menú{' '}
+                  <strong>⋮</strong> y selecciona <strong>“Instalar aplicación”</strong> o{' '}
+                  <strong>“Añadir a pantalla de inicio”</strong>.
+                </p>
+              </>
+            )}
           </div>
         </div>
       </section>

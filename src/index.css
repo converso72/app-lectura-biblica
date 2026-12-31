@@ -1925,3 +1925,338 @@ button {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
+
+/* ==========================================================================
+   Android Smartphone Safe-Area & Adaptive Tablet Layout (768px / 900px / 1100px)
+   ========================================================================== */
+
+.app-workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.view-container {
+  padding-top: calc(20px + env(safe-area-inset-top));
+}
+
+.reader-header {
+  padding-top: calc(12px + env(safe-area-inset-top));
+}
+
+.reader-footer {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.reader-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tablet-rail {
+  display: none;
+}
+
+.reader-split-container {
+  display: none;
+}
+
+/* Tablet Portrait & Landscape (>= 768px, e.g. Android Tablets 7"-13") */
+@media (min-width: 768px) {
+  .app-shell {
+    max-width: none;
+    margin: 0;
+    flex-direction: row;
+    padding-bottom: 0;
+    min-height: 100dvh;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  /* Left Navigation Rail (88px compact on portrait tablets) */
+  .tablet-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 88px;
+    flex-shrink: 0;
+    height: 100dvh;
+    position: sticky;
+    top: 0;
+    padding: calc(20px + env(safe-area-inset-top)) 10px calc(20px + env(safe-area-inset-bottom));
+    background: var(--bg-card);
+    border-right: 1px solid var(--border-soft);
+    z-index: 30;
+  }
+
+  .rail-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px;
+  }
+
+  .rail-brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #1c1917;
+    color: #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .rail-brand-text {
+    display: none;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .rail-brand-text strong {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.2;
+  }
+
+  .rail-brand-text span {
+    font-size: 11px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rail-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin: auto 0;
+  }
+
+  .rail-item {
+    width: 100%;
+    padding: 11px 6px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .rail-item:hover {
+    background: var(--bg-subtle);
+  }
+
+  .rail-item.active {
+    background: var(--accent-gold-soft);
+    color: var(--accent-gold);
+  }
+
+  .rail-footer {
+    width: 100%;
+  }
+
+  .rail-progress-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 6px;
+    border-radius: 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-soft);
+    text-align: center;
+  }
+
+  .rail-progress-pct {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-green);
+  }
+
+  .rail-progress-sub {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+
+  /* Spacious Tablet Content Container */
+  .view-container {
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+    padding: calc(26px + env(safe-area-inset-top)) 28px 40px;
+    gap: 20px;
+  }
+
+  .date-heading {
+    font-size: 28px;
+  }
+
+  .evo-title {
+    font-size: 30px;
+  }
+
+  /* Two-Column Adaptive Cards on Tablet */
+  .reading-cards-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  .pending-timeline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  .months-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .hero-stats-card {
+    padding: 24px 28px;
+    gap: 28px;
+  }
+
+  /* Full-Screen Reader on Tablet: centered comfortable reading measure */
+  .reader-overlay {
+    max-width: none;
+    left: 0;
+    right: 0;
+  }
+
+  .reader-overlay .scripture-container {
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .reader-overlay .reader-header,
+  .reader-overlay .reader-footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* Tablet Split-View Master-Detail Reader (>= 900px) */
+@media (min-width: 900px) {
+  .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .app-workspace.has-split-reader {
+    display: grid;
+    grid-template-columns: minmax(340px, 43%) minmax(0, 1fr);
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .app-workspace.has-split-reader .app-main {
+    height: 100dvh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border-soft);
+  }
+
+  .app-workspace.has-split-reader .view-container {
+    max-width: none;
+    padding: calc(20px + env(safe-area-inset-top)) 20px 32px;
+  }
+
+  .app-workspace.has-split-reader .reading-cards-list,
+  .app-workspace.has-split-reader .pending-timeline,
+  .app-workspace.has-split-reader .months-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-workspace.has-split-reader .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reader-split-container {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .reader-overlay.split-pane {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    z-index: 1;
+  }
+
+  .reader-overlay.split-pane .reader-header {
+    padding-top: calc(14px + env(safe-area-inset-top));
+  }
+}
+
+/* Large Android Tablets & Landscape Mode (>= 1100px) */
+@media (min-width: 1100px) {
+  .tablet-rail {
+    width: 232px;
+    align-items: stretch;
+    padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .rail-brand {
+    padding: 4px 6px 16px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .rail-brand-text {
+    display: flex;
+  }
+
+  .rail-nav {
+    margin: 20px 0 auto;
+  }
+
+  .rail-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .rail-progress-pill {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 12px 14px;
+  }
+
+  .months-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .app-workspace.has-split-reader .months-grid {
+    grid-template-columns: 1fr;
+  }
+}
