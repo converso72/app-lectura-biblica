@@ -89,7 +89,7 @@ export const JULIO_PLAN: ReadingPlan = {
   id: JULIO_PLAN_ID,
   name: 'Plan de lectura Julio Martínez',
   description:
-    'AT completo al año (929 cap.) y NT 6 veces al año (1.560 cap., ~4–5 cap./día), con Salmo y Proverbio diario.',
+    'AT sin Salmos ni Proverbios (748 cap.), NT 6 veces al año (1.560 cap., 4–5 cap./día), con Salmo y Proverbio diario.',
   createdAt: '2026-01-01',
   isBuiltIn: true,
   days: readingPlanData as ReadingDay[],
