@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import {
+  BookText,
   Calendar,
   Check,
   Cloud,
@@ -56,6 +57,14 @@ import {
   installApkFromUrl,
   openExternalUrl,
 } from '../utils/appUpdater';
+import {
+  buildCombinedCommentaryJson,
+  JULIO_COMMENTARY_STATS,
+} from '../utils/commentaryLoader';
+import {
+  isNativeAndroidMedia,
+  shareReportFileNative,
+} from '../utils/nativeMedia';
 
 interface DriveSyncController {
   syncState: GoogleDriveSyncState;
@@ -822,6 +831,64 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             )}
           </div>
         )}
+      </section>
+
+      {/* Built-in Comentario Bíblico Julio Martínez */}
+      <section className="evo-card gdrive-sync-card">
+        <div className="setting-row-header">
+          <BookText size={18} className="setting-icon" />
+          <div>
+            <h2 className="setting-title">Comentario Bíblico Julio Martínez</h2>
+            <p className="setting-desc">
+              Integrado por defecto desde <em>Devocionales 1–4</em>:{' '}
+              <strong>{JULIO_COMMENTARY_STATS.totalEntries}</strong> comentarios en{' '}
+              <strong>{JULIO_COMMENTARY_STATS.totalBooks}</strong> libros. Las notas que escribas en tu smartphone o tablet se sincronizan junto con él mediante Google Drive.
+            </p>
+          </div>
+        </div>
+
+        <label className="gdrive-toggle-row">
+          <input
+            type="checkbox"
+            checked={settings.showCommentary !== false}
+            onChange={(e) => onUpdateSettings({ showCommentary: e.target.checked })}
+          />
+          <span>Mostrar icono de cuaderno junto a cada versículo comentado</span>
+        </label>
+
+        <button
+          type="button"
+          className="secondary-btn"
+          onClick={async () => {
+            const json = buildCombinedCommentaryJson(notes);
+            const fileName = `comentario_julio_martinez_completo_${settings.startDate}.json`;
+            try {
+              if (isNativeAndroidMedia()) {
+                await shareReportFileNative(
+                  json,
+                  fileName,
+                  'application/json',
+                  'Comentario Bíblico Julio Martínez (Completo)'
+                );
+                setNotesStatusMsg('Elige dónde guardar o compartir el comentario JSON.');
+              } else {
+                const blob = new Blob([json], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                setNotesStatusMsg('Comentario completo descargado (.json).');
+              }
+            } catch {
+              setNotesStatusMsg('No se pudo exportar el comentario combinado.');
+            }
+          }}
+        >
+          <Download size={15} />
+          <span>Exportar comentario + mis notas (.json)</span>
+        </button>
       </section>
 
       {/* Bulk Notes Import & Export/Share */}

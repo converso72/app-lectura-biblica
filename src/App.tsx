@@ -315,6 +315,7 @@ export function App() {
               dayProgress={progress[readerTarget.day] || {}}
               highlights={highlights}
               notes={notes}
+              showCommentary={settings.showCommentary !== false}
               isSplitMode={true}
               isExpanded={false}
               onToggleExpand={() => setReaderExpanded(true)}
@@ -363,6 +364,7 @@ export function App() {
           dayProgress={progress[readerTarget.day] || {}}
           highlights={highlights}
           notes={notes}
+          showCommentary={settings.showCommentary !== false}
           isSplitMode={false}
           isExpanded={canSplitReader && readerExpanded}
           onToggleExpand={

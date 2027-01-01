@@ -57,6 +57,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   activePlanId: JULIO_PLAN_ID,
   aiProvider: 'gemini',
   aiKeys: {},
+  showCommentary: true,
 };
 
 function loadInitialProgressByPlan(): ProgressByPlan {

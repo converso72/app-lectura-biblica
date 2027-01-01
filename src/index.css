@@ -3066,3 +3066,130 @@ button {
 .evo-export-btn:active {
   transform: scale(0.98);
 }
+
+/* ==========================================================================
+   Built-in Comentario Bíblico Julio Martínez (Notebook Icon & Modal)
+   ========================================================================== */
+
+.verse-commentary-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  vertical-align: middle;
+  border-radius: 6px;
+  background: rgba(180, 83, 9, 0.14);
+  color: #92400e;
+  border: 1px solid rgba(180, 83, 9, 0.35);
+}
+
+.theme-night .verse-commentary-badge {
+  background: rgba(245, 158, 11, 0.24);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.commentary-modal-sheet {
+  max-width: 600px;
+  max-height: 86dvh;
+}
+
+.commentary-entries-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.commentary-entry-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.theme-night .commentary-entry-card {
+  background: #141413;
+  border-color: #292524;
+}
+
+.commentary-entry-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.commentary-source-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+}
+
+.commentary-ref-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.theme-night .commentary-ref-pill {
+  background: #292524;
+  color: #d6d3d1;
+}
+
+.commentary-entry-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.theme-night .commentary-entry-title {
+  color: #fef3c7;
+}
+
+.commentary-entry-body {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ink-primary);
+}
+
+.theme-night .commentary-entry-body {
+  color: #e7e5e4;
+}
+
+.commentary-entry-body p {
+  margin: 0 0 10px;
+}
+
+.commentary-entry-body p:last-child {
+  margin-bottom: 0;
+}
+
+.commentary-entry-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.theme-night .commentary-entry-actions {
+  border-color: #292524;
+}

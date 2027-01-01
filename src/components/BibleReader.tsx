@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  BookText,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react';
 import {
   BibleVersion,
+  CommentaryEntry,
   DayChapterMap,
   HighlightColor,
   HighlightsMap,
@@ -35,6 +37,10 @@ import {
 } from '../utils/bibleParser';
 import { fetchChapter } from '../utils/bibleApi';
 import { shareText } from '../utils/shareUtils';
+import {
+  getChapterCommentaries,
+  getVerseStartCommentaries,
+} from '../utils/commentaryLoader';
 import { VerseShareModal } from './VerseShareModal';
 
 export const HIGHLIGHT_COLORS: {
@@ -61,6 +67,7 @@ interface BibleReaderProps {
   dayProgress: DayChapterMap;
   highlights: HighlightsMap;
   notes: NotesMap;
+  showCommentary?: boolean;
   isSplitMode?: boolean;
   isExpanded?: boolean;
   onToggleExpand?: () => void;
@@ -82,6 +89,7 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
   dayProgress,
   highlights,
   notes,
+  showCommentary = true,
   isSplitMode = false,
   isExpanded = false,
   onToggleExpand,
@@ -116,9 +124,22 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
   // Verse image card share modal
   const [shareImageVerse, setShareImageVerse] = useState<Verse | null>(null);
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+  // Built-in Julio Martínez commentary modal
+  const [activeCommentary, setActiveCommentary] = useState<{
+    verse: Verse | null;
+    entries: CommentaryEntry[];
+  } | null>(null);
 
   const currentChapter = chapters[activeIndex] || chapters[0];
   const isCurrentDone = currentChapter ? Boolean(dayProgress[currentChapter.key]) : false;
+
+  const chapterCommentaries = useMemo(
+    () =>
+      currentChapter && showCommentary
+        ? getChapterCommentaries(currentChapter.bookId, currentChapter.chapter)
+        : [],
+    [currentChapter, showCommentary]
+  );
 
   useEffect(() => {
     setActiveIndex(target.initialChapterIndex ?? 0);
@@ -130,6 +151,7 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
     setShowChapterAnnotations(false);
     setShareImageVerse(null);
     setShareFeedback(null);
+    setActiveCommentary(null);
   }, [currentChapter?.key]);
 
   useEffect(() => {
@@ -360,13 +382,16 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
           <button
             type="button"
             className={`reader-annotations-btn ${
-              chapterAnnotations.length > 0 ? 'has-items' : ''
+              chapterAnnotations.length + chapterCommentaries.length > 0 ? 'has-items' : ''
             }`}
             onClick={() => setShowChapterAnnotations((v) => !v)}
           >
             <Highlighter size={14} />
             <span>
-              Notas{chapterAnnotations.length > 0 ? ` (${chapterAnnotations.length})` : ''}
+              Notas
+              {chapterAnnotations.length + chapterCommentaries.length > 0
+                ? ` (${chapterAnnotations.length + chapterCommentaries.length})`
+                : ''}
             </span>
           </button>
 
@@ -474,6 +499,14 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
                 const hlColor = highlights[vKey]?.color || null;
                 const vNote = notes[vKey];
                 const hasNote = Boolean(vNote && !vNote.deleted && vNote.text.trim());
+                const vCommentaries =
+                  currentChapter && showCommentary
+                    ? getVerseStartCommentaries(
+                        currentChapter.bookId,
+                        currentChapter.chapter,
+                        v.verse
+                      )
+                    : [];
                 const isSelected = selectedVerse?.verse === v.verse;
 
                 return (
@@ -494,6 +527,23 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
                       <sup className="verse-num">{v.verse}</sup>
                       <span>{v.text}</span>
                     </span>
+                    {vCommentaries.length > 0 && (
+                      <button
+                        type="button"
+                        className="verse-commentary-badge"
+                        title={
+                          vCommentaries[0].title ||
+                          `Comentario Julio Martínez (${vCommentaries[0].reference})`
+                        }
+                        aria-label={`Abrir comentario de Julio Martínez del versículo ${v.verse}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveCommentary({ verse: v, entries: vCommentaries });
+                        }}
+                      >
+                        <BookText size={12} />
+                      </button>
+                    )}
                     {hasNote && (
                       <button
                         type="button"
@@ -874,6 +924,90 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
           })()}
           onClose={() => setShareImageVerse(null)}
         />
+      )}
+
+      {/* Built-in Comentario Bíblico Julio Martínez Modal */}
+      {activeCommentary && currentChapter && (
+        <div
+          className="reader-modal-backdrop"
+          onClick={() => setActiveCommentary(null)}
+        >
+          <div
+            className="reader-modal-sheet commentary-modal-sheet"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="reader-modal-header">
+              <div>
+                <span className="reader-section-label">
+                  COMENTARIO BÍBLICO JULIO MARTÍNEZ
+                </span>
+                <h3 className="reader-modal-title">
+                  {activeCommentary.entries[0]?.reference ||
+                    `${currentChapter.label}:${activeCommentary.verse?.verse || ''}`}
+                </h3>
+              </div>
+              <button
+                type="button"
+                className="reader-icon-btn"
+                aria-label="Cerrar"
+                onClick={() => setActiveCommentary(null)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="commentary-entries-scroll">
+              {activeCommentary.entries.map((entry) => (
+                <article key={entry.id} className="commentary-entry-card">
+                  <div className="commentary-entry-meta">
+                    <span className="commentary-source-pill">{entry.source}</span>
+                    <span className="commentary-ref-pill">{entry.reference}</span>
+                  </div>
+
+                  {entry.title && (
+                    <h4 className="commentary-entry-title">{entry.title}</h4>
+                  )}
+
+                  <div className="commentary-entry-body">
+                    {entry.text.split(/\n{2,}/).map((para, idx) => (
+                      <p key={idx}>{para}</p>
+                    ))}
+                  </div>
+
+                  <div className="commentary-entry-actions">
+                    <button
+                      type="button"
+                      className="note-cancel-btn"
+                      onClick={() =>
+                        void handleShareNote(
+                          `${entry.title ? `${entry.title} · ` : ''}${entry.reference}`,
+                          entry.text
+                        )
+                      }
+                    >
+                      <Share2 size={14} />
+                      <span>Compartir</span>
+                    </button>
+                    {activeCommentary.verse && (
+                      <button
+                        type="button"
+                        className="note-save-btn"
+                        onClick={() => {
+                          const v = activeCommentary.verse;
+                          setActiveCommentary(null);
+                          if (v) openNoteEditor(v);
+                        }}
+                      >
+                        <StickyNote size={14} />
+                        <span>Mi nota personal</span>
+                      </button>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Bottom Action Bar */}

@@ -51,6 +51,7 @@ export interface AppSettings {
   activePlanId: string;
   aiProvider: AIProviderId;
   aiKeys: Partial<Record<AIProviderId, string>>;
+  showCommentary?: boolean;
 }
 
 export interface ChapterRef {
@@ -134,6 +135,19 @@ export interface VerseNote {
 /** Key format: `${bookId}-${chapter}:${verse}` */
 export type HighlightsMap = Record<string, VerseHighlight>;
 export type NotesMap = Record<string, VerseNote>;
+
+export interface CommentaryEntry {
+  id: string;
+  verseKey: string;
+  bookId: number;
+  chapter: number;
+  startVerse: number;
+  endVerse: number;
+  reference: string;
+  title: string;
+  source: string;
+  text: string;
+}
 
 export interface CloudSyncPayload {
   schemaVersion: 1;
