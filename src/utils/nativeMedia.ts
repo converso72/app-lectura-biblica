@@ -11,6 +11,12 @@ interface ShareMediaNativePlugin {
     text?: string;
     targetPackage?: string;
   }): Promise<{ ok: boolean; mode: string }>;
+  shareTextFile(options: {
+    content: string;
+    fileName: string;
+    mimeType: string;
+    title: string;
+  }): Promise<{ ok: boolean }>;
   pickBackgroundImage(): Promise<{ dataUrl: string }>;
 }
 
@@ -44,6 +50,20 @@ export async function shareVerseImageNative(
     targetPackage,
   });
   return res.mode;
+}
+
+export async function shareReportFileNative(
+  content: string,
+  fileName: string,
+  mimeType: string,
+  title: string
+): Promise<void> {
+  await ShareMediaNative.shareTextFile({
+    content,
+    fileName,
+    mimeType,
+    title,
+  });
 }
 
 export async function pickGalleryImageNative(): Promise<string> {

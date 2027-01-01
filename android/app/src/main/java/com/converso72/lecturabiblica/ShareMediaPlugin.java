@@ -31,6 +31,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
 /**
  * Native Android plugin for:
@@ -221,6 +222,58 @@ public class ShareMediaPlugin extends Plugin {
             call.resolve(ret);
         } catch (Exception e) {
             call.reject("Error al compartir la imagen: " + e.getMessage());
+        }
+    }
+
+    @PluginMethod
+    public void shareTextFile(PluginCall call) {
+        String content = call.getString("content", "");
+        String rawName = call.getString("fileName", "informe_lectura_biblia365.txt");
+        String mimeType = call.getString("mimeType", "text/plain");
+        String title = call.getString("title", "Exportar informe de progreso");
+
+        String safeName = (rawName == null || rawName.trim().isEmpty())
+                ? "informe_lectura_biblia365.txt"
+                : rawName.replaceAll("[^a-zA-Z0-9._-]", "_");
+
+        try {
+            File cacheDir = new File(getContext().getCacheDir(), "shared_reports");
+            if (!cacheDir.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                cacheDir.mkdirs();
+            }
+
+            File outFile = new File(cacheDir, safeName);
+            try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                fos.write((content != null ? content : "").getBytes(StandardCharsets.UTF_8));
+                fos.flush();
+            }
+
+            String authority = getContext().getPackageName() + ".fileprovider";
+            Uri contentUri = FileProvider.getUriForFile(getContext(), authority, outFile);
+
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType(mimeType != null ? mimeType : "text/plain");
+            shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, title);
+            shareIntent.setClipData(ClipData.newRawUri(title, contentUri));
+            shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+            Activity activity = getActivity();
+            if (activity == null) {
+                call.reject("Actividad no disponible.");
+                return;
+            }
+
+            Intent chooser = Intent.createChooser(shareIntent, title);
+            chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            activity.startActivity(chooser);
+
+            JSObject ret = new JSObject();
+            ret.put("ok", true);
+            call.resolve(ret);
+        } catch (Exception e) {
+            call.reject("Error al exportar el informe: " + e.getMessage());
         }
     }
 

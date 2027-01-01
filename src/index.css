@@ -3037,3 +3037,32 @@ button {
   justify-content: center;
   gap: 8px;
 }
+
+/* Evolution View — Export Progress Report Button */
+.evo-header-with-action {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.evo-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+  flex-shrink: 0;
+}
+
+.evo-export-btn:active {
+  transform: scale(0.98);
+}
