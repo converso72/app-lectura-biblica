@@ -85,11 +85,6 @@ function buildPlanDays(
   });
 }
 
-const JULIO_NT_6X_BUCKETS = distributeAcrossDays(
-  Array.from({ length: 6 }, () => expandTrackItems(['ALL_NT'])).flat(),
-  365
-);
-
 export const JULIO_PLAN: ReadingPlan = {
   id: JULIO_PLAN_ID,
   name: 'Plan de lectura Julio Martínez',
@@ -97,14 +92,7 @@ export const JULIO_PLAN: ReadingPlan = {
     'AT completo al año (929 cap.) y NT 6 veces al año (1.560 cap., ~4–5 cap./día), con Salmo y Proverbio diario.',
   createdAt: '2026-01-01',
   isBuiltIn: true,
-  days: (readingPlanData as ReadingDay[]).map((d, idx) => {
-    const ntList = JULIO_NT_6X_BUCKETS[idx] || [];
-    return {
-      ...d,
-      nt: formatChapterSequence(ntList),
-      ntChapters: ntList.length,
-    };
-  }),
+  days: readingPlanData as ReadingDay[],
 };
 
 /**
