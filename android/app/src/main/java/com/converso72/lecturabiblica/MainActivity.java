@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SyncFilePlugin.class);
         registerPlugin(ShareMediaPlugin.class);
         registerPlugin(AppUpdatePlugin.class);
+        registerPlugin(TtsPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

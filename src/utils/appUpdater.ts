@@ -1,6 +1,6 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
-export const CURRENT_APP_VERSION = '1.5.6';
+export const CURRENT_APP_VERSION = '1.5.7';
 export const GITHUB_REPO = 'converso72/app-lectura-biblica';
 export const GITHUB_RELEASES_URL = `https://github.com/${GITHUB_REPO}/releases`;
 export const GITHUB_ACTIONS_URL = `https://github.com/${GITHUB_REPO}/actions/workflows/android-apk.yml`;
@@ -28,7 +28,7 @@ export async function getInstalledVersion(): Promise<{
       // fallback
     }
   }
-  return { versionName: CURRENT_APP_VERSION, versionCode: 16 };
+  return { versionName: CURRENT_APP_VERSION, versionCode: 17 };
 }
 
 export async function openExternalUrl(url: string): Promise<void> {
