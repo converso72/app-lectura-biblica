@@ -840,9 +840,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div>
             <h2 className="setting-title">Comentario Bíblico Julio Martínez</h2>
             <p className="setting-desc">
-              Integrado por defecto desde <em>Devocionales 1–4</em>:{' '}
+              Ya viene <strong>integrado dentro de la app</strong> (sin descargas externas) desde <em>Devocionales 1–4</em>:{' '}
               <strong>{JULIO_COMMENTARY_STATS.totalEntries}</strong> comentarios en{' '}
-              <strong>{JULIO_COMMENTARY_STATS.totalBooks}</strong> libros. Las notas que escribas en tu smartphone o tablet se sincronizan junto con él mediante Google Drive.
+              <strong>{JULIO_COMMENTARY_STATS.totalBooks}</strong> libros. Las notas personales que escribas en tu móvil o tablet se sincronizan junto con él mediante Google Drive.
             </p>
           </div>
         </div>
@@ -850,10 +850,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <label className="gdrive-toggle-row">
           <input
             type="checkbox"
-            checked={settings.showCommentary !== false}
-            onChange={(e) => onUpdateSettings({ showCommentary: e.target.checked })}
+            checked={settings.showCommentary === false}
+            onChange={(e) => onUpdateSettings({ showCommentary: !e.target.checked })}
           />
-          <span>Mostrar icono de cuaderno junto a cada versículo comentado</span>
+          <span>Ocultar comentario Julio Martínez (ver solo mis notas personales)</span>
         </label>
 
         <button

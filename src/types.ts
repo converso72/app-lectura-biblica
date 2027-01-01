@@ -79,6 +79,8 @@ export interface ReaderTarget {
   sectionTitle: string;
   passageRef: string;
   initialChapterIndex?: number;
+  freeReading?: boolean;
+  initialVerse?: number;
 }
 
 export type GoogleDriveSyncStatus =

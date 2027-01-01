@@ -10,6 +10,7 @@ import { DailyView } from './components/DailyView';
 import { PendingView } from './components/PendingView';
 import { EvolutionView } from './components/EvolutionView';
 import { SettingsView } from './components/SettingsView';
+import { BibleBrowserView } from './components/BibleBrowserView';
 import { BibleReader } from './components/BibleReader';
 import { useReadingStore } from './hooks/useReadingStore';
 import { useGoogleDriveSync } from './hooks/useGoogleDriveSync';
@@ -21,7 +22,7 @@ import {
   syncNativeStatusBar,
 } from './utils/nativeAndroid';
 
-type Tab = 'today' | 'pending' | 'evolution' | 'settings';
+type Tab = 'today' | 'pending' | 'evolution' | 'bible' | 'settings';
 
 function useMinWidth(px: number): boolean {
   const [matches, setMatches] = useState<boolean>(() =>
@@ -158,6 +159,24 @@ export function App() {
     setReaderTarget(target);
   };
 
+  const handleOpenFreeChapter = (
+    bookId: number,
+    bookName: string,
+    chapter: number,
+    verse?: number
+  ) => {
+    const section = bookId <= 39 ? 'at' : 'nt';
+    setReaderTarget({
+      day: 0,
+      section,
+      sectionTitle: 'Biblia',
+      passageRef: `${bookName} ${chapter}`,
+      initialChapterIndex: 0,
+      freeReading: true,
+      initialVerse: verse,
+    });
+  };
+
   const handleCloseReader = () => {
     setReaderTarget(null);
     setReaderExpanded(false);
@@ -177,6 +196,7 @@ export function App() {
       icon: <Clock size={20} />,
     },
     { id: 'evolution', label: 'Evolución', icon: <BarChart3 size={20} /> },
+    { id: 'bible', label: 'Biblia', icon: <BookOpen size={20} /> },
     { id: 'settings', label: 'Ajustes', icon: <Settings size={20} /> },
   ];
 
@@ -282,6 +302,10 @@ export function App() {
             />
           )}
 
+          {activeTab === 'bible' && (
+            <BibleBrowserView onOpenChapter={handleOpenFreeChapter} />
+          )}
+
           {activeTab === 'settings' && (
             <SettingsView
               plans={plans}
@@ -327,6 +351,7 @@ export function App() {
               onSetHighlight={setVerseHighlight}
               onSetNote={setVerseNote}
               onDeleteNote={deleteVerseNote}
+              onNavigateFreeChapter={handleOpenFreeChapter}
             />
           </section>
         )}
@@ -378,6 +403,7 @@ export function App() {
           onSetHighlight={setVerseHighlight}
           onSetNote={setVerseNote}
           onDeleteNote={deleteVerseNote}
+          onNavigateFreeChapter={handleOpenFreeChapter}
         />
       )}
     </div>

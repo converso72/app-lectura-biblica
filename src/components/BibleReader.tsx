@@ -41,6 +41,8 @@ import {
   getChapterCommentaries,
   getVerseStartCommentaries,
 } from '../utils/commentaryLoader';
+import { BIBLE_BOOKS } from '../utils/bibleCatalog';
+import { saveLastBiblePosition } from './BibleBrowserView';
 import { VerseShareModal } from './VerseShareModal';
 
 export const HIGHLIGHT_COLORS: {
@@ -79,6 +81,7 @@ interface BibleReaderProps {
   onSetHighlight: (verseKey: string, color: HighlightColor | null, reference?: string) => void;
   onSetNote: (verseKey: string, text: string, reference?: string, verseText?: string) => void;
   onDeleteNote: (verseKey: string) => void;
+  onNavigateFreeChapter?: (bookId: number, bookName: string, chapter: number) => void;
 }
 
 export const BibleReader: React.FC<BibleReaderProps> = ({
@@ -101,6 +104,7 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
   onSetHighlight,
   onSetNote,
   onDeleteNote,
+  onNavigateFreeChapter,
 }) => {
   const chapters = useMemo(
     () => getSectionChapters(target.section, target.passageRef),
@@ -154,6 +158,42 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
     setActiveCommentary(null);
   }, [currentChapter?.key]);
 
+  const isFreeReading = Boolean(target.freeReading);
+  const [flashVerse, setFlashVerse] = useState<number | null>(null);
+
+  const adjacentFreeChapters = useMemo(() => {
+    if (!isFreeReading || !currentChapter) {
+      return { prev: null, next: null };
+    }
+    const bookIdx = BIBLE_BOOKS.findIndex((b) => b.id === currentChapter.bookId);
+    if (bookIdx < 0) return { prev: null, next: null };
+    const book = BIBLE_BOOKS[bookIdx];
+
+    let prev: { bookId: number; bookName: string; chapter: number } | null = null;
+    if (currentChapter.chapter > 1) {
+      prev = { bookId: book.id, bookName: book.name, chapter: currentChapter.chapter - 1 };
+    } else if (bookIdx > 0) {
+      const prevBook = BIBLE_BOOKS[bookIdx - 1];
+      prev = { bookId: prevBook.id, bookName: prevBook.name, chapter: prevBook.chapters };
+    }
+
+    let next: { bookId: number; bookName: string; chapter: number } | null = null;
+    if (currentChapter.chapter < book.chapters) {
+      next = { bookId: book.id, bookName: book.name, chapter: currentChapter.chapter + 1 };
+    } else if (bookIdx < BIBLE_BOOKS.length - 1) {
+      const nextBook = BIBLE_BOOKS[bookIdx + 1];
+      next = { bookId: nextBook.id, bookName: nextBook.name, chapter: 1 };
+    }
+
+    return { prev, next };
+  }, [isFreeReading, currentChapter]);
+
+  useEffect(() => {
+    if (isFreeReading && currentChapter) {
+      saveLastBiblePosition(currentChapter.bookId, currentChapter.chapter);
+    }
+  }, [isFreeReading, currentChapter?.bookId, currentChapter?.chapter]);
+
   useEffect(() => {
     if (!currentChapter) return;
     let cancelled = false;
@@ -166,7 +206,19 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
         if (!cancelled) {
           setVerses(data);
           setLoading(false);
-          scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+          if (target.initialVerse) {
+            const vNum = target.initialVerse;
+            setFlashVerse(vNum);
+            setTimeout(() => {
+              const el = document.getElementById(`reader-v-${vNum}`);
+              if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            }, 120);
+            setTimeout(() => setFlashVerse(null), 2600);
+          } else {
+            scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         }
       })
       .catch((err: unknown) => {
@@ -183,7 +235,7 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [version, currentChapter, reloadTick]);
+  }, [version, currentChapter, reloadTick, target.initialVerse]);
 
   const chapterAnnotations = useMemo(() => {
     if (!currentChapter) return [];
@@ -314,7 +366,9 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
 
           <div className="reader-title-block">
             <span className="reader-section-label">
-              Día {target.day} · {target.sectionTitle}
+              {isFreeReading
+                ? 'Lectura libre · Biblia'
+                : `Día ${target.day} · ${target.sectionTitle}`}
             </span>
             <h2 className="reader-passage-name">{target.passageRef}</h2>
           </div>
@@ -508,13 +562,15 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
                       )
                     : [];
                 const isSelected = selectedVerse?.verse === v.verse;
+                const isFlashed = flashVerse === v.verse;
 
                 return (
                   <p
+                    id={`reader-v-${v.verse}`}
                     key={v.pk}
                     className={`verse-paragraph verse-interactive ${
                       isSelected ? 'is-selected' : ''
-                    }`}
+                    } ${isFlashed ? 'is-flash-target' : ''}`}
                     onClick={() =>
                       setSelectedVerse((prev) =>
                         prev?.verse === v.verse ? null : v
@@ -1012,7 +1068,52 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
 
       {/* Bottom Action Bar */}
       <footer className="reader-footer">
-        {isCurrentDone ? (
+        {isFreeReading ? (
+          <div className="reader-footer-split">
+            <button
+              type="button"
+              className="reader-unmark-btn"
+              disabled={!adjacentFreeChapters.prev}
+              onClick={() => {
+                if (adjacentFreeChapters.prev && onNavigateFreeChapter) {
+                  onNavigateFreeChapter(
+                    adjacentFreeChapters.prev.bookId,
+                    adjacentFreeChapters.prev.bookName,
+                    adjacentFreeChapters.prev.chapter
+                  );
+                }
+              }}
+            >
+              <ChevronLeft size={16} />
+              <span>
+                {adjacentFreeChapters.prev
+                  ? `${adjacentFreeChapters.prev.bookName} ${adjacentFreeChapters.prev.chapter}`
+                  : 'Inicio'}
+              </span>
+            </button>
+            <button
+              type="button"
+              className="reader-complete-btn"
+              disabled={!adjacentFreeChapters.next}
+              onClick={() => {
+                if (adjacentFreeChapters.next && onNavigateFreeChapter) {
+                  onNavigateFreeChapter(
+                    adjacentFreeChapters.next.bookId,
+                    adjacentFreeChapters.next.bookName,
+                    adjacentFreeChapters.next.chapter
+                  );
+                }
+              }}
+            >
+              <span>
+                {adjacentFreeChapters.next
+                  ? `${adjacentFreeChapters.next.bookName} ${adjacentFreeChapters.next.chapter}`
+                  : 'Fin'}
+              </span>
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        ) : isCurrentDone ? (
           <div className="reader-footer-split">
             <button
               type="button"
