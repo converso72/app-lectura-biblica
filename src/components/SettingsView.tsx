@@ -5,11 +5,13 @@ import {
   Cloud,
   CloudOff,
   Download,
+  ExternalLink,
   Eye,
   EyeOff,
   FilePlus2,
   FileText,
   FolderOpen,
+  GitBranch,
   KeyRound,
   Layers,
   Loader2,
@@ -45,6 +47,15 @@ import {
   parseNotesFileContent,
 } from '../utils/notesImporter';
 import { shareText } from '../utils/shareUtils';
+import {
+  checkForGitHubUpdate,
+  CURRENT_APP_VERSION,
+  GITHUB_ACTIONS_URL,
+  GITHUB_REPO,
+  GitHubUpdateCheckResult,
+  installApkFromUrl,
+  openExternalUrl,
+} from '../utils/appUpdater';
 
 interface DriveSyncController {
   syncState: GoogleDriveSyncState;
@@ -112,6 +123,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [notesImportMode, setNotesImportMode] = useState<'merge' | 'replace'>('merge');
   const [notesPasteText, setNotesPasteText] = useState('');
   const [notesStatusMsg, setNotesStatusMsg] = useState<string | null>(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [installingUpdate, setInstallingUpdate] = useState(false);
+  const [updateResult, setUpdateResult] =
+    useState<GitHubUpdateCheckResult | null>(null);
+  const [updateMsg, setUpdateMsg] = useState<string | null>(null);
 
   // AI Builder state
   const [showKey, setShowKey] = useState(false);
@@ -975,6 +991,123 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         )}
 
         {notesStatusMsg && <p className="status-feedback">{notesStatusMsg}</p>}
+      </section>
+
+      {/* GitHub Self-Update Card */}
+      <section className="evo-card gdrive-sync-card">
+        <div className="setting-row-header">
+          <GitBranch size={18} className="setting-icon" />
+          <div>
+            <h2 className="setting-title">Actualizaciones desde GitHub</h2>
+            <p className="setting-desc">
+              Conecta con <strong>{GITHUB_REPO}</strong> para comprobar si hay una nueva versión e instalarla directamente en tu Android.
+            </p>
+          </div>
+        </div>
+
+        <div className="gdrive-status-row">
+          <span className="gdrive-status-badge is-connected">
+            Versión instalada: v{updateResult?.currentVersion || CURRENT_APP_VERSION}
+          </span>
+        </div>
+
+        <div className="backup-actions">
+          <button
+            type="button"
+            className="proposal-approve-btn"
+            disabled={checkingUpdate || installingUpdate}
+            onClick={async () => {
+              setCheckingUpdate(true);
+              setUpdateMsg(null);
+              try {
+                const res = await checkForGitHubUpdate();
+                setUpdateResult(res);
+                if (res.hasReleaseUpdate && res.apkDownloadUrl) {
+                  setUpdateMsg(
+                    `¡Nueva versión disponible: ${res.latestVersion}! Pulsa "Descargar e instalar".`
+                  );
+                } else if (res.latestVersion) {
+                  setUpdateMsg(
+                    `Tienes instalada la última versión (${res.latestVersion}).`
+                  );
+                } else {
+                  setUpdateMsg(
+                    res.latestCommitMessage
+                      ? `Última compilación en GitHub: "${res.latestCommitMessage}".`
+                      : 'Conectado a GitHub. No se encontró una release más reciente.'
+                  );
+                }
+              } catch {
+                setUpdateMsg('No se pudo conectar con GitHub. Revisa tu conexión.');
+              } finally {
+                setCheckingUpdate(false);
+              }
+            }}
+          >
+            <RefreshCw size={16} className={checkingUpdate ? 'spin' : ''} />
+            <span>
+              {checkingUpdate ? 'Comprobando…' : 'Buscar actualización en GitHub'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={() =>
+              void openExternalUrl(updateResult?.latestRunUrl || GITHUB_ACTIONS_URL)
+            }
+          >
+            <ExternalLink size={15} />
+            <span>Abrir GitHub</span>
+          </button>
+        </div>
+
+        {updateResult?.apkDownloadUrl && (
+          <div className="gdrive-advanced-box">
+            <strong>
+              {updateResult.releaseTitle || updateResult.latestVersion || 'Release disponible'}
+            </strong>
+            {updateResult.releaseNotes && (
+              <p className="gdrive-tip-note" style={{ whiteSpace: 'pre-line' }}>
+                {updateResult.releaseNotes.slice(0, 320)}
+              </p>
+            )}
+            <button
+              type="button"
+              className="proposal-approve-btn"
+              disabled={installingUpdate}
+              onClick={async () => {
+                if (!updateResult.apkDownloadUrl) return;
+                setInstallingUpdate(true);
+                setUpdateMsg('Descargando APK desde GitHub…');
+                try {
+                  await installApkFromUrl(updateResult.apkDownloadUrl);
+                  setUpdateMsg('Abriendo instalador de Android…');
+                } catch (err: unknown) {
+                  const msg = err instanceof Error ? err.message : '';
+                  setUpdateMsg(msg || 'No se pudo descargar el APK.');
+                } finally {
+                  setInstallingUpdate(false);
+                }
+              }}
+            >
+              {installingUpdate ? (
+                <Loader2 size={16} className="spin" />
+              ) : (
+                <Download size={16} />
+              )}
+              <span>
+                {installingUpdate
+                  ? 'Descargando APK…'
+                  : updateResult.hasReleaseUpdate
+                  ? 'Descargar e instalar nueva versión'
+                  : 'Reinstalar última release APK'}
+              </span>
+            </button>
+          </div>
+        )}
+
+        {updateMsg && <p className="status-feedback">{updateMsg}</p>}
       </section>
 
       {/* Backup & Reset */}
