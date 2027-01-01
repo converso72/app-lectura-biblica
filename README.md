@@ -1,84 +1,149 @@
-# Lectura Bíblica Anual (Biblia 365)
+<div align="center">
 
-Aplicación **Web (PWA) y Android nativa (Smartphone y Tablet)** en **React + TypeScript + Vite + Capacitor** para seguimiento diario de lectura bíblica capítulo a capítulo (lector **RVR1960 / NTV**, recuperación de capítulos pendientes, **5 planes integrados**, generador de planes alternativos con IA y **sincronización con Google Drive** entre dispositivos).
+# 📖 Biblia 365 — Lectura Bíblica Anual
 
-## Descargar APK (Android Smartphone y Tablet)
+### Tu compañera diaria de lectura, estudio, notas y audio para **Android (Smartphone y Tablet)** y **Web / PWA**
 
-- **Último APK compilado (`.zip` con `app-debug.apk` dentro):**
-  [Descargar Biblia 365 Android (Artifact #18326854015)](https://github.com/converso72/app-lectura-biblica/actions/runs/52959662699/artifacts/18326854015)
-- **Página de la compilación:**
-  [GitHub Actions · Run #52959662699](https://github.com/converso72/app-lectura-biblica/actions/runs/52959662699)
-- **Todas las compilaciones automáticas futuras:**
-  [GitHub Actions · Build Android APK](https://github.com/converso72/app-lectura-biblica/actions/workflows/android-apk.yml)
+*100 % gratuita · Sin anuncios · Sin suscripciones · Tus notas siempre privadas*
 
-> *(Para descargar artefactos de GitHub Actions hay que tener sesión iniciada en GitHub.)*
+<p>
+  <a href="https://github.com/converso72/app-lectura-biblica/releases/latest">
+    <img src="https://img.shields.io/badge/Descargar%20APK-Android%20(v1.5.7)-1B4332?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK Android" />
+  </a>
+  <a href="docs/MANUAL.md">
+    <img src="https://img.shields.io/badge/Manual%20de%20Usuario-Gu%C3%ADa%20con%20capturas-B4802A?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Manual de Usuario" />
+  </a>
+</p>
 
-### Cómo instalarlo en tu smartphone o tablet Android
-1. Descarga el `.zip` y descomprime **`app-debug.apk`**.
-2. Ábrelo desde **Archivos / Descargas**.
-3. Si Android lo solicita, activa **“Permitir desde esta fuente”** y pulsa **Instalar**.
+<p>
+  <img src="https://img.shields.io/badge/Plataformas-Android%20%7C%20Web%20PWA-333?style=flat-square" alt="Plataformas" />
+  <img src="https://img.shields.io/badge/Versiones%20b%C3%ADblicas-RVR60%20%7C%20NTV-6B4C23?style=flat-square" alt="Versiones bíblicas" />
+  <img src="https://img.shields.io/badge/Planes%20integrados-5%20planes%20365%20d%C3%ADas-1E6091?style=flat-square" alt="5 planes integrados" />
+  <img src="https://img.shields.io/badge/Comentario%20integrado-530%20notas%20%7C%2059%20libros-9A6B1E?style=flat-square" alt="Comentario integrado" />
+  <img src="https://img.shields.io/badge/Audio%20TTS-Offline%20nativo-2D6A4F?style=flat-square" alt="Audio TTS nativo" />
+  <img src="https://img.shields.io/badge/Precio-Gratis%20para%20siempre-2A9D8F?style=flat-square" alt="Gratis para siempre" />
+</p>
 
-## Planes de lectura integrados (365 días)
+</div>
 
-Puedes cambiar de plan en cualquier momento desde **Ajustes → Plan de lectura activo**; cada plan conserva su propio progreso:
+---
 
-1. **Plan de lectura Julio Martínez** — Plan anual completo con AT, NT, Salmo y Proverbio.
-2. **La Biblia en un año (Clásico)** — Recorrido continuo de `Génesis 1` a `Apocalipsis 22` (`1.189` capítulos, 3–4 cap./día).
-3. **Robert Roberts (Bible Companion)** — 3 lecturas diarias: AT **1×** (`929` cap.) y NT **2×** (`520` cap.).
-4. **Robert Murray M’Cheyne** — 4 lecturas diarias: AT **1×** (`929` cap.), NT **2×** (`520` cap.) y Salmos **2×** (`300` cap.).
-5. **Plan Cronológico 365** — Secuencia histórica aproximada de AT (`929` cap.) y NT (`260` cap.).
+## ✨ Vistazo rápido a la aplicación
 
-## Sincronización con Google Drive entre varios dispositivos
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="25%">
+        <img src="docs/screenshots/01-hoy.png" width="200" alt="Vista Hoy" /><br/>
+        <strong>Lectura del día</strong><br/>
+        <sub>AT, NT, Salmo y Proverbio al alcance de un toque</sub>
+      </td>
+      <td align="center" width="25%">
+        <img src="docs/screenshots/05-lector-tts.png" width="200" alt="Lector y Audio TTS" /><br/>
+        <strong>Lector + Audio TTS</strong><br/>
+        <sub>Subrayadores fluorescentes, comentarios y voz</sub>
+      </td>
+      <td align="center" width="25%">
+        <img src="docs/screenshots/06-notas-capitulo.png" width="200" alt="Notas y Comentarios" /><br/>
+        <strong>Notas y Comentarios</strong><br/>
+        <sub>Vista previa instantánea en cada capítulo</sub>
+      </td>
+      <td align="center" width="25%">
+        <img src="docs/screenshots/03-evolucion.png" width="200" alt="Evolución y Estadísticas" /><br/>
+        <strong>Evolución anual</strong><br/>
+        <sub>Racha, mapa 365 días e informes exportables</sub>
+      </td>
+    </tr>
+  </table>
+  <br/>
+  <img src="docs/screenshots/08-tablet-split.png" width="760" alt="Vista adaptativa en Tablet" /><br/>
+  <sub><strong>Experiencia pensada para Tablet Android:</strong> menú lateral + pantalla dividida (lista a la izquierda y lector bíblico a la derecha) con rotación libre y modo pantalla completa.</sub>
+</div>
 
-La app incluye sincronización multi-dispositivo con **fusión inteligente por capítulo** (sin perder lecturas hechas sin conexión en el móvil o la tablet):
+---
 
-- **Modo directo (recomendado, sin Google Cloud):** en **Ajustes → Sincronización con Google Drive**, pulsa **Crear archivo nuevo en Google Drive** en el primer dispositivo para guardar `biblia365-sync.json`, y en los demás dispositivos pulsa **Elegir archivo en Google Drive** seleccionando ese mismo archivo. En Android se usa *Storage Access Framework* con permisos persistentes y sincronización automática al marcar capítulos o abrir la app.
-- **Modo avanzado (API OAuth de Google Drive):** disponible plegado en la misma tarjeta si prefieres usar `appDataFolder` con un *Google OAuth Client ID* propio.
+## 🚀 Todo lo que hace **Biblia 365** por ti
 
-## Versión Android (Smartphone y Tablet)
+| Prestación | Qué ofrece |
+| :--- | :--- |
+| **📅 5 planes de 365 días integrados** | Cambia de plan en cualquier momento sin perder el progreso de ninguno. Incluye seguimiento simultáneo de varios planes a la vez. |
+| **📖 Biblia completa y lectura libre** | Pestaña **Biblia** con buscador inteligente de referencias (`Juan 3:16`, `Sal 23`, `1 Cor 13`, etc.), filtro AT/NT y lectura continua entre capítulos y libros. |
+| **🎧 Lectura en voz alta (TTS nativo)** | Escucha cualquier capítulo **sin conexión** usando el motor de voz de tu Android (Google, Samsung, etc.). Incluye resaltado versículo a versículo, *auto-scroll*, selector de voz, velocidad (`0.75×`–`2×`) y paso automático al siguiente capítulo. |
+| **📚 Comentario Bíblico Julio Martínez** | **530 notas devocionales en 59 libros** ya integradas dentro de la app (funcionan sin internet). Puedes mostrarlas o activar *«Ocultar comentario Julio Martínez»* en Ajustes para ver solo tus notas personales. |
+| **🖍️ Subrayado fluorescente y notas** | 5 colores estilo subrayador (amarillo, verde, azul, rosa y naranja) adaptados a los temas *Papel*, *Sepia* y *Noche*. Añade, edita, importa en lote (JSON, CSV o TXT) y comparte tus notas. |
+| **🌌 Tarjetas de versículos para WhatsApp** | Convierte cualquier versículo en una imagen lista para compartir por WhatsApp u otras apps, con 6 fondos celestiales, **fotos de tu propia galería**, 5 tipografías editables y guardado directo en la galería. |
+| **☁️ Sincronización con Google Drive** | Sincroniza progreso, subrayados y notas entre tu móvil y tu tablet usando **tu propio archivo `biblia365-sync.json`** en Google Drive — sin crear servidores ni cuentas externas. |
+| **📊 Informes y respaldos multiplan** | Exporta tu evolución en `.txt`, **Excel / Sheets (`.csv`)** o resumen compartible por WhatsApp. Respaldo `.json` completo que guarda y restaura **todos los planes en curso**. |
+| **🤖 Planes personalizados con IA** | Crea planes a medida en segundos (p. ej. *«Evangelios en 30 días»* o *«NT en 90 días»*) con proveedores compatibles. |
+| **🔄 Actualización automática en Android** | Pulsa **Ajustes → Buscar actualización en GitHub → Actualizar** para descargar e instalar la última versión directamente desde GitHub Releases sin perder tus datos. |
 
-La app utiliza **Capacitor** sobre el mismo código base con diseño adaptativo y soporte completo para pantallas `small`, `normal`, `large` y `xlarge`, rotación libre y multiventana:
+---
 
-- **Smartphone Android (`< 768px`)**: barra de navegación inferior, lector bíblico a pantalla completa, respeto de áreas seguras (notch / barra de gestos), sincronización de barra de estado según el tema de lectura (papel, sepia o noche) y manejo nativo del botón **Atrás**.
-- **Tablet Android (`>= 768px`, vertical y horizontal)**:
-  - Barra lateral de navegación (*Navigation Rail* de `88px` en vertical y barra lateral expandida de `232px` en horizontal).
-  - Tarjetas de lectura y capítulos pendientes en **2 columnas** y mapa anual en **2–3 columnas**.
-  - **Lector bíblico en pantalla dividida** (*master-detail* a partir de `900px`) para ver las lecturas del día a la izquierda y leer los capítulos a la derecha, con botón para expandir a pantalla completa cuando quieras.
-- **Recursos nativos incluidos**: iconos adaptativos (`mdpi`–`xxxhdpi`), pantallas de inicio (*splash screen*) en vertical y horizontal, plugin nativo `SyncFilePlugin` y `AndroidManifest.xml` configurado para smartphones y tablets Android.
+## 📚 5 planes de lectura integrados (365 días)
 
-### Compilar el APK localmente
+Cada plan conserva su propio progreso independiente y puedes seguir varios al mismo tiempo:
 
+| Plan | Descripción | Estructura diaria |
+| :--- | :--- | :--- |
+| **Plan de lectura Julio Martínez** | Antiguo Testamento completo 1×/año (sin repetir Salmos/Proverbios), **Nuevo Testamento 6×/año**, y un Salmo + Proverbio cada día. | AT · NT · Salmo · Proverbio |
+| **La Biblia en un año (Clásico)** | Recorrido continuo de `Génesis 1` a `Apocalipsis 22` (`1.189` capítulos). | 3–4 capítulos/día |
+| **Robert Roberts (Bible Companion)** | AT **1×/año** (`929` cap.) y NT **2×/año** (`520` cap.). | 3 lecturas diarias |
+| **Robert Murray M’Cheyne** | AT **1×/año** (`929` cap.), NT **2×/año** (`520` cap.) y Salmos **2×/año** (`300` cap.). | 4 lecturas diarias |
+| **Plan Cronológico 365** | Secuencia histórica aproximada de AT (`929` cap.) y NT (`260` cap.). | Orden cronológico |
+
+---
+
+## 📲 Descargar e instalar en Android (Smartphone y Tablet)
+
+### Opción recomendada: descarga directa desde GitHub Releases
+No necesitas iniciar sesión en GitHub ni descomprimir ningún `.zip`:
+
+1. **[Descargar último APK (`biblia-365-android.apk`)](https://github.com/converso72/app-lectura-biblica/releases/latest)**
+2. Ábrelo desde **Descargas / Archivos** en tu móvil o tablet Android.
+3. Si Android te pide permiso la primera vez, activa **«Permitir desde esta fuente»** y pulsa **Instalar**.
+   *(Si aparece el aviso de Google Play Protect por ser una app fuera de la tienda, pulsa **«Más detalles» → «Instalar de todas formas»**.)*
+4. **Futuras actualizaciones:** ya no tendrás que repetir este proceso. Ve a **Ajustes → Buscar actualización en GitHub → Actualizar** y se instalará encima conservando todos tus datos.
+
+> **¿Necesitas ayuda paso a paso?** Consulta el **[📘 Manual de Usuario ilustrado con capturas](docs/MANUAL.md)**.
+
+---
+
+## 🔒 Privacidad total y control de tus datos
+
+- **Tus notas nunca se suben a GitHub:** el repositorio es estrictamente de *solo lectura* para la aplicación (solo sirve para comprobar y descargar nuevas versiones).
+- **El Comentario Bíblico Julio Martínez está protegido:** va empaquetado como archivo de solo lectura dentro del APK, de modo que nadie puede alterarlo ni mezclar notas ajenas.
+- **Sincronización privada:** si activas Google Drive, el archivo `biblia365-sync.json` vive únicamente en **tu propia cuenta personal de Google Drive**, sincronizando solo tus propios dispositivos.
+- **Sin publicidad ni rastreo:** Biblia 365 es completamente gratuita.
+
+---
+
+## 🛠️ Desarrollo local y compilación
+
+<details>
+<summary>Ver instrucciones para desarrolladores (Web / PWA y Android APK)</summary>
+
+### Versión Web / PWA
+```bash
+npm install
+npm run dev -- --host   # Desarrollo
+npm run build           # Producción (dist/)
+```
+
+### Versión Android (Capacitor 6)
 Requisitos: Node.js 18+, Java JDK 17/21 y Android SDK (API 34).
 
 ```bash
 npm install
-npm run android:apk
+npm run android:sync    # Sincronizar web con android/
+npm run android:apk     # Generar android/app/build/outputs/apk/debug/app-debug.apk
+npm run android:bundle  # Generar .aab para Google Play
+npx cap open android    # Abrir en Android Studio
 ```
 
-El APK compilado se genera en:
-```text
-android/app/build/outputs/apk/debug/app-debug.apk
-```
+</details>
 
-Otros comandos útiles:
-- Sincronizar cambios web con el proyecto Android: `npm run android:sync`
-- Generar Android App Bundle (`.aab`) para Google Play: `npm run android:bundle`
-- Abrir en Android Studio: `npx cap open android`
+---
 
-## Cómo ejecutar la versión Web / PWA
-
-1. Instala las dependencias (requiere Node.js):
-   ```bash
-   npm install
-   ```
-2. Inicia el servidor de desarrollo:
-   ```bash
-   npm run dev -- --host
-   ```
-3. Para compilar la versión de producción (PWA):
-   ```bash
-   npm run build
-   ```
-
-## Notas al cambiar de dispositivo
-- Además de la sincronización automática con Google Drive, puedes usar **Ajustes → Exportar respaldo** / **Importar respaldo** en cualquier momento.
+<div align="center">
+  <sub>Hecho con dedicación para facilitar la lectura diaria de la Palabra de Dios · <a href="docs/MANUAL.md">Manual de Usuario</a> · <a href="https://github.com/converso72/app-lectura-biblica/releases">Todas las versiones</a></sub>
+</div>
