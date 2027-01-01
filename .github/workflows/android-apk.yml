@@ -7,6 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -34,15 +37,40 @@ jobs:
           npm ci
           npm run android:sync
 
+      - name: Read Android version
+        id: version
+        run: |
+          VER_NAME=$(grep -oE 'versionName\s+"[^"]+"' android/app/build.gradle | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          VER_CODE=$(grep -oE 'versionCode\s+[0-9]+' android/app/build.gradle | head -1 | awk '{print $2}')
+          echo "name=${VER_NAME}" >> "$GITHUB_OUTPUT"
+          echo "code=${VER_CODE}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VER_NAME}" >> "$GITHUB_OUTPUT"
+
       - name: Build Debug APK (Smartphone & Tablet)
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../biblia-365-android.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: biblia-365-android-smartphone-tablet-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: biblia-365-android.apk
           retention-days: 30
+
+      - name: Publish GitHub Release with direct APK
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: Biblia 365 ${{ steps.version.outputs.tag }} (build ${{ steps.version.outputs.code }})
+          body: |
+            Actualización automática de **Biblia 365** para smartphone y tablet Android.
+            - Versión: `${{ steps.version.outputs.name }}` (`versionCode: ${{ steps.version.outputs.code }}`)
+            - Commit: `${{ github.sha }}`
+            - Archivo directo sin comprimir: `biblia-365-android.apk`
+          files: biblia-365-android.apk
+          make_latest: 'true'
+          generate_release_notes: false
