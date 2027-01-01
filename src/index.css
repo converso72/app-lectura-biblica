@@ -2962,3 +2962,78 @@ button {
   background: var(--bg-card);
   border: 1px solid var(--border-soft);
 }
+
+/* Verse Share Modal — Typography Picker, Custom Photo & WhatsApp Button */
+.share-mini-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.share-fonts-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.share-font-chip {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.theme-night .share-font-chip {
+  background: #292524;
+  border-color: #44403c;
+  color: #f5f5f4;
+}
+
+.share-font-chip.active {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #ffffff;
+}
+
+.share-custom-photo-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-soft);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.theme-night .share-custom-photo-btn {
+  border-color: #44403c;
+  color: #d6d3d1;
+}
+
+.whatsapp-share-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: #25d366;
+  color: #0b2e19;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}

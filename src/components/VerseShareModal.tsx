@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, Download, Share2, X } from 'lucide-react';
+import { Check, Download, ImagePlus, MessageCircle, Share2, X } from 'lucide-react';
 import { BibleVersion } from '../types';
 import { shareOrDownloadImageBlob } from '../utils/shareUtils';
 
@@ -9,10 +9,64 @@ export type CelestialThemeId =
   | 'milkyway'
   | 'aurora'
   | 'sunset'
-  | 'gold';
+  | 'gold'
+  | 'custom';
+
+export type ShareFontId =
+  | 'newsreader'
+  | 'playfair'
+  | 'lora'
+  | 'inter'
+  | 'caveat';
+
+interface ShareFontOption {
+  id: ShareFontId;
+  label: string;
+  cssFamily: string;
+  weight: string;
+  scale: number;
+}
+
+const FONT_OPTIONS: ShareFontOption[] = [
+  {
+    id: 'newsreader',
+    label: 'Editorial',
+    cssFamily: 'Newsreader, Georgia, serif',
+    weight: '500',
+    scale: 1,
+  },
+  {
+    id: 'playfair',
+    label: 'Elegante',
+    cssFamily: '"Playfair Display", Georgia, serif',
+    weight: '600',
+    scale: 0.96,
+  },
+  {
+    id: 'lora',
+    label: 'Clásica',
+    cssFamily: 'Lora, Georgia, serif',
+    weight: '500',
+    scale: 0.96,
+  },
+  {
+    id: 'inter',
+    label: 'Moderna',
+    cssFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif',
+    weight: '500',
+    scale: 0.92,
+  },
+  {
+    id: 'caveat',
+    label: 'Caligráfica',
+    cssFamily: 'Caveat, Georgia, serif',
+    weight: '600',
+    scale: 1.24,
+  },
+];
 
 interface CelestialTheme {
-  id: CelestialThemeId;
+  id: Exclude<CelestialThemeId, 'custom'>;
   name: string;
   preview: string;
   accent: string;
@@ -92,7 +146,6 @@ function drawStarField(
     ctx.fill();
   }
 
-  // Subtle 4-point glowing stars
   for (let i = 0; i < accentCount; i++) {
     const x = rand() * w;
     const y = rand() * h * 0.85;
@@ -134,17 +187,52 @@ function drawNebulaBlob(
   ctx.fill();
 }
 
+function drawCoverImage(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  w: number,
+  h: number
+) {
+  const imgRatio = img.width / img.height;
+  const canvasRatio = w / h;
+  let drawW = w;
+  let drawH = h;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  if (imgRatio > canvasRatio) {
+    drawH = h;
+    drawW = h * imgRatio;
+    offsetX = (w - drawW) / 2;
+  } else {
+    drawW = w;
+    drawH = w / imgRatio;
+    offsetY = (h - drawH) / 2;
+  }
+
+  ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+}
+
 function paintBackground(
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
-  themeId: CelestialThemeId
+  themeId: CelestialThemeId,
+  customImg: HTMLImageElement | null
 ) {
+  if (themeId === 'custom' && customImg) {
+    drawCoverImage(ctx, customImg, w, h);
+    ctx.fillStyle = 'rgba(10, 12, 22, 0.48)';
+    ctx.fillRect(0, 0, w, h);
+    return;
+  }
+
+  const effectiveId = themeId === 'custom' ? 'cosmos' : themeId;
   const rand = mulberry32(
-    themeId.split('').reduce((acc, c) => acc * 31 + c.charCodeAt(0), 17)
+    effectiveId.split('').reduce((acc, c) => acc * 31 + c.charCodeAt(0), 17)
   );
 
-  if (themeId === 'cosmos') {
+  if (effectiveId === 'cosmos') {
     const bg = ctx.createLinearGradient(0, 0, w, h);
     bg.addColorStop(0, '#07091a');
     bg.addColorStop(0.5, '#1b1440');
@@ -156,7 +244,7 @@ function paintBackground(
     drawNebulaBlob(ctx, w * 0.82, h * 0.72, w * 0.52, 'rgba(56, 189, 248, 0.26)', 'rgba(56, 189, 248, 0)');
     drawNebulaBlob(ctx, w * 0.65, h * 0.28, w * 0.36, 'rgba(236, 72, 153, 0.16)', 'rgba(236, 72, 153, 0)');
     drawStarField(ctx, w, h, rand, 320, 14);
-  } else if (themeId === 'boveda') {
+  } else if (effectiveId === 'boveda') {
     const bg = ctx.createLinearGradient(0, 0, 0, h);
     bg.addColorStop(0, '#030714');
     bg.addColorStop(0.55, '#0b1e42');
@@ -165,11 +253,9 @@ function paintBackground(
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle arched celestial dome glow
     drawNebulaBlob(ctx, w * 0.5, h * 0.92, w * 0.78, 'rgba(125, 211, 252, 0.26)', 'rgba(125, 211, 252, 0)');
     drawNebulaBlob(ctx, w * 0.5, h * 0.12, w * 0.6, 'rgba(30, 58, 138, 0.28)', 'rgba(30, 58, 138, 0)');
 
-    // Faint horizon mountain silhouette
     ctx.fillStyle = 'rgba(4, 9, 22, 0.68)';
     ctx.beginPath();
     ctx.moveTo(0, h);
@@ -181,7 +267,7 @@ function paintBackground(
     ctx.fill();
 
     drawStarField(ctx, w, h * 0.88, rand, 360, 16);
-  } else if (themeId === 'milkyway') {
+  } else if (effectiveId === 'milkyway') {
     const bg = ctx.createLinearGradient(0, 0, w, h);
     bg.addColorStop(0, '#040610');
     bg.addColorStop(0.5, '#120d26');
@@ -189,7 +275,6 @@ function paintBackground(
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    // Diagonal Milky Way dust band
     ctx.save();
     ctx.translate(w / 2, h / 2);
     ctx.rotate(-0.55);
@@ -206,7 +291,7 @@ function paintBackground(
     drawNebulaBlob(ctx, w * 0.35, h * 0.62, w * 0.45, 'rgba(251, 191, 36, 0.14)', 'rgba(251, 191, 36, 0)');
     drawNebulaBlob(ctx, w * 0.68, h * 0.34, w * 0.48, 'rgba(56, 189, 248, 0.22)', 'rgba(56, 189, 248, 0)');
     drawStarField(ctx, w, h, rand, 460, 18);
-  } else if (themeId === 'aurora') {
+  } else if (effectiveId === 'aurora') {
     const bg = ctx.createLinearGradient(0, 0, 0, h);
     bg.addColorStop(0, '#040a17');
     bg.addColorStop(0.55, '#072235');
@@ -218,7 +303,7 @@ function paintBackground(
     drawNebulaBlob(ctx, w * 0.72, h * 0.46, w * 0.56, 'rgba(34, 211, 238, 0.24)', 'rgba(34, 211, 238, 0)');
     drawNebulaBlob(ctx, w * 0.58, h * 0.18, w * 0.48, 'rgba(129, 140, 248, 0.22)', 'rgba(129, 140, 248, 0)');
     drawStarField(ctx, w, h * 0.85, rand, 280, 12);
-  } else if (themeId === 'sunset') {
+  } else if (effectiveId === 'sunset') {
     const bg = ctx.createLinearGradient(0, 0, 0, h);
     bg.addColorStop(0, '#120726');
     bg.addColorStop(0.45, '#4c1d57');
@@ -231,7 +316,6 @@ function paintBackground(
     drawNebulaBlob(ctx, w * 0.25, h * 0.26, w * 0.45, 'rgba(168, 85, 247, 0.26)', 'rgba(168, 85, 247, 0)');
     drawStarField(ctx, w, h * 0.65, rand, 220, 10);
   } else {
-    // Oro y Noche editorial
     const bg = ctx.createLinearGradient(0, 0, w, h);
     bg.addColorStop(0, '#14110e');
     bg.addColorStop(0.5, '#241c14');
@@ -242,7 +326,6 @@ function paintBackground(
     drawNebulaBlob(ctx, w * 0.5, h * 0.4, w * 0.68, 'rgba(217, 119, 6, 0.2)', 'rgba(217, 119, 6, 0)');
     drawStarField(ctx, w, h, rand, 120, 6);
 
-    // Subtle double gold border frame
     ctx.strokeStyle = 'rgba(245, 158, 11, 0.32)';
     ctx.lineWidth = 3;
     ctx.strokeRect(48, 48, w - 96, h - 96);
@@ -251,7 +334,6 @@ function paintBackground(
     ctx.strokeRect(64, 64, w - 128, h - 128);
   }
 
-  // Soft readability scrim in the center
   const scrim = ctx.createRadialGradient(w / 2, h / 2, w * 0.08, w / 2, h / 2, Math.max(w, h) * 0.72);
   scrim.addColorStop(0, 'rgba(4, 7, 18, 0.28)');
   scrim.addColorStop(1, 'rgba(4, 7, 18, 0.52)');
@@ -302,13 +384,23 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
   onClose,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [themeId, setThemeId] = useState<CelestialThemeId>('cosmos');
+  const [fontId, setFontId] = useState<ShareFontId>('newsreader');
   const [aspect, setAspect] = useState<'square' | 'story'>('square');
   const [includeNote, setIncludeNote] = useState(false);
+  const [customImg, setCustomImg] = useState<HTMLImageElement | null>(null);
+  const [fontsLoadedTick, setFontsLoadedTick] = useState(0);
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const width = 1080;
   const height = aspect === 'square' ? 1080 : 1920;
+
+  useEffect(() => {
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => setFontsLoadedTick((t) => t + 1)).catch(() => {});
+    }
+  }, [fontId]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -318,26 +410,39 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const theme = CELESTIAL_THEMES.find((t) => t.id === themeId) || CELESTIAL_THEMES[0];
-    paintBackground(ctx, width, height, themeId);
+    const theme =
+      CELESTIAL_THEMES.find((t) => t.id === themeId) || CELESTIAL_THEMES[0];
+    const fontOpt =
+      FONT_OPTIONS.find((f) => f.id === fontId) || FONT_OPTIONS[0];
+
+    paintBackground(ctx, width, height, themeId, customImg);
 
     const maxTextWidth = width - 170;
     const quoteText = `“${verseText.trim()}”`;
     const showNote = includeNote && Boolean(noteText?.trim());
 
-    // Dynamically pick ideal font size so long verses always fit beautifully
-    let fontSize = verseText.length > 260 ? 38 : verseText.length > 170 ? 46 : verseText.length > 100 ? 54 : 62;
+    let baseSize =
+      verseText.length > 260
+        ? 38
+        : verseText.length > 170
+        ? 46
+        : verseText.length > 100
+        ? 54
+        : 62;
+    let fontSize = Math.round(baseSize * fontOpt.scale);
     let quoteLines: string[] = [];
+
     while (fontSize >= 28) {
-      ctx.font = `500 ${fontSize}px Newsreader, Georgia, serif`;
+      ctx.font = `${fontOpt.weight} ${fontSize}px ${fontOpt.cssFamily}`;
       quoteLines = wrapText(ctx, quoteText, maxTextWidth);
-      const lineHeight = fontSize * 1.42;
-      const estimatedHeight = quoteLines.length * lineHeight + (showNote ? 220 : 140);
+      const lineHeight = fontSize * 1.4;
+      const estimatedHeight =
+        quoteLines.length * lineHeight + (showNote ? 220 : 140);
       if (estimatedHeight <= height * 0.72) break;
       fontSize -= 3;
     }
 
-    const lineHeight = fontSize * 1.42;
+    const lineHeight = fontSize * 1.4;
     const noteFontSize = 30;
     let noteLines: string[] = [];
     if (showNote && noteText) {
@@ -346,13 +451,14 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
     }
 
     const quoteHeight = quoteLines.length * lineHeight;
-    const noteBlockHeight = noteLines.length > 0 ? noteLines.length * (noteFontSize * 1.4) + 56 : 0;
+    const noteBlockHeight =
+      noteLines.length > 0 ? noteLines.length * (noteFontSize * 1.4) + 56 : 0;
     const totalContentHeight = quoteHeight + 110 + noteBlockHeight;
     let cursorY = (height - totalContentHeight) / 2;
 
-    // Subtle opening accent line
+    // Accent rule
     ctx.strokeStyle = theme.accent;
-    ctx.globalAlpha = 0.75;
+    ctx.globalAlpha = 0.8;
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(width / 2 - 42, cursorY - 40);
@@ -360,19 +466,18 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
     ctx.stroke();
     ctx.globalAlpha = 1;
 
-    // Quote text
-    ctx.font = `500 ${fontSize}px Newsreader, Georgia, serif`;
+    // Quote text with selected font
+    ctx.font = `${fontOpt.weight} ${fontSize}px ${fontOpt.cssFamily}`;
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
     ctx.shadowBlur = 16;
 
     for (const line of quoteLines) {
       ctx.fillText(line, width / 2, cursorY);
       cursorY += lineHeight;
     }
-
     ctx.shadowBlur = 0;
 
     // Reference + Version
@@ -383,14 +488,14 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
     ctx.fillText(`${reference.toUpperCase()}  ·  ${versionLabel}`, width / 2, cursorY);
     cursorY += 62;
 
-    // Optional personal note card
+    // Optional personal note
     if (noteLines.length > 0) {
       const boxW = maxTextWidth;
       const boxH = noteLines.length * (noteFontSize * 1.4) + 40;
       const boxX = (width - boxW) / 2;
 
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(boxX, cursorY, boxW, boxH, 20);
@@ -398,7 +503,7 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
       ctx.stroke();
 
       ctx.font = `italic 400 ${noteFontSize}px Inter, -apple-system, sans-serif`;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
       let nY = cursorY + 22;
       for (const nl of noteLines) {
         ctx.fillText(nl, width / 2, nY);
@@ -406,11 +511,40 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
       }
     }
 
-    // Watermark footer
     ctx.font = `600 24px Inter, -apple-system, sans-serif`;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
     ctx.fillText('BIBLIA 365', width / 2, height - 86);
-  }, [themeId, aspect, verseText, reference, version, includeNote, noteText, width, height]);
+  }, [
+    themeId,
+    fontId,
+    aspect,
+    verseText,
+    reference,
+    version,
+    includeNote,
+    noteText,
+    customImg,
+    fontsLoadedTick,
+    width,
+    height,
+  ]);
+
+  const handlePickCustomPhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new window.Image();
+      img.onload = () => {
+        setCustomImg(img);
+        setThemeId('custom');
+        setFeedback('Foto de fondo aplicada.');
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
 
   const exportBlob = (): Promise<Blob> =>
     new Promise((resolve, reject) => {
@@ -422,6 +556,54 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
       }, 'image/png');
     });
 
+  const captionText = [
+    `“${verseText.trim()}”`,
+    `— ${reference} (${version === 'RV1960' ? 'RVR1960' : 'NTV'})`,
+    includeNote && noteText?.trim() ? `\nNota: ${noteText.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const handleShareWhatsApp = async () => {
+    try {
+      const blob = await exportBlob();
+      const safeName = reference.replace(/[^\w\d]+/g, '_').toLowerCase();
+      const file = new File([blob], `biblia365_${safeName}.png`, {
+        type: 'image/png',
+      });
+
+      if (
+        typeof navigator !== 'undefined' &&
+        typeof navigator.share === 'function' &&
+        typeof navigator.canShare === 'function' &&
+        navigator.canShare({ files: [file] })
+      ) {
+        await navigator.share({
+          title: reference,
+          text: captionText,
+          files: [file],
+        });
+        setFeedback('Elige WhatsApp para enviar la imagen.');
+        return;
+      }
+
+      // Fallback: download PNG and open WhatsApp with the verse text ready
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `biblia365_${safeName}.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(captionText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      setFeedback('Imagen guardada y WhatsApp abierto con el versículo.');
+    } catch (err: unknown) {
+      if (err instanceof Error && err.name === 'AbortError') return;
+      setFeedback('No se pudo abrir WhatsApp.');
+    }
+  };
+
   const handleShareImage = async () => {
     try {
       const blob = await exportBlob();
@@ -430,7 +612,7 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
         blob,
         `biblia365_${safeName}.png`,
         reference,
-        `“${verseText}” — ${reference} (${version === 'RV1960' ? 'RVR1960' : 'NTV'})`
+        captionText
       );
       setFeedback(
         res === 'shared'
@@ -485,24 +667,64 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
           />
         </div>
 
-        {/* Celestial Backgrounds */}
-        <div className="celestial-themes-row" role="group" aria-label="Fondos celestiales">
-          {CELESTIAL_THEMES.map((t) => {
-            const active = themeId === t.id;
-            return (
+        {/* Font Selector */}
+        <div>
+          <span className="share-mini-label">Tipo de letra</span>
+          <div className="share-fonts-row" role="group" aria-label="Tipo de letra">
+            {FONT_OPTIONS.map((f) => (
               <button
-                key={t.id}
+                key={f.id}
                 type="button"
-                className={`celestial-swatch ${active ? 'active' : ''}`}
-                style={{ background: t.preview }}
-                onClick={() => setThemeId(t.id)}
-                title={t.name}
+                className={`share-font-chip ${fontId === f.id ? 'active' : ''}`}
+                style={{ fontFamily: f.cssFamily }}
+                onClick={() => setFontId(f.id)}
               >
-                {active && <Check size={14} strokeWidth={3} color="#fff" />}
-                <span>{t.name}</span>
+                {f.label}
               </button>
-            );
-          })}
+            ))}
+          </div>
+        </div>
+
+        {/* Celestial Backgrounds + Custom Photo */}
+        <div>
+          <span className="share-mini-label">Imagen de fondo</span>
+          <div className="celestial-themes-row" role="group" aria-label="Fondos celestiales">
+            {CELESTIAL_THEMES.map((t) => {
+              const active = themeId === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={`celestial-swatch ${active ? 'active' : ''}`}
+                  style={{ background: t.preview }}
+                  onClick={() => setThemeId(t.id)}
+                  title={t.name}
+                >
+                  {active && <Check size={14} strokeWidth={3} color="#fff" />}
+                  <span>{t.name}</span>
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            className="share-custom-photo-btn"
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <ImagePlus size={15} />
+            <span>
+              {themeId === 'custom' && customImg
+                ? 'Cambiar foto de fondo'
+                : 'Usar foto de tu galería'}
+            </span>
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            style={{ display: 'none' }}
+            onChange={handlePickCustomPhoto}
+          />
         </div>
 
         {/* Format & Note Options */}
@@ -538,21 +760,31 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
 
         {feedback && <p className="status-feedback">{feedback}</p>}
 
+        {/* WhatsApp Primary Action + General Share & Download */}
+        <button
+          type="button"
+          className="whatsapp-share-btn"
+          onClick={() => void handleShareWhatsApp()}
+        >
+          <MessageCircle size={18} />
+          <span>Compartir por WhatsApp</span>
+        </button>
+
         <div className="backup-actions">
           <button
             type="button"
-            className="proposal-approve-btn"
+            className="secondary-btn"
             onClick={() => void handleShareImage()}
           >
-            <Share2 size={16} />
-            <span>Compartir imagen</span>
+            <Share2 size={15} />
+            <span>Más apps</span>
           </button>
           <button
             type="button"
             className="secondary-btn"
             onClick={() => void handleDownload()}
           >
-            <Download size={16} />
+            <Download size={15} />
             <span>Guardar PNG</span>
           </button>
         </div>
