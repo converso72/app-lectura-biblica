@@ -635,8 +635,40 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {fileSync.state.error && (
           <p className="ai-error-box">{fileSync.state.error}</p>
         )}
+        {fileSync.state.notice && (
+          <p className="status-feedback">{fileSync.state.notice}</p>
+        )}
 
-        {!fileSync.state.linked ? (
+        {fileSync.state.manualMode && !fileSync.state.linked ? (
+          <div className="gdrive-file-actions">
+            <p className="gdrive-tip-note">
+              En <strong>iPad/iPhone (Safari)</strong> el navegador no permite vincular el archivo de Drive de forma automática, así que la sincronización se hace en dos pasos con el mismo archivo <strong>biblia365-sync.json</strong> guardado en tu Google Drive:
+            </p>
+            <button
+              type="button"
+              className="proposal-approve-btn"
+              onClick={() => void fileSync.pickFile()}
+            >
+              <FolderOpen size={16} />
+              <span>1 · Importar archivo de Drive y fusionar</span>
+            </button>
+            <button
+              type="button"
+              className={fileSync.state.hasPendingExport ? 'proposal-approve-btn' : 'secondary-btn'}
+              onClick={() => void fileSync.exportFile()}
+            >
+              <FilePlus2 size={16} />
+              <span>
+                {fileSync.state.hasPendingExport
+                  ? '2 · Guardar archivo fusionado en Drive'
+                  : 'Crear / exportar archivo para Drive'}
+              </span>
+            </button>
+            <p className="gdrive-tip-note">
+              Si es tu primer dispositivo, exporta el archivo y guárdalo en Google Drive. En los demás, impórtalo desde Drive (se fusiona con lo que tengas aquí) y después guarda el archivo fusionado sustituyendo el anterior.
+            </p>
+          </div>
+        ) : !fileSync.state.linked ? (
           <div className="gdrive-file-actions">
             <button
               type="button"

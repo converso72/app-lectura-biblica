@@ -3,14 +3,18 @@ import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { CloudSyncPayload } from '../types';
 import {
+  canLinkSyncFileDirectly,
   createNewSyncFile,
+  exportSyncFile,
   getLinkedSyncFile,
+  importAndMergeSyncFile,
   loadFileSyncMeta,
   performFileSync,
   pickExistingSyncFile,
   saveFileSyncMeta,
   unlinkSyncFile,
 } from '../utils/driveFileSync';
+import { DEFAULT_SYNC_FILENAME } from '../utils/driveFileSync';
 
 export type FileSyncStatus = 'disconnected' | 'idle' | 'syncing' | 'synced' | 'error';
 
@@ -21,6 +25,10 @@ export interface DriveFileSyncState {
   lastSyncedAt?: string;
   status: FileSyncStatus;
   error?: string | null;
+  /** Safari/iPad: no live file handle, sync is import -> merge -> export. */
+  manualMode: boolean;
+  notice?: string | null;
+  hasPendingExport: boolean;
 }
 
 export interface DriveFileSyncController {
@@ -30,6 +38,7 @@ export interface DriveFileSyncController {
   syncNow: () => Promise<void>;
   unlink: () => Promise<void>;
   setAutoSync: (enabled: boolean) => void;
+  exportFile: () => Promise<void>;
 }
 
 interface UseDriveFileSyncParams {
@@ -52,10 +61,14 @@ export function useDriveFileSync({
       lastSyncedAt: meta.lastSyncedAt,
       status: 'disconnected',
       error: null,
+      manualMode: !canLinkSyncFileDirectly(),
+      notice: null,
+      hasPendingExport: false,
     };
   });
 
   const isSyncingRef = useRef(false);
+  const pendingMergedRef = useRef<CloudSyncPayload | null>(null);
   const getPayloadRef = useRef(getSyncPayload);
   const applyPayloadRef = useRef(applySyncPayload);
   getPayloadRef.current = getSyncPayload;
@@ -112,7 +125,33 @@ export function useDriveFileSync({
   }, [runSync]);
 
   const pickFile = useCallback(async () => {
-    setState((prev) => ({ ...prev, error: null }));
+    setState((prev) => ({ ...prev, error: null, notice: null }));
+    if (!canLinkSyncFileDirectly()) {
+      try {
+        const res = await importAndMergeSyncFile(getPayloadRef.current());
+        applyPayloadRef.current(res.mergedPayload);
+        pendingMergedRef.current = res.mergedPayload;
+        setState((prev) => ({
+          ...prev,
+          fileName: res.name,
+          status: 'idle',
+          error: null,
+          hasPendingExport: true,
+          notice:
+            'Archivo importado y fusionado con este dispositivo. Ahora pulsa «Guardar archivo fusionado en Drive» y sustituye el archivo anterior para completar la sincronización.',
+        }));
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : '';
+        if (!/cancel/i.test(msg)) {
+          setState((prev) => ({
+            ...prev,
+            status: 'error',
+            error: msg || 'No se pudo importar el archivo.',
+          }));
+        }
+      }
+      return;
+    }
     try {
       const res = await pickExistingSyncFile();
       const meta = loadFileSyncMeta();
@@ -137,8 +176,45 @@ export function useDriveFileSync({
     }
   }, [runSync]);
 
+  const exportFile = useCallback(async () => {
+    setState((prev) => ({ ...prev, error: null, notice: null }));
+    try {
+      const payload = pendingMergedRef.current || getPayloadRef.current();
+      const how = await exportSyncFile(payload);
+      const now = new Date().toISOString();
+      const meta = loadFileSyncMeta();
+      saveFileSyncMeta({ ...meta, fileName: DEFAULT_SYNC_FILENAME, lastSyncedAt: now });
+      pendingMergedRef.current = null;
+      setState((prev) => ({
+        ...prev,
+        fileName: DEFAULT_SYNC_FILENAME,
+        lastSyncedAt: now,
+        status: 'synced',
+        error: null,
+        hasPendingExport: false,
+        notice:
+          how === 'shared'
+            ? 'Guarda el archivo en Google Drive sustituyendo el anterior (o en la carpeta de Drive que uses) para que los demás dispositivos lo recojan.'
+            : 'Archivo descargado. Súbelo a Google Drive sustituyendo el anterior para que los demás dispositivos lo recojan.',
+      }));
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : '';
+      if (!/cancel|abort/i.test(msg)) {
+        setState((prev) => ({
+          ...prev,
+          status: 'error',
+          error: msg || 'No se pudo exportar el archivo.',
+        }));
+      }
+    }
+  }, []);
+
   const createFile = useCallback(async () => {
-    setState((prev) => ({ ...prev, error: null }));
+    if (!canLinkSyncFileDirectly()) {
+      await exportFile();
+      return;
+    }
+    setState((prev) => ({ ...prev, error: null, notice: null }));
     try {
       const res = await createNewSyncFile(getPayloadRef.current());
       const now = new Date().toISOString();
@@ -162,7 +238,7 @@ export function useDriveFileSync({
         }));
       }
     }
-  }, []);
+  }, [exportFile]);
 
   const syncNow = useCallback(async () => {
     await runSync();
@@ -236,5 +312,6 @@ export function useDriveFileSync({
     syncNow,
     unlink,
     setAutoSync,
+    exportFile,
   };
 }

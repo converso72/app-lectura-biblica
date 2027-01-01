@@ -3549,3 +3549,22 @@ button {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+
+/* TTS (lectura en voz alta) */
+.tts-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.reader-controls-bar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.verse-paragraph.is-speaking {
+  background-color: rgba(245, 191, 66, 0.28);
+  border-radius: 8px;
+}
+.theme-night .verse-paragraph.is-speaking {
+  background-color: rgba(250, 204, 21, 0.22);
+}
