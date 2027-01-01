@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
-  base: '/app-lectura-biblica/',
+  base: process.env.GITHUB_PAGES ? '/app-lectura-biblica/' : '/',
   plugins: [
     react(),
     VitePWA({
@@ -16,9 +16,9 @@ export default defineConfig({
         theme_color: '#FAF7F2',
         background_color: '#FAF7F2',
         display: 'standalone',
-        orientation: 'portrait',
-        start_url: '/app-lectura-biblica/',
-        scope: '/app-lectura-biblica/',
+        orientation: 'any',
+        start_url: process.env.GITHUB_PAGES ? '/app-lectura-biblica/' : '/',
+        scope: process.env.GITHUB_PAGES ? '/app-lectura-biblica/' : '/',
         icons: [
           {
             src: 'icon.svg',
