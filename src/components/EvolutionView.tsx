@@ -1,8 +1,27 @@
-import React from 'react';
-import { Award, Flame, BookMarked, Calendar } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  Award,
+  BookMarked,
+  Calendar,
+  Download,
+  FileSpreadsheet,
+  FileText,
+  Flame,
+  Share2,
+  X,
+} from 'lucide-react';
 import { ProgressMap, ReadingDay } from '../types';
 import { getDayCompletionStats } from '../hooks/useReadingStore';
 import { formatShortDate, getCalendarDateForPlanDay } from '../utils/datePlan';
+import {
+  buildProgressCsvReport,
+  buildProgressTextReport,
+} from '../utils/progressReport';
+import { shareText } from '../utils/shareUtils';
+import {
+  isNativeAndroidMedia,
+  shareReportFileNative,
+} from '../utils/nativeMedia';
 
 interface EvolutionViewProps {
   plan: ReadingDay[];
@@ -31,6 +50,16 @@ interface EvolutionViewProps {
 
 const MONTH_LENGTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
+function downloadTextWeb(content: string, fileName: string, mimeType: string) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export const EvolutionView: React.FC<EvolutionViewProps> = ({
   plan,
   planName,
@@ -40,10 +69,102 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({
   stats,
   onJumpToDay,
 }) => {
+  const [showExportModal, setShowExportModal] = useState(false);
+  const [includeAllDays, setIncludeAllDays] = useState(false);
+  const [exportFeedback, setExportFeedback] = useState<string | null>(null);
+
   const radius = 52;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset =
     circumference - (Math.min(100, stats.percentYear) / 100) * circumference;
+
+  const todaySlug = new Date().toISOString().slice(0, 10);
+  const safePlanSlug = planName
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\w\d]+/g, '_')
+    .toLowerCase()
+    .slice(0, 28);
+
+  const handleExportTxt = async () => {
+    const content = buildProgressTextReport({
+      plan,
+      planName,
+      progress,
+      todayPlanDay,
+      startDate,
+      stats,
+      includeAllDays,
+    });
+    const fileName = `informe_${safePlanSlug}_${todaySlug}.txt`;
+
+    try {
+      if (isNativeAndroidMedia()) {
+        await shareReportFileNative(
+          content,
+          fileName,
+          'text/plain',
+          `Informe de lectura · ${planName}`
+        );
+        setExportFeedback('Elige dónde guardar o enviar tu informe (.txt).');
+      } else {
+        downloadTextWeb(content, fileName, 'text/plain;charset=utf-8');
+        setExportFeedback('Informe descargado (.txt).');
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : '';
+      setExportFeedback(msg || 'No se pudo exportar el informe.');
+    }
+  };
+
+  const handleExportCsv = async () => {
+    const content = buildProgressCsvReport({
+      plan,
+      progress,
+      startDate,
+    });
+    const fileName = `informe_${safePlanSlug}_${todaySlug}.csv`;
+
+    try {
+      if (isNativeAndroidMedia()) {
+        await shareReportFileNative(
+          content,
+          fileName,
+          'text/csv',
+          `Informe CSV · ${planName}`
+        );
+        setExportFeedback('Elige dónde guardar o enviar tu tabla (.csv).');
+      } else {
+        downloadTextWeb(content, fileName, 'text/csv;charset=utf-8');
+        setExportFeedback('Tabla CSV descargada (lista para Excel / Sheets).');
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : '';
+      setExportFeedback(msg || 'No se pudo exportar el CSV.');
+    }
+  };
+
+  const handleShareTextSummary = async () => {
+    const content = buildProgressTextReport({
+      plan,
+      planName,
+      progress,
+      todayPlanDay,
+      startDate,
+      stats,
+      includeAllDays,
+    });
+    try {
+      const res = await shareText(`Progreso · ${planName}`, content);
+      setExportFeedback(
+        res === 'copied'
+          ? 'Informe copiado al portapapeles.'
+          : 'Informe listo para compartir.'
+      );
+    } catch {
+      setExportFeedback('No se pudo compartir el informe.');
+    }
+  };
 
   const months: { index: number; label: string; days: ReadingDay[] }[] = [];
   if (plan.length === 365) {
@@ -107,9 +228,23 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({
 
   return (
     <div className="view-container">
-      <header className="evo-header">
-        <span className="day-eyebrow">EVOLUCIÓN DEL PLAN</span>
-        <h1 className="evo-title">{planName}</h1>
+      <header className="evo-header evo-header-with-action">
+        <div>
+          <span className="day-eyebrow">EVOLUCIÓN DEL PLAN</span>
+          <h1 className="evo-title">{planName}</h1>
+        </div>
+
+        <button
+          type="button"
+          className="evo-export-btn"
+          onClick={() => {
+            setExportFeedback(null);
+            setShowExportModal(true);
+          }}
+        >
+          <Download size={15} />
+          <span>Exportar informe</span>
+        </button>
       </header>
 
       {/* Hero Ring Card */}
@@ -257,6 +392,80 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({
           ))}
         </div>
       </section>
+
+      {/* Export Reading Progress Report Modal */}
+      {showExportModal && (
+        <div
+          className="reader-modal-backdrop"
+          onClick={() => setShowExportModal(false)}
+        >
+          <div
+            className="reader-modal-sheet"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="reader-modal-header">
+              <div>
+                <span className="reader-section-label">EXPORTAR INFORME</span>
+                <h3 className="reader-modal-title">{planName}</h3>
+              </div>
+              <button
+                type="button"
+                className="reader-icon-btn"
+                aria-label="Cerrar"
+                onClick={() => setShowExportModal(false)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <p className="setting-desc" style={{ margin: 0 }}>
+              Genera un informe detallado con tu avance general, racha, resumen por sección y el estado día a día de lo que has leído y lo que te falta.
+            </p>
+
+            <label className="gdrive-toggle-row">
+              <input
+                type="checkbox"
+                checked={includeAllDays}
+                onChange={(e) => setIncludeAllDays(e.target.checked)}
+              />
+              <span>
+                Incluir también los días futuros (plan completo de {stats.totalDays} días)
+              </span>
+            </label>
+
+            <div className="gdrive-file-actions">
+              <button
+                type="button"
+                className="proposal-approve-btn"
+                onClick={() => void handleShareTextSummary()}
+              >
+                <Share2 size={16} />
+                <span>Compartir resumen (texto / WhatsApp)</span>
+              </button>
+
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => void handleExportTxt()}
+              >
+                <FileText size={16} />
+                <span>Exportar informe (.txt)</span>
+              </button>
+
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => void handleExportCsv()}
+              >
+                <FileSpreadsheet size={16} />
+                <span>Exportar tabla Excel / Sheets (.csv)</span>
+              </button>
+            </div>
+
+            {exportFeedback && <p className="status-feedback">{exportFeedback}</p>}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

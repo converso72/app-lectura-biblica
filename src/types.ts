@@ -24,6 +24,7 @@ export interface ReadingPlan {
   createdAt: string;
   isBuiltIn?: boolean;
   provider?: AIProviderId;
+  sectionLabels?: Partial<Record<SectionKey, string>>;
   days: ReadingDay[];
 }
 
@@ -50,6 +51,7 @@ export interface AppSettings {
   activePlanId: string;
   aiProvider: AIProviderId;
   aiKeys: Partial<Record<AIProviderId, string>>;
+  showCommentary?: boolean;
 }
 
 export interface ChapterRef {
@@ -77,4 +79,86 @@ export interface ReaderTarget {
   sectionTitle: string;
   passageRef: string;
   initialChapterIndex?: number;
+  freeReading?: boolean;
+  initialVerse?: number;
+}
+
+export type GoogleDriveSyncStatus =
+  | 'disconnected'
+  | 'idle'
+  | 'syncing'
+  | 'synced'
+  | 'error';
+
+export interface GoogleDriveSyncState {
+  connected: boolean;
+  email?: string;
+  displayName?: string;
+  clientId: string;
+  autoSync: boolean;
+  lastSyncedAt?: string;
+  status: GoogleDriveSyncStatus;
+  error?: string | null;
+}
+
+/** Maps planId -> day -> chapterKey -> epoch ms when chapter was last toggled */
+export type SyncChapterTimestamps = Record<
+  string,
+  Record<number, Record<string, number>>
+>;
+
+export interface SyncableSettings {
+  startDate: string;
+  version: BibleVersion;
+  readerTheme: ReaderTheme;
+  fontSize: number;
+  activePlanId: string;
+  aiProvider: AIProviderId;
+  updatedAt?: string;
+}
+
+export type HighlightColor = 'yellow' | 'green' | 'blue' | 'pink' | 'orange';
+
+export interface VerseHighlight {
+  /** null acts as a tombstone so deletions sync across devices */
+  color: HighlightColor | null;
+  updatedAt: number; // epoch ms
+  reference?: string; // e.g. "Juan 3:16"
+}
+
+export interface VerseNote {
+  text: string;
+  updatedAt: number; // epoch ms
+  deleted?: boolean; // tombstone for multi-device sync
+  reference?: string; // e.g. "Juan 3:16"
+  verseText?: string; // snippet preview for lists/backups
+}
+
+/** Key format: `${bookId}-${chapter}:${verse}` */
+export type HighlightsMap = Record<string, VerseHighlight>;
+export type NotesMap = Record<string, VerseNote>;
+
+export interface CommentaryEntry {
+  id: string;
+  verseKey: string;
+  bookId: number;
+  chapter: number;
+  startVerse: number;
+  endVerse: number;
+  reference: string;
+  title: string;
+  source: string;
+  text: string;
+}
+
+export interface CloudSyncPayload {
+  schemaVersion: 1;
+  updatedAt: string;
+  deviceId: string;
+  progressByPlan: ProgressByPlan;
+  chapterUpdatedAt: SyncChapterTimestamps;
+  customPlans: ReadingPlan[];
+  settings: SyncableSettings;
+  highlights?: HighlightsMap;
+  notes?: NotesMap;
 }

@@ -32,6 +32,7 @@ interface DailyViewProps {
   dayData: ReadingDay;
   totalDays: number;
   activePlanName: string;
+  sectionLabels?: Partial<Record<SectionKey, string>>;
   todayPlanDay: number;
   startDate: string;
   version: BibleVersion;
@@ -57,6 +58,7 @@ export const DailyView: React.FC<DailyViewProps> = ({
   dayData,
   totalDays,
   activePlanName,
+  sectionLabels,
   todayPlanDay,
   startDate,
   version,
@@ -72,6 +74,9 @@ export const DailyView: React.FC<DailyViewProps> = ({
 }) => {
   const [showPending, setShowPending] = useState(true);
 
+  const labelFor = (key: SectionKey) =>
+    sectionLabels?.[key] || SECTION_LABELS[key];
+
   const calendarDate = getCalendarDateForPlanDay(startDate, dayData.day);
   const { read: readChapters, total: totalDayChapters, isComplete: allDone } =
     useMemo(() => getDayCompletionStats(dayData, dayProgress), [dayData, dayProgress]);
@@ -85,25 +90,25 @@ export const DailyView: React.FC<DailyViewProps> = ({
   const blocks: BlockConfig[] = [
     {
       key: 'at' as SectionKey,
-      label: 'Antiguo Testamento',
+      label: labelFor('at'),
       passage: dayData.at,
       accentClass: 'tag-at',
     },
     {
       key: 'nt' as SectionKey,
-      label: 'Nuevo Testamento',
+      label: labelFor('nt'),
       passage: dayData.nt,
       accentClass: 'tag-nt',
     },
     {
       key: 'psalm' as SectionKey,
-      label: 'Salmo del día',
+      label: labelFor('psalm'),
       passage: dayData.psalm,
       accentClass: 'tag-psalm',
     },
     {
       key: 'proverb' as SectionKey,
-      label: 'Proverbio del día',
+      label: labelFor('proverb'),
       passage: dayData.proverb,
       accentClass: 'tag-proverb',
     },
