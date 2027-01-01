@@ -10,6 +10,9 @@
   <a href="https://github.com/converso72/app-lectura-biblica/releases/latest">
     <img src="https://img.shields.io/badge/Descargar%20APK-Android%20(v1.5.7)-1B4332?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK Android" />
   </a>
+  <a href="https://converso72.github.io/app-lectura-biblica/">
+    <img src="https://img.shields.io/badge/Abrir%20Versi%C3%B3n%20Web-iPad%20%7C%20Tablet%20%7C%20PC-1E6091?style=for-the-badge&logo=safari&logoColor=white" alt="Abrir versión Web para iPad, tablet o PC" />
+  </a>
   <a href="docs/MANUAL.md">
     <img src="https://img.shields.io/badge/Manual%20de%20Usuario-Gu%C3%ADa%20con%20capturas-B4802A?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Manual de Usuario" />
   </a>
@@ -103,6 +106,12 @@ No necesitas iniciar sesión en GitHub ni descomprimir ningún `.zip`:
 3. Si Android te pide permiso la primera vez, activa **«Permitir desde esta fuente»** y pulsa **Instalar**.
    *(Si aparece el aviso de Google Play Protect por ser una app fuera de la tienda, pulsa **«Más detalles» → «Instalar de todas formas»**.)*
 4. **Futuras actualizaciones:** ya no tendrás que repetir este proceso. Ve a **Ajustes → Buscar actualización en GitHub → Actualizar** y se instalará encima conservando todos tus datos.
+
+### Opción 2: Versión Web / iPad / iPhone / PC (sin instalar nada)
+Abre **[https://converso72.github.io/app-lectura-biblica/](https://converso72.github.io/app-lectura-biblica/)** desde cualquier navegador (Safari, Chrome, Edge, Firefox).
+
+- **En iPad o iPhone:** pulsa el botón **Compartir → Añadir a pantalla de inicio** para usarla como una app a pantalla completa.
+- **En ordenador:** puedes instalarla como aplicación web (PWA) desde el icono de la barra de direcciones.
 
 > **¿Necesitas ayuda paso a paso?** Consulta el **[📘 Manual de Usuario ilustrado con capturas](docs/MANUAL.md)**.
 

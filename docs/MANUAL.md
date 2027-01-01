@@ -3,7 +3,7 @@
 Bienvenido a **Biblia 365**, tu aplicación gratuita para leer, escuchar, subrayar y estudiar la Biblia cada día en **smartphone Android, tablet Android y navegador (PWA)**.
 
 > **¿Todavía no la tienes instalada?**
-> **[⬇️ Descargar último APK para Android](https://github.com/converso72/app-lectura-biblica/releases/latest)**
+> **[⬇️ Descargar último APK para Android](https://github.com/converso72/app-lectura-biblica/releases/latest)** · **[🌐 Abrir versión Web (iPad, tablet, PC o iPhone)](https://converso72.github.io/app-lectura-biblica/)**
 
 ---
 
