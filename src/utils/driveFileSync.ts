@@ -120,7 +120,9 @@ export async function importAndMergeSyncFile(
   const file = await new Promise<File>((resolve, reject) => {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = 'application/json,.json';
+    // No `accept` filter: on iPad/iPhone the Files picker greys out Drive
+    // JSON files whose MIME/UTI does not match, even though they are valid.
+    // The content is validated after reading instead.
     input.style.display = 'none';
     input.onchange = () => {
       const f = input.files?.[0];
@@ -135,10 +137,10 @@ export async function importAndMergeSyncFile(
     document.body.appendChild(input);
     input.click();
   });
-  const remotePayload = parseRemotePayload(await file.text());
+  const remotePayload = parseRemotePayload(await file.text(), localPayload.settings?.activePlanId);
   if (!remotePayload) {
     throw new Error(
-      'Ese archivo no es un archivo de sincronización válido (biblia365-sync.json).'
+      `«${file.name}» no contiene datos de sincronización ni de respaldo de la app. Elige biblia365-sync.json o un respaldo exportado (lectura-biblica-respaldo-….json).`
     );
   }
   return { name: file.name, mergedPayload: mergeSyncPayloads(localPayload, remotePayload) };
@@ -256,13 +258,62 @@ export async function unlinkSyncFile(): Promise<void> {
   webFileHandle = null;
 }
 
-export function parseRemotePayload(raw: string): CloudSyncPayload | null {
-  const trimmed = (raw || '').trim();
+export function parseRemotePayload(
+  raw: string,
+  fallbackPlanId?: string
+): CloudSyncPayload | null {
+  const trimmed = (raw || '').replace(/^\uFEFF/, '').trim();
   if (!trimmed) return null;
   try {
-    const parsed = JSON.parse(trimmed) as Partial<CloudSyncPayload>;
-    if (parsed && typeof parsed === 'object' && 'progressByPlan' in parsed) {
-      return parsed as CloudSyncPayload;
+    const parsed = JSON.parse(trimmed) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== 'object') return null;
+    // Wrapped payloads some exporters produce
+    const inner = (parsed.payload || parsed.data || parsed.sync) as
+      | Record<string, unknown>
+      | undefined;
+    const obj =
+      inner && typeof inner === 'object' && ('progressByPlan' in inner || 'progress' in inner)
+        ? inner
+        : parsed;
+
+    // 1) Sync file (biblia365-sync.json), created on Android or web
+    if (obj.progressByPlan && typeof obj.progressByPlan === 'object') {
+      return obj as unknown as CloudSyncPayload;
+    }
+
+    // 2) Backup export (lectura-biblica-respaldo-….json, version 3):
+    //    { version, exportedAt, activePlanId, settings, progress, highlights, notes, customPlans }
+    if (obj.progress && typeof obj.progress === 'object') {
+      const settings = (obj.settings || {}) as Record<string, unknown>;
+      const planId =
+        (typeof obj.activePlanId === 'string' && obj.activePlanId) ||
+        (typeof settings.activePlanId === 'string' && settings.activePlanId) ||
+        fallbackPlanId ||
+        'julio-martinez';
+      return {
+        schemaVersion: 1,
+        updatedAt:
+          (typeof obj.exportedAt === 'string' && obj.exportedAt) ||
+          new Date().toISOString(),
+        deviceId: 'backup-import',
+        progressByPlan: { [planId]: obj.progress as CloudSyncPayload['progressByPlan'][string] },
+        chapterUpdatedAt: {},
+        customPlans: Array.isArray(obj.customPlans)
+          ? (obj.customPlans as CloudSyncPayload['customPlans'])
+          : [],
+        settings: {
+          startDate: (settings.startDate as string) || new Date().toISOString().slice(0, 10),
+          version: (settings.version as CloudSyncPayload['settings']['version']) || 'RV1960',
+          readerTheme: (settings.readerTheme as CloudSyncPayload['settings']['readerTheme']) || 'paper',
+          fontSize: (settings.fontSize as number) || 18,
+          activePlanId: planId,
+          aiProvider: (settings.aiProvider as CloudSyncPayload['settings']['aiProvider']) || 'gemini',
+          updatedAt:
+            (typeof obj.exportedAt === 'string' && obj.exportedAt) || undefined,
+        },
+        highlights: (obj.highlights || {}) as CloudSyncPayload['highlights'],
+        notes: (obj.notes || {}) as CloudSyncPayload['notes'],
+      };
     }
     return null;
   } catch {

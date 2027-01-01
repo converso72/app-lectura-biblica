@@ -231,9 +231,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result));
-        if (parsed && typeof parsed.progress === 'object') {
-          onImportProgress(parsed.progress, parsed.settings, {
+        const parsed = JSON.parse(String(reader.result).replace(/^\uFEFF/, ''));
+        const progressFromSync =
+          parsed && typeof parsed.progressByPlan === 'object'
+            ? parsed.progressByPlan[
+                parsed.settings?.activePlanId || activePlan.id
+              ] || parsed.progressByPlan[activePlan.id]
+            : undefined;
+        const progress =
+          parsed && typeof parsed.progress === 'object'
+            ? parsed.progress
+            : progressFromSync;
+        if (progress && typeof progress === 'object') {
+          onImportProgress(progress, parsed.settings, {
             highlights: parsed.highlights,
             notes: parsed.notes,
             customPlans: parsed.customPlans,
@@ -1232,7 +1242,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <input
             ref={fileInputRef}
             type="file"
-            accept="application/json"
             style={{ display: 'none' }}
             onChange={handleImport}
           />
