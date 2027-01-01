@@ -77,7 +77,71 @@ let webFileHandle: WebFileHandle | null = null;
 export function supportsWebFilePicker(): boolean {
   if (typeof window === 'undefined') return false;
   const w = window as WindowWithFS;
-  return typeof w.showOpenFilePicker === 'function';
+  return typeof w.showOpenFilePicker === 'function' && typeof w.showSaveFilePicker === 'function';
+}
+
+/** True when the browser can keep a live handle to the Drive file (Android app, Chrome/Edge).
+ *  Safari on iPad/iPhone cannot: it uses the manual import/export flow below. */
+export function canLinkSyncFileDirectly(): boolean {
+  return isNativeAndroidFileSync() || supportsWebFilePicker();
+}
+
+/* ============================================================================
+ * Manual file sync (Safari iPad/iPhone, Firefox): import -> merge -> export.
+ * The file lives in Google Drive; the user picks it from the Drive/Files app
+ * and saves the merged copy back over it via the share sheet or download.
+ * ============================================================================ */
+
+export async function exportSyncFile(payload: CloudSyncPayload): Promise<'shared' | 'downloaded'> {
+  const content = JSON.stringify(payload, null, 2);
+  const file = new File([content], DEFAULT_SYNC_FILENAME, { type: 'application/json' });
+  const nav = navigator as Navigator & {
+    canShare?: (data: { files: File[] }) => boolean;
+    share?: (data: { files: File[]; title?: string }) => Promise<void>;
+  };
+  if (nav.canShare && nav.share && nav.canShare({ files: [file] })) {
+    await nav.share({ files: [file], title: DEFAULT_SYNC_FILENAME });
+    return 'shared';
+  }
+  const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = DEFAULT_SYNC_FILENAME;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  return 'downloaded';
+}
+
+export async function importAndMergeSyncFile(
+  localPayload: CloudSyncPayload
+): Promise<{ name: string; mergedPayload: CloudSyncPayload }> {
+  const file = await new Promise<File>((resolve, reject) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'application/json,.json';
+    input.style.display = 'none';
+    input.onchange = () => {
+      const f = input.files?.[0];
+      input.remove();
+      if (f) resolve(f);
+      else reject(new Error('cancelled'));
+    };
+    input.oncancel = () => {
+      input.remove();
+      reject(new Error('cancelled'));
+    };
+    document.body.appendChild(input);
+    input.click();
+  });
+  const remotePayload = parseRemotePayload(await file.text());
+  if (!remotePayload) {
+    throw new Error(
+      'Ese archivo no es un archivo de sincronización válido (biblia365-sync.json).'
+    );
+  }
+  return { name: file.name, mergedPayload: mergeSyncPayloads(localPayload, remotePayload) };
 }
 
 export async function getLinkedSyncFile(): Promise<{

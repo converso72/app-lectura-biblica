@@ -18,9 +18,7 @@ import {
   Plus,
   RefreshCw,
   Share2,
-  SkipBack,
-  SkipForward,
-  SlidersHorizontal,
+  Square,
   StickyNote,
   Trash2,
   Volume2,
@@ -48,18 +46,6 @@ import {
   getVerseStartCommentaries,
 } from '../utils/commentaryLoader';
 import { BIBLE_BOOKS } from '../utils/bibleCatalog';
-import {
-  getTtsVoices,
-  isNativeTts,
-  loadTtsPrefs,
-  openDeviceTtsSettings,
-  saveTtsPrefs,
-  speakText,
-  stopTts,
-  TTS_RATES,
-  TtsPrefs,
-  TtsVoice,
-} from '../utils/ttsService';
 import { saveLastBiblePosition } from './BibleBrowserView';
 import { VerseShareModal } from './VerseShareModal';
 
@@ -77,6 +63,26 @@ export const HIGHLIGHT_COLORS: {
 
 export function makeVerseKey(bookId: number, chapter: number, verse: number): string {
   return `${bookId}-${chapter}:${verse}`;
+}
+
+function currentChapterKeyForTts(
+  activeIndex: number,
+  chapters: { key: string }[]
+): string {
+  return chapters[activeIndex]?.key || '';
+}
+
+function pickSpanishVoice(): SpeechSynthesisVoice | null {
+  try {
+    const voices = window.speechSynthesis.getVoices();
+    return (
+      voices.find((v) => /^es[-_]ES/i.test(v.lang)) ||
+      voices.find((v) => /^es/i.test(v.lang)) ||
+      null
+    );
+  } catch {
+    return null;
+  }
 }
 
 interface BibleReaderProps {
@@ -152,6 +158,28 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
     entries: CommentaryEntry[];
   } | null>(null);
 
+  // Text-to-speech (Web Speech API; works on iPad/iPhone Safari, Android and desktop)
+  const [ttsState, setTtsState] = useState<'idle' | 'playing' | 'paused'>('idle');
+  const [speakingVerse, setSpeakingVerse] = useState<number | null>(null);
+  const [ttsError, setTtsError] = useState<string | null>(null);
+  const ttsQueueRef = useRef<{ index: number; cancelled: boolean }>({ index: 0, cancelled: false });
+
+  const stopTts = React.useCallback(() => {
+    ttsQueueRef.current.cancelled = true;
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setTtsState('idle');
+    setSpeakingVerse(null);
+  }, []);
+
+  // Stop narration when changing chapter/version or closing the reader
+  useEffect(() => {
+    stopTts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentChapterKeyForTts(activeIndex, chapters), version]);
+  useEffect(() => () => stopTts(), [stopTts]);
+
   const currentChapter = chapters[activeIndex] || chapters[0];
   const isCurrentDone = currentChapter ? Boolean(dayProgress[currentChapter.key]) : false;
 
@@ -179,138 +207,6 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
   const isFreeReading = Boolean(target.freeReading);
   const [flashVerse, setFlashVerse] = useState<number | null>(null);
 
-  // Audio / Text-to-Speech (TTS) state
-  const [ttsPrefs, setTtsPrefs] = useState<TtsPrefs>(() => loadTtsPrefs());
-  const [ttsVoices, setTtsVoices] = useState<TtsVoice[]>([]);
-  const [ttsActive, setTtsActive] = useState(false);
-  const [ttsPlaying, setTtsPlaying] = useState(false);
-  const [ttsVerseIdx, setTtsVerseIdx] = useState<number | null>(null);
-  const [showTtsSettings, setShowTtsSettings] = useState(false);
-  const [ttsError, setTtsError] = useState<string | null>(null);
-  const ttsCancelRef = useRef<(() => void) | null>(null);
-  const autoResumeTtsRef = useRef(false);
-  const ttsStateRef = useRef({
-    verses,
-    ttsPrefs,
-    isFreeReading,
-    activeIndex,
-    chaptersLen: chapters.length,
-    adjacentNext: null as { bookId: number; bookName: string; chapter: number } | null,
-    onNavigateFreeChapter,
-  });
-
-  const stopTtsPlayback = (closeBar = false) => {
-    ttsCancelRef.current?.();
-    ttsCancelRef.current = null;
-    autoResumeTtsRef.current = false;
-    void stopTts();
-    setTtsPlaying(false);
-    if (closeBar) {
-      setTtsActive(false);
-      setTtsVerseIdx(null);
-      setShowTtsSettings(false);
-      setTtsError(null);
-    }
-  };
-
-  const updateTtsPrefs = (patch: Partial<TtsPrefs>) => {
-    setTtsPrefs((prev) => {
-      const next = { ...prev, ...patch };
-      saveTtsPrefs(next);
-      return next;
-    });
-  };
-
-  const playVerseAt = (
-    idx: number,
-    overridePrefs?: TtsPrefs
-  ) => {
-    const st = ttsStateRef.current;
-    if (idx < 0 || idx >= st.verses.length) {
-      setTtsPlaying(false);
-      return;
-    }
-    const verseObj = st.verses[idx];
-    const prefsToUse = overridePrefs || st.ttsPrefs;
-
-    ttsCancelRef.current?.();
-    ttsCancelRef.current = null;
-    setTtsActive(true);
-    setTtsPlaying(true);
-    setTtsVerseIdx(idx);
-    setTtsError(null);
-
-    const el = document.getElementById(`reader-v-${verseObj.verse}`);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    const prefix = idx === 0 && currentChapter ? `${currentChapter.label}. ` : '';
-    const cancel = speakText(`${prefix}${verseObj.text}`, {
-      rate: prefsToUse.rate,
-      voiceId: prefsToUse.voiceId || undefined,
-      onDone: () => {
-        const latest = ttsStateRef.current;
-        if (idx + 1 < latest.verses.length) {
-          playVerseAt(idx + 1, prefsToUse);
-        } else if (latest.ttsPrefs.autoNextChapter) {
-          if (latest.isFreeReading && latest.adjacentNext && latest.onNavigateFreeChapter) {
-            autoResumeTtsRef.current = true;
-            latest.onNavigateFreeChapter(
-              latest.adjacentNext.bookId,
-              latest.adjacentNext.bookName,
-              latest.adjacentNext.chapter
-            );
-          } else if (!latest.isFreeReading && latest.activeIndex < latest.chaptersLen - 1) {
-            autoResumeTtsRef.current = true;
-            setActiveIndex((i) => Math.min(latest.chaptersLen - 1, i + 1));
-          } else {
-            setTtsPlaying(false);
-          }
-        } else {
-          setTtsPlaying(false);
-        }
-      },
-      onError: (msg) => {
-        setTtsPlaying(false);
-        setTtsError(msg);
-      },
-    });
-    ttsCancelRef.current = cancel;
-  };
-
-  const handleToggleListenButton = () => {
-    if (ttsActive && ttsPlaying) {
-      stopTtsPlayback(false);
-    } else if (ttsActive && ttsVerseIdx !== null && ttsVerseIdx < verses.length) {
-      playVerseAt(ttsVerseIdx);
-    } else if (verses.length > 0) {
-      playVerseAt(0);
-    }
-  };
-
-  const handleCycleTtsRate = () => {
-    const idx = TTS_RATES.indexOf(ttsPrefs.rate as (typeof TTS_RATES)[number]);
-    const nextRate = TTS_RATES[(idx + 1) % TTS_RATES.length];
-    const nextPrefs = { ...ttsPrefs, rate: nextRate };
-    updateTtsPrefs({ rate: nextRate });
-    if (ttsPlaying && ttsVerseIdx !== null) {
-      playVerseAt(ttsVerseIdx, nextPrefs);
-    }
-  };
-
-  useEffect(() => {
-    void getTtsVoices().then(setTtsVoices);
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      ttsCancelRef.current?.();
-      ttsCancelRef.current = null;
-      void stopTts();
-    };
-  }, []);
-
   const adjacentFreeChapters = useMemo(() => {
     if (!isFreeReading || !currentChapter) {
       return { prev: null, next: null };
@@ -337,36 +233,6 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
 
     return { prev, next };
   }, [isFreeReading, currentChapter]);
-
-  ttsStateRef.current = {
-    verses,
-    ttsPrefs,
-    isFreeReading,
-    activeIndex,
-    chaptersLen: chapters.length,
-    adjacentNext: adjacentFreeChapters.next,
-    onNavigateFreeChapter,
-  };
-
-  useEffect(() => {
-    if (!loading && !error && verses.length > 0 && autoResumeTtsRef.current) {
-      autoResumeTtsRef.current = false;
-      const timer = setTimeout(() => {
-        playVerseAt(0);
-      }, 250);
-      return () => clearTimeout(timer);
-    }
-  }, [loading, error, verses, currentChapter?.key]);
-
-  useEffect(() => {
-    if (!autoResumeTtsRef.current) {
-      ttsCancelRef.current?.();
-      ttsCancelRef.current = null;
-      void stopTts();
-      setTtsPlaying(false);
-      setTtsVerseIdx(null);
-    }
-  }, [currentChapter?.key]);
 
   useEffect(() => {
     if (isFreeReading && currentChapter) {
@@ -526,6 +392,80 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
     }
   };
 
+  const speakFromVerse = (startIndex: number) => {
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      setTtsError('Este navegador no tiene lectura en voz alta (TTS).');
+      return;
+    }
+    setTtsError(null);
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const queue = { index: startIndex, cancelled: false };
+    ttsQueueRef.current = queue;
+    setTtsState('playing');
+
+    const speakNext = () => {
+      if (queue.cancelled) return;
+      if (queue.index >= verses.length) {
+        setTtsState('idle');
+        setSpeakingVerse(null);
+        return;
+      }
+      const verse = verses[queue.index];
+      setSpeakingVerse(verse.verse);
+      document
+        .getElementById(`reader-v-${verse.verse}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // One utterance per verse: long utterances are cut off on iOS Safari.
+      const utterance = new SpeechSynthesisUtterance(verse.text);
+      utterance.lang = 'es-ES';
+      const voice = pickSpanishVoice();
+      if (voice) utterance.voice = voice;
+      utterance.rate = 0.98;
+      utterance.onend = () => {
+        if (queue.cancelled) return;
+        queue.index += 1;
+        speakNext();
+      };
+      utterance.onerror = (event) => {
+        if (queue.cancelled) return;
+        if (event.error === 'canceled' || event.error === 'interrupted') return;
+        queue.index += 1;
+        speakNext();
+      };
+      synth.speak(utterance);
+    };
+
+    // Chapter title first, then the verses (all inside the tap handler, as iOS requires)
+    if (startIndex === 0 && currentChapter) {
+      const title = new SpeechSynthesisUtterance(currentChapter.label);
+      title.lang = 'es-ES';
+      const voice = pickSpanishVoice();
+      if (voice) title.voice = voice;
+      title.onend = () => speakNext();
+      title.onerror = () => speakNext();
+      synth.speak(title);
+    } else {
+      speakNext();
+    }
+  };
+
+  const toggleTts = () => {
+    if (!('speechSynthesis' in window)) {
+      setTtsError('Este navegador no tiene lectura en voz alta (TTS).');
+      return;
+    }
+    if (ttsState === 'playing') {
+      window.speechSynthesis.pause();
+      setTtsState('paused');
+    } else if (ttsState === 'paused') {
+      window.speechSynthesis.resume();
+      setTtsState('playing');
+    } else if (verses.length > 0) {
+      speakFromVerse(0);
+    }
+  };
+
   return (
     <div
       className={`reader-overlay theme-${theme} ${
@@ -615,19 +555,6 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
 
           <button
             type="button"
-            className={`reader-annotations-btn reader-listen-btn ${
-              ttsActive && ttsPlaying ? 'is-active' : ''
-            }`}
-            aria-label={ttsActive && ttsPlaying ? 'Pausar lectura en voz alta' : 'Escuchar capítulo'}
-            onClick={handleToggleListenButton}
-            disabled={loading || Boolean(error) || verses.length === 0}
-          >
-            {ttsActive && ttsPlaying ? <Pause size={14} /> : <Volume2 size={14} />}
-            <span>{ttsActive && ttsPlaying ? 'Pausar' : 'Escuchar'}</span>
-          </button>
-
-          <button
-            type="button"
             className={`reader-annotations-btn ${
               chapterAnnotations.length + chapterCommentaries.length > 0 ? 'has-items' : ''
             }`}
@@ -641,6 +568,31 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
                 : ''}
             </span>
           </button>
+
+          <div className="tts-controls">
+            <button
+              type="button"
+              className={`reader-annotations-btn tts-main-btn ${ttsState !== 'idle' ? 'has-items' : ''}`}
+              onClick={toggleTts}
+              disabled={loading || verses.length === 0}
+              aria-label={ttsState === 'playing' ? 'Pausar lectura en voz alta' : 'Escuchar el capítulo (TTS)'}
+              title="Lectura en voz alta (TTS)"
+            >
+              {ttsState === 'playing' ? <Pause size={14} /> : ttsState === 'paused' ? <Play size={14} /> : <Volume2 size={14} />}
+              <span>{ttsState === 'playing' ? 'Pausar' : ttsState === 'paused' ? 'Seguir' : 'Escuchar'}</span>
+            </button>
+            {ttsState !== 'idle' && (
+              <button
+                type="button"
+                className="reader-annotations-btn"
+                onClick={stopTts}
+                aria-label="Detener lectura en voz alta"
+                title="Detener"
+              >
+                <Square size={13} />
+              </button>
+            )}
+          </div>
 
           <div className="theme-dots" role="group" aria-label="Tema de lectura">
             <button
@@ -698,9 +650,10 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
               <h1 className="scripture-chapter-heading">{currentChapter.label}</h1>
               {!loading && !error && (
                 <p className="reader-hl-hint">
-                  Toca cualquier versículo para subrayarlo o añadir una nota.
+                  Toca cualquier versículo para subrayarlo o añadir una nota. Con «Escuchar» se lee el capítulo en voz alta.
                 </p>
               )}
+              {ttsError && <p className="reader-hl-hint">{ttsError}</p>}
             </>
           )}
 
@@ -756,10 +709,6 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
                     : [];
                 const isSelected = selectedVerse?.verse === v.verse;
                 const isFlashed = flashVerse === v.verse;
-                const isSpeaking =
-                  ttsActive &&
-                  ttsVerseIdx !== null &&
-                  verses[ttsVerseIdx]?.verse === v.verse;
 
                 return (
                   <p
@@ -768,7 +717,7 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
                     className={`verse-paragraph verse-interactive ${
                       isSelected ? 'is-selected' : ''
                     } ${isFlashed ? 'is-flash-target' : ''} ${
-                      isSpeaking ? 'is-speaking' : ''
+                      speakingVerse === v.verse ? 'is-speaking' : ''
                     }`}
                     onClick={() =>
                       setSelectedVerse((prev) =>
@@ -1327,140 +1276,6 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
               ))}
             </div>
           </div>
-        </div>
-      )}
-
-      {/* Docked Audio (TTS) Player Bar */}
-      {ttsActive && currentChapter && (
-        <div className="tts-player-bar" role="region" aria-label="Reproductor de voz">
-          <div className="tts-player-main">
-            <div className="tts-player-ref">
-              <Volume2 size={14} />
-              <span>
-                {currentChapter.label}
-                {ttsVerseIdx !== null && verses[ttsVerseIdx]
-                  ? `:${verses[ttsVerseIdx].verse}`
-                  : ''}
-              </span>
-            </div>
-
-            <div className="tts-player-controls">
-              <button
-                type="button"
-                className="tts-ctrl-btn"
-                aria-label="Versículo anterior"
-                disabled={ttsVerseIdx === null || ttsVerseIdx <= 0}
-                onClick={() => {
-                  if (ttsVerseIdx !== null && ttsVerseIdx > 0) {
-                    playVerseAt(ttsVerseIdx - 1);
-                  }
-                }}
-              >
-                <SkipBack size={15} />
-              </button>
-
-              <button
-                type="button"
-                className="tts-ctrl-btn tts-play-btn"
-                aria-label={ttsPlaying ? 'Pausar' : 'Reanudar'}
-                onClick={handleToggleListenButton}
-              >
-                {ttsPlaying ? <Pause size={16} /> : <Play size={16} />}
-              </button>
-
-              <button
-                type="button"
-                className="tts-ctrl-btn"
-                aria-label="Siguiente versículo"
-                disabled={ttsVerseIdx === null || ttsVerseIdx >= verses.length - 1}
-                onClick={() => {
-                  if (ttsVerseIdx !== null && ttsVerseIdx < verses.length - 1) {
-                    playVerseAt(ttsVerseIdx + 1);
-                  }
-                }}
-              >
-                <SkipForward size={15} />
-              </button>
-
-              <button
-                type="button"
-                className="tts-rate-btn"
-                aria-label="Cambiar velocidad de lectura"
-                onClick={handleCycleTtsRate}
-              >
-                {ttsPrefs.rate}×
-              </button>
-
-              <button
-                type="button"
-                className={`tts-ctrl-btn ${showTtsSettings ? 'active' : ''}`}
-                aria-label="Ajustes de voz"
-                onClick={() => setShowTtsSettings((v) => !v)}
-              >
-                <SlidersHorizontal size={15} />
-              </button>
-
-              <button
-                type="button"
-                className="tts-ctrl-btn"
-                aria-label="Cerrar reproductor de voz"
-                onClick={() => stopTtsPlayback(true)}
-              >
-                <X size={16} />
-              </button>
-            </div>
-          </div>
-
-          {ttsError && <p className="tts-error-msg">{ttsError}</p>}
-
-          {showTtsSettings && (
-            <div className="tts-settings-panel">
-              {ttsVoices.length > 0 && (
-                <label className="tts-voice-row">
-                  <span>Voz</span>
-                  <select
-                    value={ttsPrefs.voiceId}
-                    onChange={(e) => {
-                      const voiceId = e.target.value;
-                      const nextPrefs = { ...ttsPrefs, voiceId };
-                      updateTtsPrefs({ voiceId });
-                      if (ttsPlaying && ttsVerseIdx !== null) {
-                        playVerseAt(ttsVerseIdx, nextPrefs);
-                      }
-                    }}
-                  >
-                    <option value="">Voz predeterminada del dispositivo</option>
-                    {ttsVoices.map((v) => (
-                      <option key={v.id} value={v.id}>
-                        {v.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-
-              <label className="tts-auto-row">
-                <input
-                  type="checkbox"
-                  checked={ttsPrefs.autoNextChapter}
-                  onChange={(e) =>
-                    updateTtsPrefs({ autoNextChapter: e.target.checked })
-                  }
-                />
-                <span>Pasar automáticamente al siguiente capítulo</span>
-              </label>
-
-              {isNativeTts() && (
-                <button
-                  type="button"
-                  className="tts-android-settings-btn"
-                  onClick={() => void openDeviceTtsSettings()}
-                >
-                  Abrir ajustes de voz de Android
-                </button>
-              )}
-            </div>
-          )}
         </div>
       )}
 
