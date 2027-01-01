@@ -748,7 +748,11 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
           >
             <div className="reader-modal-header">
               <div>
-                <span className="reader-section-label">SUBRAYADOS Y NOTAS</span>
+                <span className="reader-section-label">
+                  {chapterCommentaries.length > 0
+                    ? 'NOTAS, SUBRAYADOS Y COMENTARIOS'
+                    : 'SUBRAYADOS Y NOTAS'}
+                </span>
                 <h3 className="reader-modal-title">{currentChapter.label}</h3>
               </div>
               <button
@@ -761,12 +765,73 @@ export const BibleReader: React.FC<BibleReaderProps> = ({
               </button>
             </div>
 
-            {chapterAnnotations.length === 0 ? (
+            {chapterAnnotations.length === 0 && chapterCommentaries.length === 0 ? (
               <p className="annotations-empty">
                 Aún no tienes subrayados ni notas en este capítulo. Toca cualquier versículo para añadirlos.
               </p>
             ) : (
               <div className="annotations-list">
+                {chapterCommentaries.length > 0 && (
+                  <>
+                    <div className="annotations-group-label">
+                      <BookText size={13} />
+                      <span>
+                        Comentario Julio Martínez ({chapterCommentaries.length})
+                      </span>
+                    </div>
+                    {chapterCommentaries.map((entry) => {
+                      const matchedVerse = verses.find(
+                        (v) => v.verse === entry.startVerse
+                      );
+                      const previewText = entry.text
+                        .replace(/\s+/g, ' ')
+                        .trim()
+                        .slice(0, 150);
+                      return (
+                        <button
+                          key={entry.id}
+                          type="button"
+                          className="annotation-item annotation-commentary-preview"
+                          onClick={() => {
+                            setShowChapterAnnotations(false);
+                            setActiveCommentary({
+                              verse: matchedVerse || null,
+                              entries: [entry],
+                            });
+                          }}
+                        >
+                          <div className="annotation-item-top">
+                            <span className="annotation-ref">
+                              {entry.reference}
+                            </span>
+                            <span className="annotation-open-hint">
+                              Leer nota →
+                            </span>
+                          </div>
+                          {entry.title && (
+                            <p className="annotation-commentary-title">
+                              {entry.title}
+                            </p>
+                          )}
+                          <p className="annotation-commentary-snippet">
+                            {previewText}
+                            {entry.text.trim().length > 150 ? '…' : ''}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </>
+                )}
+
+                {chapterAnnotations.length > 0 && chapterCommentaries.length > 0 && (
+                  <div className="annotations-group-label">
+                    <StickyNote size={13} />
+                    <span>
+                      Mis subrayados y notas ({chapterAnnotations.length})
+                    </span>
+                  </div>
+                )}
+
                 {chapterAnnotations.map((item) => {
                   const matchedVerse = verses.find((v) => v.verse === item.verseNum);
                   return (
