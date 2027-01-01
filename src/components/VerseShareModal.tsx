@@ -2,6 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Check, Download, ImagePlus, MessageCircle, Share2, X } from 'lucide-react';
 import { BibleVersion } from '../types';
 import { shareOrDownloadImageBlob } from '../utils/shareUtils';
+import {
+  isNativeAndroidMedia,
+  pickGalleryImageNative,
+  saveVersePngNative,
+  shareVerseImageNative,
+} from '../utils/nativeMedia';
 
 export type CelestialThemeId =
   | 'cosmos'
@@ -529,21 +535,50 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
     height,
   ]);
 
+  const loadImageFromDataUrl = (dataUrl: string) => {
+    const img = new window.Image();
+    img.onload = () => {
+      setCustomImg(img);
+      setThemeId('custom');
+      setFeedback('Foto de fondo aplicada.');
+    };
+    img.onerror = () => {
+      setFeedback('No se pudo cargar la foto seleccionada.');
+    };
+    img.src = dataUrl;
+  };
+
+  const handleTriggerGalleryPick = async () => {
+    if (isNativeAndroidMedia()) {
+      try {
+        const dataUrl = await pickGalleryImageNative();
+        loadImageFromDataUrl(dataUrl);
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : '';
+        if (!/cancel/i.test(msg)) {
+          setFeedback(msg || 'No se pudo abrir la galería.');
+        }
+      }
+      return;
+    }
+    fileInputRef.current?.click();
+  };
+
   const handlePickCustomPhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      const img = new window.Image();
-      img.onload = () => {
-        setCustomImg(img);
-        setThemeId('custom');
-        setFeedback('Foto de fondo aplicada.');
-      };
-      img.src = String(reader.result);
+      loadImageFromDataUrl(String(reader.result));
     };
     reader.readAsDataURL(file);
     e.target.value = '';
+  };
+
+  const exportDataUrl = (): string => {
+    const canvas = canvasRef.current;
+    if (!canvas) throw new Error('Canvas no disponible.');
+    return canvas.toDataURL('image/png');
   };
 
   const exportBlob = (): Promise<Blob> =>
@@ -556,6 +591,13 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
       }, 'image/png');
     });
 
+  const safeBaseName = reference
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\w\d]+/g, '_')
+    .toLowerCase();
+  const fileName = `biblia365_${safeBaseName}.png`;
+
   const captionText = [
     `“${verseText.trim()}”`,
     `— ${reference} (${version === 'RV1960' ? 'RVR1960' : 'NTV'})`,
@@ -566,11 +608,24 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
 
   const handleShareWhatsApp = async () => {
     try {
+      if (isNativeAndroidMedia()) {
+        const dataUrl = exportDataUrl();
+        const mode = await shareVerseImageNative(
+          dataUrl,
+          fileName,
+          captionText,
+          'com.whatsapp'
+        );
+        setFeedback(
+          mode === 'chooser'
+            ? 'Elige una app para enviar la imagen.'
+            : 'Abriendo WhatsApp con tu imagen…'
+        );
+        return;
+      }
+
       const blob = await exportBlob();
-      const safeName = reference.replace(/[^\w\d]+/g, '_').toLowerCase();
-      const file = new File([blob], `biblia365_${safeName}.png`, {
-        type: 'image/png',
-      });
+      const file = new File([blob], fileName, { type: 'image/png' });
 
       if (
         typeof navigator !== 'undefined' &&
@@ -587,11 +642,10 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
         return;
       }
 
-      // Fallback: download PNG and open WhatsApp with the verse text ready
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `biblia365_${safeName}.png`;
+      a.download = fileName;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
 
@@ -600,17 +654,23 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
       setFeedback('Imagen guardada y WhatsApp abierto con el versículo.');
     } catch (err: unknown) {
       if (err instanceof Error && err.name === 'AbortError') return;
-      setFeedback('No se pudo abrir WhatsApp.');
+      setFeedback('No se pudo compartir por WhatsApp.');
     }
   };
 
   const handleShareImage = async () => {
     try {
+      if (isNativeAndroidMedia()) {
+        const dataUrl = exportDataUrl();
+        await shareVerseImageNative(dataUrl, fileName, captionText);
+        setFeedback('Elige una app para compartir tu imagen.');
+        return;
+      }
+
       const blob = await exportBlob();
-      const safeName = reference.replace(/[^\w\d]+/g, '_').toLowerCase();
       const res = await shareOrDownloadImageBlob(
         blob,
-        `biblia365_${safeName}.png`,
+        fileName,
         reference,
         captionText
       );
@@ -626,16 +686,24 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
 
   const handleDownload = async () => {
     try {
+      if (isNativeAndroidMedia()) {
+        const dataUrl = exportDataUrl();
+        const location = await saveVersePngNative(dataUrl, fileName);
+        setFeedback(`Imagen guardada en ${location}.`);
+        return;
+      }
+
       const blob = await exportBlob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `biblia365_${reference.replace(/[^\w\d]+/g, '_').toLowerCase()}.png`;
+      a.download = fileName;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       setFeedback('Imagen guardada como PNG.');
-    } catch {
-      setFeedback('No se pudo guardar la imagen.');
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : '';
+      setFeedback(msg || 'No se pudo guardar la imagen.');
     }
   };
 
@@ -709,7 +777,7 @@ export const VerseShareModal: React.FC<VerseShareModalProps> = ({
           <button
             type="button"
             className="share-custom-photo-btn"
-            onClick={() => fileInputRef.current?.click()}
+            onClick={() => void handleTriggerGalleryPick()}
           >
             <ImagePlus size={15} />
             <span>

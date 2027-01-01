@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(SyncFilePlugin.class);
+        registerPlugin(ShareMediaPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
