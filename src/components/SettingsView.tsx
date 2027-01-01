@@ -34,6 +34,7 @@ import {
   GoogleDriveSyncState,
   HighlightsMap,
   NotesMap,
+  ProgressByPlan,
   ProgressMap,
   ReadingPlan,
 } from '../types';
@@ -80,6 +81,7 @@ interface SettingsViewProps {
   activePlan: ReadingPlan;
   settings: AppSettings;
   progress: ProgressMap;
+  progressByPlan: ProgressByPlan;
   highlights: HighlightsMap;
   notes: NotesMap;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
@@ -90,7 +92,12 @@ interface SettingsViewProps {
   onImportProgress: (
     progress: ProgressMap,
     settings?: Partial<AppSettings>,
-    extra?: { highlights?: HighlightsMap; notes?: NotesMap; customPlans?: ReadingPlan[] }
+    extra?: {
+      highlights?: HighlightsMap;
+      notes?: NotesMap;
+      customPlans?: ReadingPlan[];
+      progressByPlan?: ProgressByPlan;
+    }
   ) => void;
   onImportNotes: (notes: ParsedImportedNote[], mode: 'merge' | 'replace') => void;
   driveSync: DriveSyncController;
@@ -109,6 +116,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   activePlan,
   settings,
   progress,
+  progressByPlan,
   highlights,
   notes,
   onUpdateSettings,
@@ -204,11 +212,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
   const handleExport = () => {
     const payload = {
-      version: 3,
+      version: 4,
       exportedAt: new Date().toISOString(),
       activePlanId: activePlan.id,
       settings,
       progress,
+      progressByPlan,
       highlights,
       notes,
       customPlans,
@@ -222,7 +231,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     a.download = `lectura-biblica-respaldo-${settings.startDate}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setStatusMsg('Respaldo descargado (incluye progreso, subrayados y notas).');
+    const planCount = Object.values(progressByPlan || {}).filter((p) =>
+      p && Object.values(p).some((d) => d && Object.values(d).some(Boolean))
+    ).length;
+    setStatusMsg(
+      planCount > 1
+        ? `Respaldo descargado (${planCount} planes con progreso, subrayados y notas).`
+        : 'Respaldo descargado (incluye progreso, subrayados y notas).'
+    );
   };
 
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -232,13 +248,25 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result));
-        if (parsed && typeof parsed.progress === 'object') {
-          onImportProgress(parsed.progress, parsed.settings, {
+        if (
+          parsed &&
+          (typeof parsed.progress === 'object' ||
+            typeof parsed.progressByPlan === 'object')
+        ) {
+          onImportProgress(parsed.progress || {}, parsed.settings, {
             highlights: parsed.highlights,
             notes: parsed.notes,
             customPlans: parsed.customPlans,
+            progressByPlan:
+              parsed.progressByPlan && typeof parsed.progressByPlan === 'object'
+                ? parsed.progressByPlan
+                : undefined,
           });
-          setStatusMsg('Respaldo restaurado (progreso, subrayados y notas).');
+          setStatusMsg(
+            parsed.progressByPlan
+              ? 'Respaldo restaurado (todos los planes, subrayados y notas).'
+              : 'Respaldo restaurado (progreso, subrayados y notas).'
+          );
         } else {
           setStatusMsg('El archivo no tiene el formato válido.');
         }

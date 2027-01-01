@@ -47,6 +47,7 @@ export function App() {
     customPlans,
     activePlan,
     progress,
+    progressByPlan,
     settings,
     highlights,
     notes,
@@ -295,6 +296,9 @@ export function App() {
               plan={activePlan.days}
               planName={activePlan.name}
               progress={progress}
+              allPlans={plans}
+              progressByPlan={progressByPlan}
+              activePlanId={activePlan.id}
               todayPlanDay={todayPlanDay}
               startDate={settings.startDate}
               stats={stats}
@@ -312,6 +316,7 @@ export function App() {
               activePlan={activePlan}
               settings={settings}
               progress={progress}
+              progressByPlan={progressByPlan}
               highlights={highlights}
               notes={notes}
               customPlans={customPlans}

@@ -544,25 +544,40 @@ export function useReadingStore() {
     (
       newProgress: ProgressMap,
       newSettings?: Partial<AppSettings>,
-      extra?: { highlights?: HighlightsMap; notes?: NotesMap; customPlans?: ReadingPlan[] }
+      extra?: {
+        highlights?: HighlightsMap;
+        notes?: NotesMap;
+        customPlans?: ReadingPlan[];
+        progressByPlan?: ProgressByPlan;
+      }
     ) => {
       const now = Date.now();
-      setProgressByPlan((prev) => ({ ...prev, [activePlan.id]: newProgress }));
+      const incomingByPlan: ProgressByPlan =
+        extra?.progressByPlan && typeof extra.progressByPlan === 'object'
+          ? { ...extra.progressByPlan }
+          : { [activePlan.id]: newProgress };
+
+      setProgressByPlan((prev) => ({ ...prev, ...incomingByPlan }));
       setChapterUpdatedAt((prev) => {
-        const nextPlanTs: Record<number, Record<string, number>> = {
-          ...(prev[activePlan.id] || {}),
-        };
-        for (const dayStr of Object.keys(newProgress)) {
-          const day = Number(dayStr);
-          const dayMap = newProgress[day];
-          if (!dayMap) continue;
-          const dayTs = { ...(nextPlanTs[day] || {}) };
-          for (const k of Object.keys(dayMap)) {
-            if (dayMap[k]) dayTs[k] = now;
+        const nextAll = { ...prev };
+        for (const [planId, planProg] of Object.entries(incomingByPlan)) {
+          if (!planProg || typeof planProg !== 'object') continue;
+          const nextPlanTs: Record<number, Record<string, number>> = {
+            ...(nextAll[planId] || {}),
+          };
+          for (const dayStr of Object.keys(planProg)) {
+            const day = Number(dayStr);
+            const dayMap = planProg[day];
+            if (!dayMap) continue;
+            const dayTs = { ...(nextPlanTs[day] || {}) };
+            for (const k of Object.keys(dayMap)) {
+              if (dayMap[k]) dayTs[k] = now;
+            }
+            nextPlanTs[day] = dayTs;
           }
-          nextPlanTs[day] = dayTs;
+          nextAll[planId] = nextPlanTs;
         }
-        return { ...prev, [activePlan.id]: nextPlanTs };
+        return nextAll;
       });
       if (newSettings) {
         setSettings((prev) => ({ ...prev, ...newSettings }));
@@ -768,6 +783,7 @@ export function useReadingStore() {
     customPlans,
     activePlan,
     progress,
+    progressByPlan,
     settings,
     highlights,
     notes,

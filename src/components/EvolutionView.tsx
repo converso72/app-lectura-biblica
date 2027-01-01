@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Award,
   BookMarked,
@@ -10,12 +10,16 @@ import {
   Share2,
   X,
 } from 'lucide-react';
-import { ProgressMap, ReadingDay } from '../types';
+import { ProgressByPlan, ProgressMap, ReadingDay, ReadingPlan } from '../types';
 import { getDayCompletionStats } from '../hooks/useReadingStore';
 import { formatShortDate, getCalendarDateForPlanDay } from '../utils/datePlan';
 import {
+  buildMultiPlanCsvReport,
+  buildMultiPlanTextReport,
   buildProgressCsvReport,
   buildProgressTextReport,
+  computePlanReportStats,
+  MultiPlanReportEntry,
 } from '../utils/progressReport';
 import { shareText } from '../utils/shareUtils';
 import {
@@ -27,6 +31,9 @@ interface EvolutionViewProps {
   plan: ReadingDay[];
   planName: string;
   progress: ProgressMap;
+  allPlans?: ReadingPlan[];
+  progressByPlan?: ProgressByPlan;
+  activePlanId?: string;
   todayPlanDay: number;
   startDate: string;
   stats: {
@@ -60,10 +67,20 @@ function downloadTextWeb(content: string, fileName: string, mimeType: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function hasAnyReadChapter(pMap?: ProgressMap): boolean {
+  if (!pMap) return false;
+  return Object.values(pMap).some((dayMap) =>
+    dayMap && Object.values(dayMap).some(Boolean)
+  );
+}
+
 export const EvolutionView: React.FC<EvolutionViewProps> = ({
   plan,
   planName,
   progress,
+  allPlans,
+  progressByPlan,
+  activePlanId,
   todayPlanDay,
   startDate,
   stats,
@@ -71,7 +88,33 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({
 }) => {
   const [showExportModal, setShowExportModal] = useState(false);
   const [includeAllDays, setIncludeAllDays] = useState(false);
+  const [includeAllPlans, setIncludeAllPlans] = useState(true);
   const [exportFeedback, setExportFeedback] = useState<string | null>(null);
+
+  const startedPlanEntries = useMemo<MultiPlanReportEntry[]>(() => {
+    if (!allPlans || !progressByPlan) return [];
+    const list: MultiPlanReportEntry[] = [];
+    for (const p of allPlans) {
+      const pMap = progressByPlan[p.id] || {};
+      const isActive = p.id === activePlanId;
+      if (isActive || hasAnyReadChapter(pMap)) {
+        const clampedToday = Math.min(p.days.length, Math.max(1, todayPlanDay));
+        list.push({
+          planId: p.id,
+          planName: p.name,
+          plan: p.days,
+          progress: pMap,
+          todayPlanDay: clampedToday,
+          stats: isActive
+            ? stats
+            : computePlanReportStats(p.days, pMap, clampedToday),
+        });
+      }
+    }
+    return list;
+  }, [allPlans, progressByPlan, activePlanId, todayPlanDay, stats]);
+
+  const exportMulti = includeAllPlans && startedPlanEntries.length > 1;
 
   const radius = 52;
   const circumference = 2 * Math.PI * radius;
@@ -87,16 +130,24 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({
     .slice(0, 28);
 
   const handleExportTxt = async () => {
-    const content = buildProgressTextReport({
-      plan,
-      planName,
-      progress,
-      todayPlanDay,
-      startDate,
-      stats,
-      includeAllDays,
-    });
-    const fileName = `informe_${safePlanSlug}_${todaySlug}.txt`;
+    const content = exportMulti
+      ? buildMultiPlanTextReport({
+          entries: startedPlanEntries,
+          startDate,
+          includeAllDays,
+        })
+      : buildProgressTextReport({
+          plan,
+          planName,
+          progress,
+          todayPlanDay,
+          startDate,
+          stats,
+          includeAllDays,
+        });
+    const fileName = exportMulti
+      ? `informe_todos_los_planes_${todaySlug}.txt`
+      : `informe_${safePlanSlug}_${todaySlug}.txt`;
 
     try {
       if (isNativeAndroidMedia()) {
@@ -104,7 +155,9 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({
           content,
           fileName,
           'text/plain',
-          `Informe de lectura · ${planName}`
+          exportMulti
+            ? `Informe multiplan (${startedPlanEntries.length} planes)`
+            : `Informe de lectura · ${planName}`
         );
         setExportFeedback('Elige dónde guardar o enviar tu informe (.txt).');
       } else {
@@ -118,12 +171,19 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({
   };
 
   const handleExportCsv = async () => {
-    const content = buildProgressCsvReport({
-      plan,
-      progress,
-      startDate,
-    });
-    const fileName = `informe_${safePlanSlug}_${todaySlug}.csv`;
+    const content = exportMulti
+      ? buildMultiPlanCsvReport({
+          entries: startedPlanEntries,
+          startDate,
+        })
+      : buildProgressCsvReport({
+          plan,
+          progress,
+          startDate,
+        });
+    const fileName = exportMulti
+      ? `informe_todos_los_planes_${todaySlug}.csv`
+      : `informe_${safePlanSlug}_${todaySlug}.csv`;
 
     try {
       if (isNativeAndroidMedia()) {
@@ -131,7 +191,9 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({
           content,
           fileName,
           'text/csv',
-          `Informe CSV · ${planName}`
+          exportMulti
+            ? `Informe CSV multiplan (${startedPlanEntries.length} planes)`
+            : `Informe CSV · ${planName}`
         );
         setExportFeedback('Elige dónde guardar o enviar tu tabla (.csv).');
       } else {
@@ -145,17 +207,28 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({
   };
 
   const handleShareTextSummary = async () => {
-    const content = buildProgressTextReport({
-      plan,
-      planName,
-      progress,
-      todayPlanDay,
-      startDate,
-      stats,
-      includeAllDays,
-    });
+    const content = exportMulti
+      ? buildMultiPlanTextReport({
+          entries: startedPlanEntries,
+          startDate,
+          includeAllDays,
+        })
+      : buildProgressTextReport({
+          plan,
+          planName,
+          progress,
+          todayPlanDay,
+          startDate,
+          stats,
+          includeAllDays,
+        });
     try {
-      const res = await shareText(`Progreso · ${planName}`, content);
+      const res = await shareText(
+        exportMulti
+          ? `Progreso · ${startedPlanEntries.length} planes`
+          : `Progreso · ${planName}`,
+        content
+      );
       setExportFeedback(
         res === 'copied'
           ? 'Informe copiado al portapapeles.'
@@ -421,6 +494,19 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({
             <p className="setting-desc" style={{ margin: 0 }}>
               Genera un informe detallado con tu avance general, racha, resumen por sección y el estado día a día de lo que has leído y lo que te falta.
             </p>
+
+            {startedPlanEntries.length > 1 && (
+              <label className="gdrive-toggle-row">
+                <input
+                  type="checkbox"
+                  checked={includeAllPlans}
+                  onChange={(e) => setIncludeAllPlans(e.target.checked)}
+                />
+                <span>
+                  Incluir todos los planes en curso ({startedPlanEntries.length} planes)
+                </span>
+              </label>
+            )}
 
             <label className="gdrive-toggle-row">
               <input
